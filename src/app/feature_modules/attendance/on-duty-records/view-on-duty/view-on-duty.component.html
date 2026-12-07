@@ -1,50 +1,51 @@
-<div class="modal-body">
-    <div class=" d-flex justify-content-between">
+<div>
+    <div class="d-flex align-items-center justify-content-between">
         <div class="">
-            <h1 mat-dialog-title class="text-muted pb-0 mb-0"> View {{viewRequest?.status}} OnDutyRequest Of
+            <h1 mat-dialog-title> View {{viewRequest?.status}} OnDutyRequest Of
                 <span class="user">{{getUser(viewRequest?.user)}}</span>
             </h1>
         </div>
-        <div mat-dialog-actions>
-            <button mat-button mat-dialog-close><mat-icon aria-hidden="false" aria-label="Example close icon"
+        <div mat-dialog-actions class="p-0 me-3">
+            <button mat-icon-button mat-dialog-close><mat-icon aria-hidden="false" aria-label="Close dialog"
                     fontIcon="close"></mat-icon></button>
         </div>
     </div>
-    <hr class="mt-0">
-    <div class="row" mat-dialog-content>
-        <div class="tableContainer">
+    <div mat-dialog-content>
+        <div class="d-flex flex-column gap-4">
+            <div class="tableContainer">
             <div class="table-responsive">
-            <table>
+            <table class="table align-middle vod-summary">
                 <tr>
-                    <th class="w-50">Employee</th>
+                    <th class="w-50" scope="row">Employee</th>
                     <td>{{getUser(viewRequest?.user)}}</td>
                 </tr>
                 <tr>
-                    <th class="w-50">Start Date</th>
+                    <th class="w-50" scope="row">Start Date</th>
                     <td>{{viewRequest?.startDate | date: 'mediumDate'}}</td>
                 </tr>
                 <tr>
-                    <th class="w-50">End Date</th>
+                    <th class="w-50" scope="row">End Date</th>
                     <td>{{viewRequest?.endDate | date: 'mediumDate'}}</td>
                 </tr>
                 <tr>
-                    <th class="w-50">Status</th>
-                    <td>{{viewRequest?.status}}</td>
+                    <th class="w-50" scope="row">Status</th>
+                    <td><span class="hrm-badge" [ngClass]="{'hrm-badge--pending': viewRequest?.status == 'Pending', 'hrm-badge--success': viewRequest?.status == 'Approved', 'hrm-badge--danger': viewRequest?.status == 'Rejected', 'hrm-badge--neutral': viewRequest?.status == 'Cancelled'}">{{viewRequest?.status}}</span></td>
                 </tr>
                 <tr>
-                    <th class="w-50">Reason</th>
+                    <th class="w-50" scope="row">Reason</th>
                     <td>{{viewRequest?.onDutyReason}}</td>
                 </tr>
                 <tr>
-                    <th class="w-50">Comment</th>
+                    <th class="w-50" scope="row">Comment</th>
                     <td>{{viewRequest?.comment}}</td>
                 </tr>
             </table>
             </div>
+            </div>
 
-            <div class="tableContainer bg-white p-2">
+            <div class="tableContainer">
                 <div class="table-responsive">
-                <table>
+                <table class="table align-middle">
                     <thead>
                         <th>Date</th>
                         <th>Shift Durations</th>

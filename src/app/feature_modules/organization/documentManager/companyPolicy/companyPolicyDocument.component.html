@@ -1,38 +1,39 @@
-<div class="row me-0">
-  <div class="col-md-8">
+<div class="row g-4 py-3">
+  <div class="col-lg-8 col-12">
     <hrm-table [data]="companyPolicyDocument" [columns]="columns" [showExport]="'none'" [showSearch]="true"
       (actionClicked)="onActionClick($event)"></hrm-table>
   </div>
-  <div class="col-md-4 border-start">
-    <h2 class="contentHeading p-1">Add/Edit Document</h2>
+  <div class="col-lg-4 col-12">
+    <div class="hrm-card">
+    <div class="hrm-card-header"><h2 class="hrm-card-title">Add/Edit Document</h2></div>
 
     <form [formGroup]="documentForm"
-      (ngSubmit)="isEdit ? updateDocument(documentForm.value) : addDocument(documentForm.value)"
-      class="p-3 bg-light border rounded">
-      <div class="form-group">
-        <label for="documentName" class="text-gray">Name</label>
+      (ngSubmit)="isEdit ? updateDocument(documentForm.value) : addDocument(documentForm.value)">
+      <div class="form-group mb-3">
+        <label for="documentName" class="form-label">Name</label>
         <input type="text" id="documentName" class="form-control" formControlName="name" required>
       </div>
-      <div class="form-group my-2">
-        <label for="documentDescription" class="text-gray">Description</label>
+      <div class="form-group mb-3">
+        <label for="documentDescription" class="form-label">Description</label>
         <input type="text" id="documentDescription" class="form-control" formControlName="description" required>
       </div>
-      <div class="form-group">
-        <label for="documentUrl" class="text-gray">URL</label>
+      <div class="form-group mb-3">
+        <label for="documentUrl" class="form-label">URL</label>
         <input type="text" id="documentUrl" class="form-control" formControlName="url" required>
         <div *ngIf="documentForm.get('url').invalid && documentForm.get('url').touched" class="text-danger">
           Please enter a valid URL.
         </div>
       </div>
-      <div class="form-group d-flex mt-3 justify-content-between">
+      <div class="d-flex flex-row-reverse flex-wrap gap-2 mt-4">
         <div class="">
-          <button type="submit" class="addBtn" mat-flat-button [disabled]="!documentForm.valid">{{ isEdit ? 'Update' :
+          <button type="submit" mat-flat-button color="primary" [disabled]="!documentForm.valid">{{ isEdit ? 'Update' :
             'Add' }}</button>
         </div>
         <div class="">
-          <button type="button" mat-flat-button (click)="onCancel()">Cancel</button>
+          <button type="button" mat-stroked-button (click)="onCancel()">Cancel</button>
         </div>
       </div>
     </form>
+  </div>
   </div>
 </div>

@@ -4,34 +4,74 @@
   height: 100dvh;
   min-height: 0;
 }
-app-header { flex: 0 0 auto; }
-#wrapper { flex: 1; min-height: 0; }
-.content-container { height: 100%; background: var(--hrm-canvas); }
-.sidenav-drawer {
-  background: #fffaf5;
-  border-right: 1px solid var(--hrm-border);
-  width: min(260px, 85vw);
-  transition: width var(--hrm-motion) ease;
+
+#wrapper {
+  flex: 1;
+  min-height: 0;
 }
-.sidenav-drawer.collapsed { width: 64px; }
-.sidenav-drawer.expanded { width: 248px; }
-.content-wrapper {
+
+.content-container {
+  height: 100%;
   background: var(--hrm-canvas);
-  padding: clamp(16px, 2vw, 32px);
-  min-width: 0;
-  min-height: 100%;
 }
+
+.sidenav-drawer {
+  width: min(var(--hrm-sidebar-width), 86vw);
+  border-right: 1px solid var(--hrm-border);
+  background: var(--hrm-sidebar-bg);
+  transition: width var(--hrm-motion-slow) var(--hrm-ease);
+}
+
+.sidenav-drawer.collapsed {
+  width: var(--hrm-sidebar-rail);
+}
+
+.sidenav-drawer.expanded {
+  width: var(--hrm-sidebar-width);
+}
+
+mat-drawer-content {
+  display: flex;
+  flex-direction: column;
+  background: var(--hrm-canvas);
+}
+
+app-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  flex: 0 0 auto;
+}
+
+.content-wrapper {
+  flex: 1 0 auto;
+  min-width: 0;
+  padding: var(--hrm-space-6) clamp(16px, 2.2vw, 32px) var(--hrm-space-10);
+  background: var(--hrm-canvas);
+  outline: none;
+  animation: hrm-fade-in var(--hrm-motion-slow) var(--hrm-ease);
+}
+
 .skip-link {
   position: fixed;
   left: 12px;
   top: -100px;
   z-index: 2000;
-  padding: 12px 20px;
-  background: white;
-  color: var(--hrm-action);
-  border-radius: 6px;
+  padding: 10px 16px;
+  border: 1px solid var(--hrm-border);
+  border-radius: var(--hrm-radius-md);
+  background: var(--hrm-surface);
+  box-shadow: var(--hrm-shadow-md);
+  color: var(--hrm-action-text);
+  font-weight: 600;
 }
-.skip-link:focus { top: 12px; }
+
+.skip-link:focus {
+  top: 12px;
+}
+
 @media (max-width: 767.98px) {
-  .content-wrapper { padding: 16px 12px; }
+  .content-wrapper {
+    padding: var(--hrm-space-4) var(--hrm-space-3) var(--hrm-space-8);
+  }
 }

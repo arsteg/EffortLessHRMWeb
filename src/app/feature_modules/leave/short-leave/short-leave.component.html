@@ -1,16 +1,16 @@
 <div class="main-content">
-    <div class="container-fluid">
-        <div class="tabs">
-            <button (click)="selectTab(1)" [class.active]="selectedTab === 1">
+    <div class="container-fluid px-0">
+        <div class="tabs mb-3">
+            <button class="submenuTab" (click)="selectTab(1)" [class.active]="selectedTab === 1">
                 {{ 'leave.status.pending' | translate }}
             </button>
-            <button (click)="selectTab(2)" [class.active]="selectedTab === 2">
+            <button class="submenuTab" (click)="selectTab(2)" [class.active]="selectedTab === 2">
                 {{ 'leave.status.approved' | translate }}
             </button>
-            <button (click)="selectTab(3)" [class.active]="selectedTab === 3">
+            <button class="submenuTab" (click)="selectTab(3)" [class.active]="selectedTab === 3">
                 {{ 'leave.status.rejected' | translate }}
             </button>
-            <button style="display: none;" (click)="selectTab(4)" [class.active]="selectedTab === 4">
+            <button class="submenuTab" style="display: none;" (click)="selectTab(4)" [class.active]="selectedTab === 4">
                 {{ 'leave.status.cancelled' | translate }}
             </button>
         </div>

@@ -38,8 +38,8 @@
     @if(status === 'Active'){
     <h1 mat-dialog-title>Do you want to re-run the payroll for this employee?</h1>
     }
-    <div mat-dialog-actions class="d-flex justify-content-between">
-        <button mat-flat-button (click)="closeDialog()">No</button>
+    <div mat-dialog-actions class="d-flex justify-content-end gap-2">
+        <button mat-stroked-button (click)="closeDialog()">No</button>
         <button mat-flat-button color="primary" (click)="onSubmission()">Yes</button>
     </div>
 </ng-template>

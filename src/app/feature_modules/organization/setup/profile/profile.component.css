@@ -1,0 +1,19 @@
+.logo-preview-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hrm-space-3);
+  padding: var(--hrm-space-2) 0;
+  color: var(--hrm-text-secondary);
+  font-size: var(--hrm-text-sm);
+  overflow-wrap: anywhere;
+}
+
+.logo-preview {
+  max-width: min(200px, 100%);
+  max-height: 200px;
+  border: 1px solid var(--hrm-border);
+  border-radius: var(--hrm-radius-md);
+  background: var(--hrm-surface-subtle);
+  object-fit: contain;
+}

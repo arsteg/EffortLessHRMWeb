@@ -1,11 +1,11 @@
 <!-- Attendance Reports Section -->
 <div class="row mt-4">
   <div class="col-12">
-    <div class="card p-3">
-      <div class="d-flex flex-wrap gap-3 justify-content-between align-items-center mb-3">
-        <h2 class="mb-0">Mobile App Attendance Overview</h2>
+    <div class="hrm-card attendance-overview">
+      <div class="hrm-card-header">
+        <h2 class="hrm-card-title attendance-overview-title">Mobile App Attendance Overview</h2>
         <!-- Office Filter Dropdown -->
-        <mat-form-field class="densed-field" style="width: 250px; max-width: 100%;">
+        <mat-form-field class="densed-field office-filter">
           <mat-label>Select Office</mat-label>
           <mat-select [(ngModel)]="selectedOffice" (selectionChange)="onOfficeChange($event.value)">
             <mat-option value="all">All Offices</mat-option>
@@ -17,37 +17,37 @@
       </div>
 
       <!-- Summary Cards -->
-      <div class="row mb-4">
-        <div class="col-md-4 col-sm-6 mb-3">
-          <div class="card attendance-summary attendance-summary-total p-3">
-            <div class="d-flex justify-content-between align-items-center">
+      <div class="row g-3 mb-4">
+        <div class="col-md-4 col-sm-6">
+          <div class="hrm-stat attendance-summary attendance-summary-total">
+            <div class="d-flex justify-content-between align-items-center gap-3">
               <div>
-                <h3 class="mb-0">{{attendanceSummary?.totalEmployees || 0}}</h3>
-                <p class="mb-0 small">Total Employees</p>
+                <h3 class="hrm-stat-value">{{attendanceSummary?.totalEmployees || 0}}</h3>
+                <p class="hrm-stat-label">Total Employees</p>
               </div>
-              <i class="fas fa-users fa-2x opacity-50"></i>
+              <span class="hrm-stat-icon"><i class="fas fa-users" aria-hidden="true"></i></span>
             </div>
           </div>
         </div>
-        <div class="col-md-4 col-sm-6 mb-3">
-          <div class="card attendance-summary attendance-summary-in p-3">
-            <div class="d-flex justify-content-between align-items-center">
+        <div class="col-md-4 col-sm-6">
+          <div class="hrm-stat attendance-summary attendance-summary-in">
+            <div class="d-flex justify-content-between align-items-center gap-3">
               <div>
-                <h3 class="mb-0">{{attendanceSummary?.checkedInToday || 0}}</h3>
-                <p class="mb-0 small">Checked In Today</p>
+                <h3 class="hrm-stat-value">{{attendanceSummary?.checkedInToday || 0}}</h3>
+                <p class="hrm-stat-label">Checked In Today</p>
               </div>
-              <i class="fas fa-sign-in-alt fa-2x opacity-50"></i>
+              <span class="hrm-stat-icon"><i class="fas fa-sign-in-alt" aria-hidden="true"></i></span>
             </div>
           </div>
         </div>
-        <div class="col-md-4 col-sm-6 mb-3">
-          <div class="card attendance-summary attendance-summary-out p-3">
-            <div class="d-flex justify-content-between align-items-center">
+        <div class="col-md-4 col-sm-6">
+          <div class="hrm-stat attendance-summary attendance-summary-out">
+            <div class="d-flex justify-content-between align-items-center gap-3">
               <div>
-                <h3 class="mb-0">{{attendanceSummary?.checkedOutToday || 0}}</h3>
-                <p class="mb-0 small">Checked Out</p>
+                <h3 class="hrm-stat-value">{{attendanceSummary?.checkedOutToday || 0}}</h3>
+                <p class="hrm-stat-label">Checked Out</p>
               </div>
-              <i class="fas fa-sign-out-alt fa-2x opacity-50"></i>
+              <span class="hrm-stat-icon"><i class="fas fa-sign-out-alt" aria-hidden="true"></i></span>
             </div>
           </div>
         </div>
@@ -77,10 +77,10 @@
 
         <!-- Daily Tab -->
         <div class="tab-pane fade show active" id="daily" role="tabpanel" aria-labelledby="daily-tab">
+          <h5 class="attendance-pane-title">Today's Attendance</h5>
           <div class="table-responsive" tabindex="0" role="region" aria-label="Attendance records">
-            <h5 class="mb-3">Today's Attendance</h5>
             @if(selectedAttendanceView === 'daily' && attendanceOverviewData && attendanceOverviewData.length > 0) {
-              <table class="table table-hover">
+              <table class="table table-hover align-middle">
                 <thead class="table-light">
                   <tr>
                     <th>Employee Name</th>
@@ -111,7 +111,7 @@
                       <td class="clickable-time" (click)="openAttendanceLogsDialog(employee)" [class.has-logs]="employee.allLogs && employee.allLogs.length > 0">
                         {{formatTimeToLocal(employee.checkIn)}}
                         @if(employee.allLogs && employee.allLogs.length > 1) {
-                          <mat-icon class="ms-1" style="font-size: 14px; width: 14px; height: 14px; vertical-align: middle;">info</mat-icon>
+                          <mat-icon class="ms-1 log-icon">info</mat-icon>
                         }
                       </td>
                       <td class="clickable-time" (click)="openAttendanceLogsDialog(employee)" [class.has-logs]="employee.allLogs && employee.allLogs.length > 0">
@@ -121,7 +121,7 @@
                           {{formatTimeToLocal(employee.checkOut)}}
                         }
                         @if(employee.allLogs && employee.allLogs.length > 1) {
-                          <mat-icon class="ms-1" style="font-size: 14px; width: 14px; height: 14px; vertical-align: middle;">info</mat-icon>
+                          <mat-icon class="ms-1 log-icon">info</mat-icon>
                         }
                       </td>
                       <td>{{employee.workingHours}}</td>
@@ -130,30 +130,30 @@
                 </tbody>
               </table>
             } @else {
-              <div class="text-center py-5">
-                <p class="text-muted">No attendance data available for today</p>
+              <div class="hrm-empty">
+                <p class="hrm-empty-text">No attendance data available for today</p>
               </div>
             }
           </div>
 
           <!-- Quick Stats -->
-          <div class="row mt-3">
-            <div class="col-md-4 mb-2">
-              <div class="border rounded p-3 text-center">
-                <h5 class="text-success mb-1">{{attendanceSummary?.attendanceRate || '0%'}}</h5>
-                <small class="text-muted">Daily Attendance Rate</small>
+          <div class="row g-3 mt-1">
+            <div class="col-md-4">
+              <div class="attendance-metric">
+                <h5 class="attendance-metric-value">{{attendanceSummary?.attendanceRate || '0%'}}</h5>
+                <small class="attendance-metric-label">Daily Attendance Rate</small>
               </div>
             </div>
-            <div class="col-md-4 mb-2">
-              <div class="border rounded p-3 text-center">
-                <h5 class="text-primary mb-1">{{attendanceSummary?.avgWorkingHours || '0h'}}</h5>
-                <small class="text-muted">Avg Working Hours Today</small>
+            <div class="col-md-4">
+              <div class="attendance-metric">
+                <h5 class="attendance-metric-value">{{attendanceSummary?.avgWorkingHours || '0h'}}</h5>
+                <small class="attendance-metric-label">Avg Working Hours Today</small>
               </div>
             </div>
-            <div class="col-md-4 mb-2">
-              <div class="border rounded p-3 text-center">
-                <h5 class="text-info mb-1">{{attendanceSummary?.avgCheckInTime || '-'}}</h5>
-                <small class="text-muted">Avg Check-In Time</small>
+            <div class="col-md-4">
+              <div class="attendance-metric">
+                <h5 class="attendance-metric-value">{{attendanceSummary?.avgCheckInTime || '-'}}</h5>
+                <small class="attendance-metric-label">Avg Check-In Time</small>
               </div>
             </div>
           </div>
@@ -161,26 +161,26 @@
 
         <!-- Weekly Tab -->
         <div class="tab-pane fade" id="weekly" role="tabpanel" aria-labelledby="weekly-tab">
-          <h5 class="mb-3">Weekly Attendance Calendar</h5>
+          <h5 class="attendance-pane-title">Weekly Attendance Calendar</h5>
 
           <!-- Weekly Stats -->
-          <div class="row mb-4">
-            <div class="col-md-4 mb-2">
-              <div class="border rounded p-3 text-center">
-                <h5 class="text-success mb-1">{{attendanceSummary?.attendanceRate || '0%'}}</h5>
-                <small class="text-muted">Weekly Attendance</small>
+          <div class="row g-3 mb-4">
+            <div class="col-md-4">
+              <div class="attendance-metric">
+                <h5 class="attendance-metric-value">{{attendanceSummary?.attendanceRate || '0%'}}</h5>
+                <small class="attendance-metric-label">Weekly Attendance</small>
               </div>
             </div>
-            <div class="col-md-4 mb-2">
-              <div class="border rounded p-3 text-center">
-                <h5 class="text-primary mb-1">{{attendanceSummary?.avgWorkingHours || '0h'}}</h5>
-                <small class="text-muted">Avg Daily Hours</small>
+            <div class="col-md-4">
+              <div class="attendance-metric">
+                <h5 class="attendance-metric-value">{{attendanceSummary?.avgWorkingHours || '0h'}}</h5>
+                <small class="attendance-metric-label">Avg Daily Hours</small>
               </div>
             </div>
-            <div class="col-md-4 mb-2">
-              <div class="border rounded p-3 text-center">
-                <h5 class="text-info mb-1">{{attendanceSummary?.avgCheckInTime || '-'}}</h5>
-                <small class="text-muted">Avg Check-In</small>
+            <div class="col-md-4">
+              <div class="attendance-metric">
+                <h5 class="attendance-metric-value">{{attendanceSummary?.avgCheckInTime || '-'}}</h5>
+                <small class="attendance-metric-label">Avg Check-In</small>
               </div>
             </div>
           </div>
@@ -188,7 +188,7 @@
           <!-- Compact Weekly Calendar Grid -->
           @if(selectedAttendanceView === 'weekly' && attendanceOverviewData && attendanceOverviewData.length > 0) {
             <div class="table-responsive" tabindex="0" role="region" aria-label="Attendance records">
-              <table class="table table-bordered attendance-calendar-table">
+              <table class="table attendance-grid attendance-calendar-table">
                 <thead class="table-light">
                   <tr>
                     <th class="employee-name-col">Employee</th>
@@ -224,7 +224,7 @@
                             <span class="badge mb-1" [ngClass]="getStatusBadgeClass(getAttendanceForDate(employee, day).status)">
                               {{getStatusLabel(getAttendanceForDate(employee, day).status)}}
                               @if(getAttendanceForDate(employee, day).allLogs && getAttendanceForDate(employee, day).allLogs.length > 1) {
-                                <mat-icon style="font-size: 10px; width: 10px; height: 10px; vertical-align: middle;">info</mat-icon>
+                                <mat-icon class="log-icon">info</mat-icon>
                               }
                             </span>
                             @if(getAttendanceForDate(employee, day).checkIn) {
@@ -237,7 +237,7 @@
                                   {{getAttendanceForDate(employee, day).checkOut}}
                                 }
                               </div>
-                              <div class="time-info fw-bold">{{getAttendanceForDate(employee, day).hours}}</div>
+                              <div class="time-info time-info-hours">{{getAttendanceForDate(employee, day).hours}}</div>
                             } @else {
                               <div class="time-info">-</div>
                             }
@@ -250,78 +250,78 @@
             </table>
           </div>
           } @else {
-            <div class="text-center py-5">
-              <p class="text-muted">No attendance data available for this week</p>
+            <div class="hrm-empty">
+              <p class="hrm-empty-text">No attendance data available for this week</p>
             </div>
           }
         </div>
 
         <!-- Monthly Tab -->
         <div class="tab-pane fade" id="monthly" role="tabpanel" aria-labelledby="monthly-tab">
-          <h5 class="mb-3">Monthly Attendance Calendar</h5>
+          <h5 class="attendance-pane-title">Monthly Attendance Calendar</h5>
 
           <!-- Monthly Stats -->
-          <div class="row mb-4">
-            <div class="col-md-4 mb-2">
-              <div class="border rounded p-3 text-center">
-                <h5 class="text-success mb-1">{{attendanceSummary?.attendanceRate || '0%'}}</h5>
-                <small class="text-muted">Monthly Attendance</small>
+          <div class="row g-3 mb-4">
+            <div class="col-md-4">
+              <div class="attendance-metric">
+                <h5 class="attendance-metric-value">{{attendanceSummary?.attendanceRate || '0%'}}</h5>
+                <small class="attendance-metric-label">Monthly Attendance</small>
               </div>
             </div>
-            <div class="col-md-4 mb-2">
-              <div class="border rounded p-3 text-center">
-                <h5 class="text-primary mb-1">{{attendanceSummary?.avgWorkingHours || '0h'}}</h5>
-                <small class="text-muted">Avg Daily Hours</small>
+            <div class="col-md-4">
+              <div class="attendance-metric">
+                <h5 class="attendance-metric-value">{{attendanceSummary?.avgWorkingHours || '0h'}}</h5>
+                <small class="attendance-metric-label">Avg Daily Hours</small>
               </div>
             </div>
-            <div class="col-md-4 mb-2">
-              <div class="border rounded p-3 text-center">
-                <h5 class="text-info mb-1">{{attendanceSummary?.avgCheckInTime || '-'}}</h5>
-                <small class="text-muted">Avg Check-In</small>
+            <div class="col-md-4">
+              <div class="attendance-metric">
+                <h5 class="attendance-metric-value">{{attendanceSummary?.avgCheckInTime || '-'}}</h5>
+                <small class="attendance-metric-label">Avg Check-In</small>
               </div>
             </div>
           </div>
           @if(selectedAttendanceView === 'monthly' && attendanceOverviewData && attendanceOverviewData.length > 0) {
           <div class="table-responsive" tabindex="0" role="region" aria-label="Attendance records">
-            <table class="table table-bordered attendance-calendar-table-monthly">
+            <table class="table attendance-grid attendance-calendar-table-monthly">
               <thead class="table-light">
                 <tr>
-                  <th class="employee-name-col-monthly">Employee</th>
+                  <th class="employee-name-col">Employee</th>
                   <th class="text-center" colspan="15">Monthly Attendance Data</th>
                 </tr>
               </thead>
               <tbody>
                 @for(employee of attendanceOverviewData; track employee.userId) {
                   <tr>
-                    <td class="employee-name-col-monthly">
+                    <td class="employee-name-col">
                       <strong>{{employee.name}}</strong><br>
                       <small class="text-muted">{{employee.position}}</small>
                     </td>
                     @for(day of getMonthDays(); track day; let i = $index) {
                       @if(i < 15) {
                         @if(isWeekend(day) && !getAttendanceForDate(employee, day).checkIn) {
-                          <td class="attendance-cell-monthly weekend">
-                            <div class="cell-date-monthly">{{formatDate(day, 'D MMM')}}</div>
+                          <td class="attendance-cell weekend">
+                            <div class="cell-date">{{formatDate(day, 'D MMM')}}</div>
                             <span class="badge bg-secondary mb-1">W</span>
-                            <div class="time-info-mini">-</div>
+                            <div class="time-info">-</div>
                           </td>
                         } @else {
-                          <td class="attendance-cell-monthly"
+                          <td class="attendance-cell"
                               [class.status-present]="getAttendanceForDate(employee, day).status === 'Present'"
                               [class.status-absent]="getAttendanceForDate(employee, day).status === 'Absent'"
                               [class.weekend-worked]="isWeekend(day) && getAttendanceForDate(employee, day).checkIn"
                               [class.has-logs]="getAttendanceForDate(employee, day).allLogs && getAttendanceForDate(employee, day).allLogs.length > 0"
                               (click)="openAttendanceLogsDialog(employee, day, getAttendanceForDate(employee, day))">
-                            <div class="cell-date-monthly">{{formatDate(day, 'D MMM')}}</div>
+                            <div class="cell-date">{{formatDate(day, 'D MMM')}}</div>
                             <span class="badge mb-1" [ngClass]="getStatusBadgeClass(getAttendanceForDate(employee, day).status)">
                               {{getStatusLabel(getAttendanceForDate(employee, day).status)}}
                               @if(getAttendanceForDate(employee, day).allLogs && getAttendanceForDate(employee, day).allLogs.length > 1) {
-                                <mat-icon style="font-size: 14px; width: 14px; height: 14px; vertical-align: middle;">info</mat-icon>
+                                <mat-icon class="log-icon">info</mat-icon>
                               }
                             </span>
                             @if(getAttendanceForDate(employee, day).checkIn) {
-                              <div class="time-info-mini">In: {{getAttendanceForDate(employee, day).checkIn}}</div>
-                              <div class="time-info-mini">
+                              <div class="time-info">In: {{getAttendanceForDate(employee, day).checkIn}}</div>
+                              <div class="time-info">
                                 Out:
                                 @if(isCheckoutMissing(getAttendanceForDate(employee, day).checkOut)) {
                                   <span class="checkout-missing">{{getAttendanceForDate(employee, day).checkOut}}</span>
@@ -329,9 +329,9 @@
                                   {{getAttendanceForDate(employee, day).checkOut}}
                                 }
                               </div>
-                              <div class="time-info-mini hours">{{getAttendanceForDate(employee, day).hours}}</div>
+                              <div class="time-info time-info-hours">{{getAttendanceForDate(employee, day).hours}}</div>
                             } @else {
-                              <div class="time-info-mini">-</div>
+                              <div class="time-info">-</div>
                             }
                           </td>
                         }
@@ -340,33 +340,33 @@
                   </tr>
                   <!-- Second row for days 16-31 -->
                   <tr>
-                    <td class="employee-name-col-monthly">
+                    <td class="employee-name-col">
                       <!-- Empty cell for employee name in second row -->
                     </td>
                     @for(day of getMonthDays(); track day; let i = $index) {
                       @if(i >= 15) {
                         @if(isWeekend(day)) {
-                          <td class="attendance-cell-monthly weekend">
-                            <div class="cell-date-monthly">{{formatDate(day, 'D MMM')}}</div>
+                          <td class="attendance-cell weekend">
+                            <div class="cell-date">{{formatDate(day, 'D MMM')}}</div>
                             <span class="badge bg-secondary mb-1">W</span>
-                            <div class="time-info-mini">-</div>
+                            <div class="time-info">-</div>
                           </td>
                         } @else {
-                          <td class="attendance-cell-monthly"
+                          <td class="attendance-cell"
                               [class.status-present]="getAttendanceForDate(employee, day).status === 'Present'"
                               [class.status-absent]="getAttendanceForDate(employee, day).status === 'Absent'"
                               [class.has-logs]="getAttendanceForDate(employee, day).allLogs && getAttendanceForDate(employee, day).allLogs.length > 0"
                               (click)="openAttendanceLogsDialog(employee, day, getAttendanceForDate(employee, day))">
-                            <div class="cell-date-monthly">{{formatDate(day, 'D MMM')}}</div>
+                            <div class="cell-date">{{formatDate(day, 'D MMM')}}</div>
                             <span class="badge mb-1" [ngClass]="getStatusBadgeClass(getAttendanceForDate(employee, day).status)">
                               {{getStatusLabel(getAttendanceForDate(employee, day).status)}}
                               @if(getAttendanceForDate(employee, day).allLogs && getAttendanceForDate(employee, day).allLogs.length > 1) {
-                                <mat-icon style="font-size: 14px; width: 14px; height: 14px; vertical-align: middle;">info</mat-icon>
+                                <mat-icon class="log-icon">info</mat-icon>
                               }
                             </span>
                             @if(getAttendanceForDate(employee, day).checkIn) {
-                              <div class="time-info-mini">In: {{getAttendanceForDate(employee, day).checkIn}}</div>
-                              <div class="time-info-mini">
+                              <div class="time-info">In: {{getAttendanceForDate(employee, day).checkIn}}</div>
+                              <div class="time-info">
                                 Out:
                                 @if(isCheckoutMissing(getAttendanceForDate(employee, day).checkOut)) {
                                   <span class="checkout-missing">{{getAttendanceForDate(employee, day).checkOut}}</span>
@@ -374,9 +374,9 @@
                                   {{getAttendanceForDate(employee, day).checkOut}}
                                 }
                               </div>
-                              <div class="time-info-mini hours">{{getAttendanceForDate(employee, day).hours}}</div>
+                              <div class="time-info time-info-hours">{{getAttendanceForDate(employee, day).hours}}</div>
                             } @else {
-                              <div class="time-info-mini">-</div>
+                              <div class="time-info">-</div>
                             }
                           </td>
                         }
@@ -388,13 +388,13 @@
             </table>
           </div>
           } @else {
-            <div class="text-center py-5">
-              <p class="text-muted">No attendance data available for this month</p>
+            <div class="hrm-empty">
+              <p class="hrm-empty-text">No attendance data available for this month</p>
             </div>
           }
 
           <!-- Legend -->
-          <div class="mt-3 d-flex flex-wrap gap-3 justify-content-center">
+          <div class="attendance-legend">
             <div><span class="badge bg-success">P</span> Present</div>
             <div><span class="badge bg-danger">A</span> Absent</div>
             <div><span class="badge bg-secondary">W</span> Weekend</div>

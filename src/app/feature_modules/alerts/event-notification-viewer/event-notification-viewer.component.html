@@ -1,5 +1,5 @@
 <div class="mainContent">
-  <div class="row bg-white pt-3">
+  <div class="row g-4 pt-3 mx-0">
     <div class="col-md-6">
       <p id="example-radio-group-label" class="contentHeading">{{ 'alerts.eventviewer.notifications' | translate }}
         <a (click)="redirectToNotification()" class="add-notification-link ms-2">
@@ -7,17 +7,17 @@
         </a>
       </p>
       <mat-radio-group id="member" name="member" aria-labelledby="example-radio-group-label"
-        class="example-radio-group managers bg-white common" [(ngModel)]="selectedManager">
+        class="example-radio-group managers hrm-card" [(ngModel)]="selectedManager">
         <mat-radio-button color="primary" class="manager example-radio-button"
           *ngFor="let notification of eventNotifications" (click)="onModelChange(true, notification)" [value]="notification">
           {{ notification.name | titlecase }}
         </mat-radio-button>
-      </mat-radio-group><br>
+      </mat-radio-group>
     </div>
     <div class="col-md-6">
         <p class="contentHeading">{{ 'alerts.eventviewer.members' | translate }}</p>
-        <div class="members bg-white common" style="height: calc(82vh - 100px); overflow-y: auto;">
-          <ul type="none" class="ps-0">
+        <div class="members hrm-card">
+          <ul type="none" class="ps-0 mb-0">
           <li>
             <mat-label>
               <mat-checkbox color="primary" [checked]="allChecked" (change)="onAllCheckChange($event)">

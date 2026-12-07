@@ -1,12 +1,11 @@
-.tab-group{
-  margin:5px
+.amt-form {
+  max-width: 560px;
 }
-.fields{
-  font-size: medium;
-  font-weight: 500;
-}
-:host ::ng-deep .pagination .ngx-pagination .current {
-  background: #3f51b5 !important;
-  border: transparent !important;
-  border-radius: 20px !important;
+
+.fields {
+  display: block;
+  margin-bottom: var(--hrm-space-1);
+  color: var(--hrm-text-secondary);
+  font-size: var(--hrm-text-sm);
+  font-weight: var(--hrm-weight-medium);
 }

@@ -44,8 +44,8 @@
                 </mat-form-field>
             </div>
         </div>
-        <div mat-dialog-actions class="d-flex border-top mt-2 py-2 justify-content-between">
-            <button mat-flat-button type="button" (click)="clearForm(); closeModal()">
+        <div mat-dialog-actions class="d-flex justify-content-end gap-2">
+            <button mat-stroked-button type="button" (click)="clearForm(); closeModal()">
                 {{ 'payroll.cancel' | translate }}
             </button>
             <button mat-flat-button color="primary" [disabled]="isSubmitting">

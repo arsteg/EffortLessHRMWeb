@@ -1,4 +1,53 @@
-.editorContent  p img{
-       max-width: 100%;
-       width: 100% !important;
+:host ::ng-deep .editorContent img {
+  max-width: 100%;
+  height: auto;
+}
+
+.letter {
+  flex: 0 0 auto;
+  margin-left: 0;
+}
+
+.tk-comment {
+  padding: var(--hrm-space-3) 0;
+}
+
+.tk-comment-time {
+  color: var(--hrm-muted);
+  font-size: var(--hrm-text-xs);
+}
+
+.tk-comment-body {
+  margin: var(--hrm-space-1) 0 0 36px;
+  color: var(--hrm-text);
+  font-size: var(--hrm-text-base);
+  overflow-wrap: anywhere;
+}
+
+.tk-comment-files {
+  margin: var(--hrm-space-1) 0 0 36px;
+  padding-left: var(--hrm-space-4);
+  color: var(--hrm-text-secondary);
+  font-size: var(--hrm-text-sm);
+}
+
+.tk-comment-files:empty {
+  display: none;
+}
+
+.tk-comment-actions {
+  display: flex;
+  gap: var(--hrm-space-3);
+  margin: var(--hrm-space-1) 0 0 36px;
+}
+
+.tk-comment-actions .comment-btn {
+  padding: 0;
+  font-size: var(--hrm-text-xs);
+}
+
+.tk-comment-edit-actions {
+  display: flex;
+  gap: var(--hrm-space-2);
+  margin: 0 0 var(--hrm-space-3) 36px;
 }

@@ -1,48 +1,50 @@
-<div class="feedbackContainer bg-white">
-  <div class="row py-2">
-    <div class="col-8 tableContainer">
-      <div class="d-flex justify-content-between">
-        <h2 class="contentHeading p-2">Feedback Fields: {{ fieldsFiltered?.length }}</h2>
-        <div class="d-flex align-items-center">
-          <span class="bi bi-search searchIcon mb-3"></span>
-          <input type="text" placeholder="Search ..." [(ngModel)]="searchQuery" (ngModelChange)="onSearchInput($event)" class="form-control search mt-2 mb-3">
+<div class="feedbackContainer">
+  <div class="row g-4">
+    <div class="col-12 col-lg-8">
+      <div class="hrm-card">
+      <div class="hrm-toolbar justify-content-between">
+        <h2 class="fb-title">Feedback Fields: {{ fieldsFiltered?.length }}</h2>
+        <div class="fb-search">
+          <span class="bi bi-search searchIcon mt-0"></span>
+          <input type="text" placeholder="Search ..." [(ngModel)]="searchQuery" (ngModelChange)="onSearchInput($event)" class="form-control search">
         </div>
       </div>
       <div class="table-responsive">
-      <table>
+      <table class="table mb-0">
         <thead>
           <tr>
-            <th class="text-left">Name</th>
-            <th class="text-left">Data Type</th>
-            <th class="text-left">Description</th>
-            <th class="text-left">Is Required</th>
-            <th class="text-right">Action</th>
+            <th>Name</th>
+            <th>Data Type</th>
+            <th>Description</th>
+            <th>Is Required</th>
+            <th class="text-end">Action</th>
           </tr>
         </thead>
         <tbody>
           <tr *ngFor="let field of fieldsFiltered;trackBy: trackById">
-            <td class="text-left">{{ field.name }}</td>
-            <td class="text-left">{{ field.dataType }}</td>
-            <td class="text-left">{{ field.description }}</td>
-            <td class="text-left">{{ field.isRequired }}</td>
-            <td class="text-right">
+            <td>{{ field.name }}</td>
+            <td>{{ field.dataType }}</td>
+            <td>{{ field.description }}</td>
+            <td>{{ field.isRequired }}</td>
+            <td class="text-end fb-actions">
               <button class="actions" mat-mini-fab title="Edit Field" (click)="editField(field)">
                 <i class="bi bi-pencil-fill"></i>
               </button>
-              <button class="actions ms-2" mat-mini-fab title="Delete Field" (click)="deleteField(field._id)">
+              <button class="actions delete-btn" mat-mini-fab title="Delete Field" (click)="deleteField(field._id)">
                 <i class="bi bi-trash"></i>
               </button>
             </td>
           </tr>
           <tr *ngIf="fieldsFiltered.length === 0">
-            <td colspan="5" class="text-center">No feedback fields found.</td>
+            <td colspan="5" class="fb-empty">No feedback fields found.</td>
           </tr>
         </tbody>
       </table>
       </div>
+      </div>
     </div>
-    <div class="col-4 border-start">
-      <h2 class="contentHeading p-2">Add/Edit Feedback Field</h2>
+    <div class="col-12 col-lg-4">
+      <h2 class="fb-title mb-3">Add/Edit Feedback Field</h2>
       <app-feedback-field-form 
         [field]="selectedField" 
         [isEdit]="isEdit" 

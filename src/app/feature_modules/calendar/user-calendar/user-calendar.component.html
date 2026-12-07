@@ -1,11 +1,13 @@
-<div class="container-fluid">
-  <h3 class="mb-3">
+<div class="container-fluid px-0">
+  <div class="hrm-page-header">
+  <h3 class="hrm-page-title">
     {{ 'settings.calendar_title' | translate }}
   </h3>
+  </div>
 
   <div class="row">
     <div class="col-12">
-      <div class="p-3 mb-3">
+      <div class="hrm-card mb-3">
         <full-calendar *ngIf="calendarOptions" [options]="calendarOptions"></full-calendar>
       </div>
     </div>

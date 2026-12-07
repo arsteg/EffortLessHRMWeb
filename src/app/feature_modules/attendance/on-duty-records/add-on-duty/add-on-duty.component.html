@@ -1,59 +1,58 @@
-<div class="d-flex justify-content-between">
-    <h2 mat-dialog-title class="pb-0 mb-0">New OnDuty Request</h2>
-    <mat-dialog-actions>
-        <button mat-button mat-dialog-close><mat-icon>close</mat-icon></button>
+<div class="d-flex align-items-center justify-content-between">
+    <h2 mat-dialog-title>New OnDuty Request</h2>
+    <mat-dialog-actions class="p-0 me-3">
+        <button mat-icon-button mat-dialog-close aria-label="Close dialog"><mat-icon>close</mat-icon></button>
     </mat-dialog-actions>
 </div>
-<hr class="my-0">
-<mat-dialog-content class="pt-0">
+<mat-dialog-content>
     <form action="" [formGroup]="onDutyShiftForm" (ngSubmit)="onSubmission()">
-        <div class="form-group my-2" *ngIf="portalView === 'admin'">
-            <label for="member">Select an Employee <span class="text-danger">*</span></label>
-            <select id="member" name="member" class="form-control" formControlName="user"
-                class="form-select form-select-sm" aria-label=".form-select-sm example" 
+        <div class="form-group mb-3" *ngIf="portalView === 'admin'">
+            <label class="form-label" for="member">Select an Employee <span class="text-danger">*</span></label>
+            <select id="member" name="member" formControlName="user"
+                class="form-select" aria-label="Select an Employee"
                 (change)="onEmployeeSelected()">
                 <option *ngFor="let assignee of allAssignee" [value]="assignee.id">
                     {{assignee?.firstName |titlecase}} {{assignee?.lastName | titlecase}}
                 </option>
             </select>
-            <div *ngIf="onDutyShiftForm.get('user').invalid && onDutyShiftForm.get('user').touched" class="text-danger error">
+            <div *ngIf="onDutyShiftForm.get('user').invalid && onDutyShiftForm.get('user').touched" class="text-danger small error">
                 Please Select Employee!
               </div>
         </div>
 
         <div class="form-group">
-            <label for="">Select Reason <span class="text-danger">*</span></label>
-            <select name="" id="" formControlName="onDutyReason">
+            <label class="form-label" for="">Select Reason <span class="text-danger">*</span></label>
+            <select name="" id="" class="form-select" formControlName="onDutyReason">
                 <option value="{{reason?._id}}" *ngFor="let reason of onDutyReason">{{reason?.label}}</option>
             </select>
-            <div *ngIf="onDutyShiftForm.get('onDutyReason').invalid && onDutyShiftForm.get('onDutyReason').touched" class="text-danger error">
+            <div *ngIf="onDutyShiftForm.get('onDutyReason').invalid && onDutyShiftForm.get('onDutyReason').touched" class="text-danger small error">
                 Please Select OnDuty Reason!
               </div>
         </div>
-<div class="row">
-        <div class="form-group col-md-6 my-2">
-            <label for="">Select Start Date <span class="text-danger">*</span></label>
+<div class="row g-3 mt-0 mb-3">
+        <div class="form-group col-md-6">
+            <label class="form-label" for="">Select Start Date <span class="text-danger">*</span></label>
             <input type="text" class="form-control" #dp="bsDatepicker" bsDatepicker [bsValue]="bsValue"
                 [bsConfig]="{ dateInputFormat: 'YYYY-MM-DD' }" formControlName="startDate" />
-                <div *ngIf="onDutyShiftForm.get('startDate').invalid && onDutyShiftForm.get('startDate').touched" class="text-danger error">
+                <div *ngIf="onDutyShiftForm.get('startDate').invalid && onDutyShiftForm.get('startDate').touched" class="text-danger small error">
                     Please Select Start date!
                   </div>
         </div>
 
-        <div class="form-group col-md-6 my-2">
-            <label for="">Select End Date <span class="text-danger">*</span></label>
+        <div class="form-group col-md-6">
+            <label class="form-label" for="">Select End Date <span class="text-danger">*</span></label>
             <input type="text" class="form-control" #dp="bsDatepicker" bsDatepicker [bsValue]="bsValue"
                 [bsConfig]="{ dateInputFormat: 'YYYY-MM-DD' }" formControlName="endDate" />
-                <div *ngIf="onDutyShiftForm.get('endDate').invalid && onDutyShiftForm.get('endDate').touched" class="text-danger error">
+                <div *ngIf="onDutyShiftForm.get('endDate').invalid && onDutyShiftForm.get('endDate').touched" class="text-danger small error">
                     Please Select End date!
                   </div>
         </div>
     </div>
         
         <div *ngIf="onDutyShiftForm.get('startDate').value && onDutyShiftForm.get('endDate').value"
-            class="tableContainer bg-white p-2">
+            class="tableContainer">
             <div class="table-responsive">
-            <table>
+            <table class="table align-middle text-nowrap">
                 <thead>
                     <tr>
                         <th>Date</th>
@@ -71,13 +70,13 @@
                                 readonly></td>
                         <td>{{shift?.name}}</td>
                         <td>
-                            <div class="d-flex align-items-center">
+                            <div class="d-flex align-items-center gap-3">
                                 <div class="form-check">
                                     <input class="form-check-input" type="radio" formControlName="shiftDuration"
                                         value="full-day" id="full{{i}}">
                                     <label class="form-check-label" for="full{{i}}" >Full Day</label>
                                 </div>
-                                <div class="form-check mx-2">
+                                <div class="form-check">
                                     <input class="form-check-input" type="radio" formControlName="shiftDuration"
                                         value="first-half" id="first{{i}}">
                                     <label class="form-check-label" for="first{{i}}">First Half</label>
@@ -99,15 +98,15 @@
         </div>
         
 
-        <div class="form-group my-2">
-            <label for="">Leave a Comment</label>
+        <div class="form-group mt-3">
+            <label class="form-label" for="">Leave a Comment</label>
             <textarea name="" id="" placeholder="Leave a comment" formControlName="comment" rows="3"
                 class="w-100 form-control"></textarea>
         </div>
 
-        <div class="d-flex justify-content-between">
-            <button mat-flat-button type="button">Cancel</button>
-            <button mat-flat-button type="submit" class="addBtn" >Submit</button>
+        <div class="d-flex flex-wrap justify-content-end gap-2 mt-4">
+            <button mat-stroked-button type="button">Cancel</button>
+            <button mat-flat-button type="submit" color="primary">Submit</button>
 
         </div>
     </form>

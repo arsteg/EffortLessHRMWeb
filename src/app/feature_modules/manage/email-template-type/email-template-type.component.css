@@ -1,8 +1,11 @@
-mat-form-field {
-  width: 100%;
+.side-form-title {
+  margin: 0;
 }
 
-.btn:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
+.side-form-title::before {
+  display: none;
+}
+
+mat-form-field {
+  width: 100%;
 }

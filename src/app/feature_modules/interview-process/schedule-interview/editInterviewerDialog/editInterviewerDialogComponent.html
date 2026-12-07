@@ -1,14 +1,14 @@
-<div class="container-fluid p-3">
+<div class="p-4">
   <div class="interviewers-dialog d-flex flex-column">
     <div class="row">
-      <div class="col-md-12 d-flex justify-content-between align-items-center">
-        <p class="contentHeading">Interviewers</p>
-        <button mat-button (click)="closeDialog()">Close</button>
+      <div class="col-md-12 d-flex justify-content-between align-items-center mb-3">
+        <p class="interviewers-title">Interviewers</p>
+        <button mat-stroked-button (click)="closeDialog()">Close</button>
       </div>
     </div>
     <div class="col-md-12">
       <ul class="users" type="none">
-        <div class="members bg-white common">
+        <div class="members">
           <li *ngFor="let user of teamOfUsers">
             <label [class.selected]="user === selectedUser">
               <mat-checkbox color="primary" [checked]="user['isChecked']"

@@ -9,9 +9,9 @@
     <div class="table-toolbar-actions">
         <div class="table-toolbar-actions">
             <div *ngIf="showExport !== 'none'">
-                <button color="primary" class="btn btn-light d-flex align-items-center dropdown-toggle mb-4 me-2"
+                <button color="primary" class="btn btn-light d-flex align-items-center dropdown-toggle table-export-btn"
                     [matMenuTriggerFor]="menu">
-                    <span>Export</span><mat-icon class="fs-5">download</mat-icon>
+                    <mat-icon>download</mat-icon><span>Export</span>
                 </button>
                 <mat-menu #menu="matMenu">
                     <button mat-menu-item (click)="exportToCsv()">CSV</button>
@@ -124,7 +124,7 @@
                 }@else if(column.isHtml){
                     <div [innerHTML]="column.valueFn ? column.valueFn(row) : row[column.key]"></div>
                 } @else {
-                    <span [ngClass]="column.cssClassFn ? column.cssClassFn(row) : column.cssClass">
+                    <span [ngClass]="statusBadgeClass(column, row) || (column.cssClassFn ? column.cssClassFn(row) : column.cssClass)">
                         {{ column.valueFn ? column.valueFn(row) : getValueByPath(row, column.key) }}
                     </span>
                 }
@@ -140,6 +140,7 @@
     @if(!pagedData?.length){
     <div class="table-empty text-center" role="status">
         <img src="./assets/images/empty-data.svg" width="200px" alt="">
+        <p class="table-empty-title">Nothing here yet</p>
         <p>No records to display</p>
     </div>
 }
@@ -147,7 +148,7 @@
 
 <!-- Pagination -->
 @if(showPaginator){
-<mat-paginator class="d-flex justify-content-start" [length]="isServerSide ? totalItems : filteredData?.length " [pageSize]="pageSize" [pageSizeOptions]="pageSizeOptions"
+<mat-paginator class="d-flex justify-content-end table-paginator" [length]="isServerSide ? totalItems : filteredData?.length " [pageSize]="pageSize" [pageSizeOptions]="pageSizeOptions"
     (page)="onPageChange($event)">
 </mat-paginator>
 }

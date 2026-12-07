@@ -15,22 +15,22 @@
   <div class="col-12 col-md-6 login-main-container">
     <!--mobile logo & intro-->
     <div class="d-md-none">
-      <div class="logo-container text-center">
+      <div class="logo-container">
         <img src="assets/logo/expanded-logo.svg" alt="Effortless HRM" class="login-logo" />
       </div>
       <div class="login-intro text-center">
-        <h1 class="login-intro-text text-primary pt-3 pb-5">
+        <h1 class="login-intro-text">
           {{ 'login.intro' | translate }}
         </h1>
       </div>
     </div>
     <!--mobile logo & intro end-->
     <div class="login-container signup">
-      <h1 class="text-center fs-4 fw-normal">{{ 'login.create_account' | translate }}</h1>
+      <h1 class="login-title">{{ 'login.create_account' | translate }}</h1>
       <div class="login-box">
         <form (ngSubmit)="onSubmit()" [formGroup]="registerNewUser" class="needs-validation" novalidate=""
           autocomplete="off">
-          <div class="row mb-2">
+          <div class="row gx-3">
             <div class="col-md-6">
               <mat-form-field class="w-100" [class.mb-3]="!registerNewUser.get('firstName').valid && registerNewUser.get('firstName').touched"
               [class.namemargin]="registerNewUser.get('firstName').errors?.['invalidName'] && registerNewUser.get('firstName').touched">
@@ -67,8 +67,8 @@
             </div>
           </div>
 
-          <div class="row mb-2">
-            <div class="col-md-8">
+          <div class="row gx-3">
+            <div class="col-12 col-sm">
               <mat-form-field class="w-100">
                 <mat-label>{{ 'login.email' | translate }}</mat-label>
                 <input matInput id="email" type="email" name="email" formControlName="email" required email>
@@ -84,14 +84,14 @@
             </div>
 
             <!-- Generate/Resend OTP button -->
-            <div class="col-md-4">
-              <button *ngIf="!otpGenerated" type="button" mat-flat-button (click)="onGenerateOTP()"
+            <div class="col-12 col-sm-auto">
+              <button *ngIf="!otpGenerated" type="button" mat-stroked-button color="primary" class="login-otp-btn" (click)="onGenerateOTP()"
               [disabled]="!registerNewUser.get('email').valid">
-                <span *ngIf="loading" class="spinner-border spinner-border-sm mr-1"></span>
+                <span *ngIf="loading" class="spinner-border spinner-border-sm me-1"></span>
                 {{'login.generate_otp' | translate }}
               </button>
 
-              <button *ngIf="otpGenerated && loading == false" type="button" mat-flat-button (click)="onReGenerateOTP()"
+              <button *ngIf="otpGenerated && loading == false" type="button" mat-stroked-button color="primary" class="login-otp-btn" (click)="onReGenerateOTP()"
               [disabled]="!registerNewUser.get('email').valid">
                 {{ 'login.resend_otp' | translate }}
               </button>
@@ -99,8 +99,8 @@
           </div>
 
           <!-- OTP Input Field -->
-          <div class="row mb-2" *ngIf="otpGenerated && !loading">
-            <div class="col-md-8">
+          <div class="row gx-3" *ngIf="otpGenerated && !loading">
+            <div class="col-12 col-sm">
               <mat-form-field class="w-100">
                 <mat-label>{{ 'login.otp' | translate }}</mat-label>
                 <input matInput id="otp" type="text" formControlName="otp" name="otp" required>
@@ -113,15 +113,15 @@
               </mat-form-field>
             </div>
             <!-- Verify and Cancel OTP Buttons -->
-            <div class="col-md-4">
-              <button type="button" mat-flat-button class="addBtn verifyBtn me-2" (click)="onVerifyOTP()"
+            <div class="col-12 col-sm-auto">
+              <button type="button" mat-flat-button color="primary" class="login-otp-btn verifyBtn" (click)="onVerifyOTP()"
                 [disabled]="registerNewUser.get('otp').value.length < 4">
                 {{'login.verify_otp' | translate }}
               </button>
             </div>
           </div>
 
-          <div class="row mb-2">
+          <div class="row gx-3">
             <div class="col-md-12">
               <mat-form-field class="w-100">
                 <mat-label>{{ 'login.company_name' | translate }}</mat-label>
@@ -136,7 +136,7 @@
           </div>
 
 
-          <mat-form-field class="w-100 mb-2" [class.mb-4]="!registerNewUser.get('password').valid && registerNewUser.get('password').touched">
+          <mat-form-field class="w-100" [class.mb-4]="!registerNewUser.get('password').valid && registerNewUser.get('password').touched">
             <mat-label>{{ 'login.password' | translate }}</mat-label>
             <input matInput [type]="hidePassword ? 'password' : 'text'" id="password" formControlName="password"
               name="password" required>
@@ -154,7 +154,7 @@
             </mat-error>
           </mat-form-field>
 
-          <mat-form-field class="w-100 mb-2">
+          <mat-form-field class="w-100">
             <mat-label>{{ 'login.confirm_password' | translate }}</mat-label>
             <input matInput [type]="hideConfirmPassword ? 'password' : 'text'" id="passwordConfirm"
               formControlName="passwordConfirm" name="passwordConfirm" required>
@@ -180,7 +180,7 @@
         </form>
 
       </div>
-      <div class="text-center ">
+      <div class="login-footer">
         {{'login.already_have_account' | translate }} <a routerLink="/login">{{ 'login.login' | translate }}</a>
       </div>
 

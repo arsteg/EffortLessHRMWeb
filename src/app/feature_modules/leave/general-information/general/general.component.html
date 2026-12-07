@@ -1,11 +1,9 @@
 <div class="main-content pt-2">
     <div class="container-fluid px-0">
         <div>
-            <div class=" d-flex tabs w-100">
-                <button (click)="selectTab(1)" [class.active]="selectedTab === 1">Supervisors</button>
-                <button (click)="selectTab(2)" [class.active]="selectedTab === 2">Holidays & Flexi Holidays</button>
-
-
+            <div class="tabs w-100">
+                <button class="submenuTab" (click)="selectTab(1)" [class.active]="selectedTab === 1">Supervisors</button>
+                <button class="submenuTab" (click)="selectTab(2)" [class.active]="selectedTab === 2">Holidays & Flexi Holidays</button>
             </div>
 
             <div *ngIf="selectedTab === 1" class="tab-content">

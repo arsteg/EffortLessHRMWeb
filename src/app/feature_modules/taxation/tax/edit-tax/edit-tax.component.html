@@ -1,9 +1,9 @@
-<div class="d-flex align-items-center">
-    <button mat-flat-button (click)="backToSalaryDetails.emit()">
+<div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+    <button mat-stroked-button (click)="backToSalaryDetails.emit()">
         <mat-icon>keyboard_arrow_left</mat-icon>
         Back
     </button>
-    <h3 class="mb-0">{{'taxation.financial_year' | translate}}: {{selectedRecord?.financialYear}}</h3>
+    <h3 class="hrm-page-title">{{'taxation.financial_year' | translate}}: {{selectedRecord?.financialYear}}</h3>
 </div>
 
 <nav mat-tab-nav-bar mat-stretch-tabs="false" mat-align-tabs="start">
@@ -14,7 +14,7 @@
     }
 </nav>
 
-<div class="mt-2">
+<div class="mt-4">
     @if(!isHRA){
     <app-tax-components [sectionId]="activeTab" [selectedData]="component" [selectedTaxDeclaration]="selectedRecord"
         [selectedUser]="selectedUser" (tabSelected)="selectTab($event)"   (dataUpdated)="onDataUpdated()">

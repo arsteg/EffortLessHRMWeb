@@ -1,5 +1,13 @@
+<div class="sidebar" [class.sidebar--rail]="railMenu">
+    <div class="sidebar-brand">
+        <img class="brand-full" src="assets/logo/expanded-logo.svg" alt="Effortless HRM" width="118" height="47">
+        <span class="brand-mark" aria-hidden="true">
+            <img src="assets/logo/collapsed-logo.svg" alt="" width="32" height="32">
+            <span class="brand-wordmark">Effortless<strong>HRM</strong></span>
+        </span>
+    </div>
 
-    <div class="input-group w-75 mx-auto menu-search mt-3" [class.d-none]="railMenu">
+    <div class="input-group menu-search" [class.d-none]="railMenu">
         <span class="input-group-text p-0">
             <mat-icon>search</mat-icon>
         </span>
@@ -9,25 +17,32 @@
 
 <!--Expanded Menu-->
 
-<nav aria-label="Main navigation">
-<ul class="menu mt-3" [class.rail-menu]="railMenu">
+<nav aria-label="Main navigation" class="sidebar-nav">
+<ul class="menu" [class.rail-menu]="railMenu">
     @for(menu of menuList; track menu) {
     <li><a class="menu-item"
         [class.rail-menu-item]="railMenu"
         [routerLink]="menu.url"
         [matTooltip]="railMenu ? menu.title : ''"
+        matTooltipPosition="right"
         [class.active]="isActive(menu)"
         [attr.aria-current]="isActive(menu) ? 'page' : null"
         [attr.aria-label]="menu.title"
         >
-        @if(menu.svgIcon) {
-            <mat-icon [svgIcon]="menu.svgIcon"></mat-icon>
+        @if(menu.symbol) {
+            <mat-icon class="menu-icon" [class.hrm-icon-filled]="isActive(menu)">{{menu.symbol}}</mat-icon>
+        } @else if(menu.svgIcon) {
+            <mat-icon class="menu-icon" [svgIcon]="menu.svgIcon"></mat-icon>
         } @else {
             <img class="icon-img" [src]="menu.icon" height="25" alt="">
             <img class="icon-img-light" [src]="menu.lightIcon" height="25" alt="">
         }
-        <span> {{menu.title}}</span>
+        <span class="menu-label"> {{menu.title}}</span>
     </a></li>
     }
 </ul>
+@if(!menuList?.length && searchText) {
+<p class="menu-empty" [class.d-none]="railMenu">No matching pages</p>
+}
 </nav>
+</div>

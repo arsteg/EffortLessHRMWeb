@@ -8,46 +8,53 @@
 </div>
 
 <div mat-dialog-content>
-  <mat-list>
+  <mat-list class="leave-details p-0">
     <mat-list-item>
-      <div class="row w-100">
-        <mat-label class="col-6 label-bold">{{ 'leave.employeeName' | translate }}</mat-label>
-        <mat-label class="col-6">{{ leaveApplication?.employee | titlecase }}</mat-label>
+      <div class="row w-100 g-0 align-items-center">
+        <mat-label class="col-5 hrm-detail-label">{{ 'leave.employeeName' | translate }}</mat-label>
+        <mat-label class="col-7 hrm-detail-value">{{ leaveApplication?.employee | titlecase }}</mat-label>
       </div>
     </mat-list-item>
 <mat-divider/>
     <mat-list-item>
-      <div class="row w-100">
-        <mat-label class="col-6 label-bold">{{ 'leave._status' | translate }}</mat-label>
-        <mat-label class="col-6">{{ leaveApplication?.status }}</mat-label>
+      <div class="row w-100 g-0 align-items-center">
+        <mat-label class="col-5 hrm-detail-label">{{ 'leave._status' | translate }}</mat-label>
+        <mat-label class="col-7 hrm-detail-value">
+          <span class="hrm-badge" [ngClass]="{
+            'hrm-badge--success': leaveApplication?.status === 'Approved',
+            'hrm-badge--danger': leaveApplication?.status === 'Rejected',
+            'hrm-badge--neutral': leaveApplication?.status === 'Cancelled',
+            'hrm-badge--pending': leaveApplication?.status !== 'Approved' && leaveApplication?.status !== 'Rejected' && leaveApplication?.status !== 'Cancelled'
+          }">{{ leaveApplication?.status }}</span>
+        </mat-label>
       </div>
     </mat-list-item>
 <mat-divider/>
     <mat-list-item>
-      <div class="row w-100">
-        <mat-label class="col-6 label-bold">{{ 'leave.startDateLabel' | translate }}</mat-label>
-        <mat-label class="col-6">{{ leaveApplication?.startDate | date: 'yyyy-MM-dd' }}</mat-label>
+      <div class="row w-100 g-0 align-items-center">
+        <mat-label class="col-5 hrm-detail-label">{{ 'leave.startDateLabel' | translate }}</mat-label>
+        <mat-label class="col-7 hrm-detail-value">{{ leaveApplication?.startDate | date: 'yyyy-MM-dd' }}</mat-label>
       </div>
     </mat-list-item>
 <mat-divider/>
     <mat-list-item>
-      <div class="row w-100">
-        <mat-label class="col-6 label-bold">{{ 'leave.endDateLabel' | translate }}</mat-label>
-        <mat-label class="col-6">{{ leaveApplication?.endDate | date: 'yyyy-MM-dd' }}</mat-label>
+      <div class="row w-100 g-0 align-items-center">
+        <mat-label class="col-5 hrm-detail-label">{{ 'leave.endDateLabel' | translate }}</mat-label>
+        <mat-label class="col-7 hrm-detail-value">{{ leaveApplication?.endDate | date: 'yyyy-MM-dd' }}</mat-label>
       </div>
     </mat-list-item>
 <mat-divider/>
     <mat-list-item>
-      <div class="row w-100">
-        <mat-label class="col-6 label-bold">{{ 'leave.totalLeaveDaysLabel' | translate }}</mat-label>
-        <mat-label class="col-6">{{ leaveApplication?.calculatedLeaveDays ?? totalLeaveDays }}</mat-label>
+      <div class="row w-100 g-0 align-items-center">
+        <mat-label class="col-5 hrm-detail-label">{{ 'leave.totalLeaveDaysLabel' | translate }}</mat-label>
+        <mat-label class="col-7 hrm-detail-value">{{ leaveApplication?.calculatedLeaveDays ?? totalLeaveDays }}</mat-label>
       </div>
     </mat-list-item>
     <mat-divider *ngIf="leaveApplication?.isHalfDayOption"/>
     <mat-list-item *ngIf="leaveApplication?.halfDays?.length > 0">
-      <div class="row w-100">
-        <mat-label class="col-6 label-bold">{{ 'leave.halfDayBreakdownLabel' | translate }}</mat-label>
-        <div class="col-6">
+      <div class="row w-100 g-0 align-items-center">
+        <mat-label class="col-5 hrm-detail-label">{{ 'leave.halfDayBreakdownLabel' | translate }}</mat-label>
+        <div class="col-7 hrm-detail-value">
           <div *ngFor="let hd of leaveApplication.halfDays">
             {{ hd.date | date: 'dd MMM yyyy' }} ({{ hd.dayHalf }})
           </div>
@@ -56,16 +63,16 @@
     </mat-list-item>
     <mat-divider *ngIf="leaveApplication?.halfDays?.length > 0"/>
     <mat-list-item>
-      <div class="row w-100">
-        <mat-label class="col-6 label-bold">{{ 'leave.reason' | translate }}</mat-label>
-        <mat-label class="col-6">{{ leaveService?.leave?.getValue()?.comment }}</mat-label>
+      <div class="row w-100 g-0 align-items-center">
+        <mat-label class="col-5 hrm-detail-label">{{ 'leave.reason' | translate }}</mat-label>
+        <mat-label class="col-7 hrm-detail-value">{{ leaveService?.leave?.getValue()?.comment }}</mat-label>
       </div>
     </mat-list-item>
 <mat-divider/>
     <mat-list-item *ngIf="leaveService.leave.getValue()?.documentLink">
-      <div class="row w-100">
-        <mat-label class="col-6 label-bold">{{ 'leave.documentLabel' | translate }}</mat-label>
-        <div class="col-6">
+      <div class="row w-100 g-0 align-items-center">
+        <mat-label class="col-5 hrm-detail-label">{{ 'leave.documentLabel' | translate }}</mat-label>
+        <div class="col-7 hrm-detail-value">
           <a [href]="leaveService.leave.getValue()?.documentLink"
             [attr.aria-label]="'leave.downloadDocument' | translate"
             class="text-primary">
@@ -78,37 +85,36 @@
   </mat-list>
 
   <!-- Approval History Section - Outside mat-list for better layout -->
-  <div class="approval-history-section mt-3 p-3"
-       *ngIf="leaveApplication?.level1Approver || leaveApplication?.level2Approver || leaveApplication?.leaveTemplate?.approvalLevel === '2 Level'"
-       style="background-color: #f5f5f5; border-radius: 8px; max-height: 300px; overflow-y: auto;">
+  <div class="approval-history-section mt-3"
+       *ngIf="leaveApplication?.level1Approver || leaveApplication?.level2Approver || leaveApplication?.leaveTemplate?.approvalLevel === '2 Level'">
 
-    <h6 class="mb-3" style="font-weight: 600; color: #333;">Approval History</h6>
+    <h6 class="approval-history-title">Approval History</h6>
 
     <!-- Level 1 Approval -->
-    <div class="approval-step mb-3 p-3" style="background: white; border-radius: 6px; border-left: 4px solid {{ leaveApplication?.level1Approver ? '#4caf50' : '#ccc' }};">
+    <div class="approval-step mb-3" [class.approval-step--done]="leaveApplication?.level1Approver" style="border-left: 4px solid {{ leaveApplication?.level1Approver ? '#4caf50' : '#ccc' }};">
       <div class="d-flex align-items-start">
-        <mat-icon [style.color]="leaveApplication?.level1Approver ? '#4caf50' : '#999'" class="me-2">
+        <mat-icon [style.color]="leaveApplication?.level1Approver ? 'var(--hrm-success)' : 'var(--hrm-muted)'" class="me-2">
           {{ leaveApplication?.level1Approver ? 'check_circle' : 'radio_button_unchecked' }}
         </mat-icon>
-        <div class="flex-grow-1">
-          <div style="font-weight: 600; font-size: 14px; margin-bottom: 8px;">Level 1 Approval</div>
+        <div class="flex-grow-1 approval-step-body">
+          <div class="approval-step-title">Level 1 Approval</div>
 
-          <div *ngIf="leaveApplication?.level1Approver" style="font-size: 13px; color: #666;">
+          <div *ngIf="leaveApplication?.level1Approver" class="approval-step-meta">
             <div class="mb-1">
               <strong>Approved by:</strong>
-              <span style="color: #333;">{{ leaveApplication.level1Approver.firstName }} {{ leaveApplication.level1Approver.lastName }}</span>
+              <span class="approval-step-value">{{ leaveApplication.level1Approver.firstName }} {{ leaveApplication.level1Approver.lastName }}</span>
             </div>
             <div class="mb-1">
               <strong>Date:</strong>
-              <span style="color: #333;">{{ leaveApplication.level1ApprovedDate | date: 'MMM d, yyyy h:mm a' }}</span>
+              <span class="approval-step-value">{{ leaveApplication.level1ApprovedDate | date: 'MMM d, yyyy h:mm a' }}</span>
             </div>
             <div *ngIf="leaveApplication.level1Reason" class="mb-1">
               <strong>Reason:</strong>
-              <span style="color: #333;">{{ leaveApplication.level1Reason }}</span>
+              <span class="approval-step-value">{{ leaveApplication.level1Reason }}</span>
             </div>
           </div>
 
-          <div *ngIf="!leaveApplication?.level1Approver" style="font-size: 13px; color: #999; font-style: italic;">
+          <div *ngIf="!leaveApplication?.level1Approver" class="approval-step-pending">
             Pending approval
           </div>
         </div>
@@ -116,32 +122,32 @@
     </div>
 
     <!-- Level 2 Approval (only for 2-level templates) -->
-    <div class="approval-step p-3"
+    <div class="approval-step" [class.approval-step--done]="leaveApplication?.level2Approver"
          *ngIf="leaveApplication?.leaveTemplate?.approvalLevel === '2 Level'"
-         style="background: white; border-radius: 6px; border-left: 4px solid {{ leaveApplication?.level2Approver ? '#4caf50' : '#ccc' }};">
+         style="border-left: 4px solid {{ leaveApplication?.level2Approver ? '#4caf50' : '#ccc' }};">
       <div class="d-flex align-items-start">
-        <mat-icon [style.color]="leaveApplication?.level2Approver ? '#4caf50' : '#999'" class="me-2">
+        <mat-icon [style.color]="leaveApplication?.level2Approver ? 'var(--hrm-success)' : 'var(--hrm-muted)'" class="me-2">
           {{ leaveApplication?.level2Approver ? 'check_circle' : 'radio_button_unchecked' }}
         </mat-icon>
-        <div class="flex-grow-1">
-          <div style="font-weight: 600; font-size: 14px; margin-bottom: 8px;">Level 2 Approval</div>
+        <div class="flex-grow-1 approval-step-body">
+          <div class="approval-step-title">Level 2 Approval</div>
 
-          <div *ngIf="leaveApplication?.level2Approver" style="font-size: 13px; color: #666;">
+          <div *ngIf="leaveApplication?.level2Approver" class="approval-step-meta">
             <div class="mb-1">
               <strong>Approved by:</strong>
-              <span style="color: #333;">{{ leaveApplication.level2Approver.firstName }} {{ leaveApplication.level2Approver.lastName }}</span>
+              <span class="approval-step-value">{{ leaveApplication.level2Approver.firstName }} {{ leaveApplication.level2Approver.lastName }}</span>
             </div>
             <div class="mb-1">
               <strong>Date:</strong>
-              <span style="color: #333;">{{ leaveApplication.level2ApprovedDate | date: 'MMM d, yyyy h:mm a' }}</span>
+              <span class="approval-step-value">{{ leaveApplication.level2ApprovedDate | date: 'MMM d, yyyy h:mm a' }}</span>
             </div>
             <div *ngIf="leaveApplication.level2Reason" class="mb-1">
               <strong>Reason:</strong>
-              <span style="color: #333;">{{ leaveApplication.level2Reason }}</span>
+              <span class="approval-step-value">{{ leaveApplication.level2Reason }}</span>
             </div>
           </div>
 
-          <div *ngIf="!leaveApplication?.level2Approver" style="font-size: 13px; color: #999; font-style: italic;">
+          <div *ngIf="!leaveApplication?.level2Approver" class="approval-step-pending">
             {{ leaveApplication?.level1Approver ? 'Pending Level 2 approval' : 'Awaiting Level 1 approval first' }}
           </div>
         </div>
@@ -150,8 +156,8 @@
   </div>
 </div>
 
-<div mat-dialog-actions class="d-flex align-items-center justify-content-between">
-  <button mat-button type="button" (click)="closeModal()">
+<div mat-dialog-actions>
+  <button mat-stroked-button type="button" (click)="closeModal()">
     {{ 'leave.close' | translate }}
   </button>
 </div>

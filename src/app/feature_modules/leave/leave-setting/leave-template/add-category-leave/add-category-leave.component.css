@@ -1,0 +1,28 @@
+.category-question {
+  flex: 1 1 50%;
+  min-width: 0;
+  color: var(--hrm-text-secondary);
+  font-size: var(--hrm-text-base);
+}
+
+.category-control {
+  flex: 1 1 50%;
+  min-width: 0;
+}
+
+.review-card {
+  border: 1px solid var(--hrm-border);
+  border-radius: var(--hrm-radius-lg);
+  padding: var(--hrm-space-4);
+}
+
+.review-row {
+  color: var(--hrm-text-secondary);
+  font-size: var(--hrm-text-sm);
+}
+
+.review-row b {
+  color: var(--hrm-text);
+  font-weight: 600;
+  text-align: right;
+}

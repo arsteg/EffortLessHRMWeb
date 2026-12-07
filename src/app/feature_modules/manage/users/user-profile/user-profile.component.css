@@ -1,0 +1,22 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.user-profile {
+  max-width: 960px;
+}
+
+.user-profile-heading {
+  min-width: 0;
+}
+
+.user-profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--hrm-space-2);
+  margin-top: var(--hrm-space-5);
+  padding-top: var(--hrm-space-4);
+  border-top: 1px solid var(--hrm-border);
+}

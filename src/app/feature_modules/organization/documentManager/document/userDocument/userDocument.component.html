@@ -1,47 +1,48 @@
-<div class="row me-0">
-    <div class="col-md-8">
+<div class="row g-4 py-3">
+    <div class="col-lg-8 col-12">
         <hrm-table [data]="userDocuments" [columns]="columns" [showExport]="'none'" [showSearch]="true"
             (actionClicked)="onActionClick($event)"></hrm-table>
     </div>
-    <div class="col-md-4 border-start">
-        <h2 class="contentHeading p-1">Add/Edit Document</h2>
-        <form [formGroup]="userDocumentForm" (ngSubmit)="isEdit ? updateDocument() : addDocument()"
-            class="p-3 bg-light border rounded">
+    <div class="col-lg-4 col-12">
+    <div class="hrm-card">
+        <div class="hrm-card-header"><h2 class="hrm-card-title">Add/Edit Document</h2></div>
+        <form [formGroup]="userDocumentForm" (ngSubmit)="isEdit ? updateDocument() : addDocument()">
 
-            <div class="form-group">
-                <label for="user">User</label>
-                <select id="user" class="form-control" formControlName="user" required>
+            <div class="form-group mb-3">
+                <label for="user" class="form-label">User</label>
+                <select id="user" class="form-select" formControlName="user" required>
                     <option *ngFor="let user of usersList" [value]="user">{{ user.firstName + ' ' + user.lastName }}
                     </option>
                 </select>
             </div>
 
-            <div class="form-group">
-                <label for="name">Name</label>
+            <div class="form-group mb-3">
+                <label for="name" class="form-label">Name</label>
                 <input type="text" id="name" class="form-control" formControlName="name" required>
             </div>
 
-            <div class="form-group">
-                <label for="date">Date</label>
+            <div class="form-group mb-3">
+                <label for="date" class="form-label">Date</label>
                 <input type="date" id="date" class="form-control" formControlName="date">
             </div>
 
-            <div class="form-group">
-                <label for="URL">URL</label>
+            <div class="form-group mb-3">
+                <label for="URL" class="form-label">URL</label>
                 <input type="text" id="URL" class="form-control" formControlName="URL">
             </div>
 
-            <div class="form-group row mt-2">
-                <div class="col-sm-2">
-                    <button type="submit" mat-flat-button class="addBtn" [disabled]="userDocumentForm.invalid">{{
+            <div class="d-flex flex-row-reverse flex-wrap gap-2 mt-4">
+                <div>
+                    <button type="submit" mat-flat-button color="primary" [disabled]="userDocumentForm.invalid">{{
                         isEdit ?
                         'Update' : 'Add' }}</button>
                 </div>
-                <div class="col-sm-2">
+                <div>
                     <button type="button" *ngIf="isEdit" (click)="isEdit = false"
-                        class="btn btn-secondary">Cancel</button>
+                        mat-stroked-button>Cancel</button>
                 </div>
             </div>
         </form>
+    </div>
     </div>
 </div>

@@ -15,18 +15,18 @@
   <div class="col-12 col-md-6 login-main-container">
     <!--mobile logo & intro-->
     <div class="d-md-none">
-      <div class="logo-container text-center">
+      <div class="logo-container">
         <img src="assets/logo/expanded-logo.svg" alt="Effortless HRM" class="login-logo" />
       </div>
       <div class="login-intro text-center">
-        <h1 class="login-intro-text text-primary pt-3 pb-5" translate>
+        <h1 class="login-intro-text" translate>
           login.intro
         </h1>
       </div>
     </div>
     <!--mobile logo & intro end-->
     <div class="login-container">
-      <h1 class="text-center fs-4 fw-normal" translate>login.title</h1>
+      <h1 class="login-title" translate>login.title</h1>
       <div class="login-box">
         <form (ngSubmit)=onSubmit() [formGroup]="loginForm" class="needs-validation">
           <mat-form-field class="w-100">
@@ -61,7 +61,7 @@
             </mat-error>
           </mat-form-field>
 
-          <div class="mb-3 text-end">
+          <div class="login-form-meta">
               <a routerLink="/forgotPassword" translate>
                 login.forgot_password
               </a>
@@ -76,13 +76,13 @@
             </button>
           </div>
 
-          <div *ngIf="errorMessage" class="text-danger" role="alert">
+          <div *ngIf="errorMessage" class="login-alert" role="alert">
             {{ errorMessage }}
           </div>
 
         </form>
       </div>
-      <div class="card-footer py-3 border-0">
+      <div class="login-footer">
         <div class="text-center">
           {{'login.dont_have_an_account' | translate}} <a routerLink="/register">{{'login.create_one' | translate}}</a>
         </div>

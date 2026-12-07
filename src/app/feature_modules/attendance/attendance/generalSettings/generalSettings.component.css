@@ -1,15 +1,56 @@
-.nav-link.activeTab {
-  background-color: #ff7b1d; 
-  color: #fff !important; 
+.gs-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hrm-space-4);
+  padding: var(--hrm-space-3) 0;
+  border-top: 1px solid var(--hrm-border);
 }
-.nav-link{
-  color: #64728c !important; 
+
+.gs-row label {
+  margin: 0;
+  color: var(--hrm-text);
+  font-size: var(--hrm-text-base);
+  font-weight: var(--hrm-weight-medium);
 }
-.nav-link:hover {
-  border-color: #ffcba6 #ffcba6 #ffcba6 !important ;
+
+.gs-row .form-check {
+  flex: 0 0 auto;
+  padding-left: 0;
 }
-:host ::ng-deep .pagination .ngx-pagination .current {
-  background: #76bc21 !important;
-  border: transparent !important;
-  border-radius: 20px !important;
+
+.gs-row .form-check-input {
+  float: none;
+  margin: 0;
+}
+
+.gs-table-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hrm-space-3);
+  padding: var(--hrm-space-3) var(--hrm-space-4);
+  border-bottom: 1px solid var(--hrm-border);
+}
+
+.gs-sortable {
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.gs-subpanel {
+  margin-top: var(--hrm-space-3);
+  padding: var(--hrm-space-4);
+  border: 1px solid var(--hrm-border);
+  border-radius: var(--hrm-radius-md);
+  background: var(--hrm-surface-subtle);
+}
+
+@media (min-width: 576px) {
+  /* The frequency select has no label of its own; line it up with the Limit input. */
+  .gs-frequency {
+    padding-top: 29px;
+  }
 }

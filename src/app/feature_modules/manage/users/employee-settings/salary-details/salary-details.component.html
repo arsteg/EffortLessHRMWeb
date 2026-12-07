@@ -1,4 +1,4 @@
-<div *ngIf="!showAddSalaryDetails" class="bg-white">
+<div *ngIf="!showAddSalaryDetails">
     <div class="position-relative" *ngIf="showAddButton">
       <button mat-flat-button class="position-absolute end-0" color="primary" (click)="isEdit=false; showAddSalaryDetails=true;">
         {{ 'employee.add' | translate }}

@@ -8,28 +8,28 @@
 </div>
 
 <div mat-dialog-content>
-    <div class="">
-        <div class="table-responsive">
-        <table class="table table-bordered">
-            <tr>
-                <td class="fw-bold">{{'expenses.employee' | translate}}</td>
-                <td>{{getUser(report?.employee)}}</td>
-            </tr>
-            <tr>
-                <td class="fw-bold">{{'expenses.category' | translate}}</td>
-                <td>{{getCategory(report?.category)}}</td>
-            </tr>
-            <tr>
-                <td class="fw-bold">{{'expenses.amount' | translate}}</td>
-                <td>{{advanceReport?.amount}}</td>
-            </tr>
-            <tr>
-                <td class="fw-bold">{{'status' | translate}}</td>
-                <td>{{advanceReport?.status}}</td>
-            </tr>
+    <div>
+        <div>
+        <div class="hrm-detail-list">
+            <div>
+                <div class="hrm-detail-label">{{'expenses.employee' | translate}}</div>
+                <div class="hrm-detail-value">{{getUser(report?.employee)}}</div>
+            </div>
+            <div>
+                <div class="hrm-detail-label">{{'expenses.category' | translate}}</div>
+                <div class="hrm-detail-value">{{getCategory(report?.category)}}</div>
+            </div>
+            <div>
+                <div class="hrm-detail-label">{{'expenses.amount' | translate}}</div>
+                <div class="hrm-detail-value">{{advanceReport?.amount}}</div>
+            </div>
+            <div>
+                <div class="hrm-detail-label">{{'status' | translate}}</div>
+                <div class="hrm-detail-value"><span class="hrm-badge" [ngClass]="{'hrm-badge--success': advanceReport?.status === 'Approved', 'hrm-badge--danger': advanceReport?.status === 'Rejected', 'hrm-badge--neutral': advanceReport?.status === 'Cancelled', 'hrm-badge--pending': advanceReport?.status !== 'Approved' && advanceReport?.status !== 'Rejected' && advanceReport?.status !== 'Cancelled'}">{{advanceReport?.status}}</span></div>
+            </div>
 
-            <tr>
-                <td class="fw-bold">{{'admin' | translate}}
+            <div>
+                <div class="hrm-detail-label">{{'admin' | translate}}
                     @switch(expenseService.advanceReport.getValue().status){
                         @case('Level 1 Approval Pending'){ {{'expenses.pending' | translate}} }
                         @case('Level 2 Approval Pending'){ {{'expenses.pending' | translate}} }
@@ -38,10 +38,10 @@
                         @case('Cancelled'){ {{'expenses.cancelled' | translate}} }
                     }
                     {{'comment' | translate}}
-                </td>
-                <td>{{advanceReport?.primaryApprovalReason || advanceReport?.comment }}</td>
-            </tr>
-        </table>
+                </div>
+                <div class="hrm-detail-value">{{advanceReport?.primaryApprovalReason || advanceReport?.comment }}</div>
+            </div>
+        </div>
         </div>
     </div>
 </div>

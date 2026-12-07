@@ -88,7 +88,7 @@
 
             </div>
 
-            <mat-form-field class="w-50">
+            <mat-form-field class="w-100">
                 <mat-label>{{'expenses.effective_date' | translate}}</mat-label>
                 <input matInput [matDatepicker]="picker" formControlName="effectiveDate">
                 <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
@@ -100,10 +100,10 @@
             </mat-form-field>
         </div>
 
-        <div mat-dialog-actions class="d-flex align-items-center justify-content-between"
+        <div mat-dialog-actions
             *ngIf="changeMode == 'Add' || 'Update'">
             <div>
-                <button mat-flat-button type="button"
+                <button mat-stroked-button type="button"
                     (click)="templateAssignmentForm.reset(); dialogRef.close()">{{'expenses.cancel' |
                     translate}}</button>
                 <!-- @if(changeMode === 'Update' || changeMode === 'Add'){

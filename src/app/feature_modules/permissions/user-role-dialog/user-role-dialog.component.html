@@ -1,5 +1,5 @@
-<div class="d-flex justify-content-between p-1">
-    <h4 mat-dialog-title>{{isEdit ? ('permissions.edit_user_role' | translate) : ('permissions.add_user_role' | translate)}}</h4>
+<div class="d-flex justify-content-between align-items-center pe-2">
+    <h4 mat-dialog-title class="mb-0">{{isEdit ? ('permissions.edit_user_role' | translate) : ('permissions.add_user_role' | translate)}}</h4>
     <button type="button" mat-dialog-close mat-icon-button aria-label="Close dialog"><mat-icon>close</mat-icon></button>
 </div>
 <mat-dialog-content>
@@ -27,8 +27,8 @@
       </mat-error>
     </mat-form-field>
 
-    <div class="d-flex justify-content-between mt-3">
-        <button mat-flat-button mat-dialog-close>Cancel</button>
+    <div class="d-flex justify-content-end gap-2 mt-3">
+        <button mat-stroked-button mat-dialog-close>Cancel</button>
         <button mat-flat-button color="primary" (click)="onSubmit()" [disabled]="userRoleForm.invalid">
           {{isEdit ? ('Update' | translate) : ('Add' | translate)}}
         </button>

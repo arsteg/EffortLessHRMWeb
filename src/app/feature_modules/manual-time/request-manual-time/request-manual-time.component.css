@@ -1,0 +1,14 @@
+/* Desktop: the Add button floats over the table toolbar. Phones: it sits above it. */
+.rmt-add {
+  position: absolute;
+  right: 0;
+  z-index: 1;
+}
+
+@media (max-width: 767.98px) {
+  .rmt-add {
+    position: static;
+    display: flex;
+    margin: var(--hrm-space-2) 0 var(--hrm-space-3) auto;
+  }
+}

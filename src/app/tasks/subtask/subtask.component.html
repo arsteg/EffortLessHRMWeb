@@ -5,11 +5,11 @@
             <div class="col-md-12">
                 <div class="row mb-3">
                     <div class="col-12 align-self-center">
-                        <div class="sub-header py-1 px-3 align-self-center d-sm-flex w-100 rounded">
-                            <div class="w-sm-100 pt-2 mr-auto">
-                                <h3 class="mb-0">Sub Task Details</h3>
+                        <div class="hrm-page-header mb-0">
+                            <div>
+                                <h3 class="hrm-page-title">Sub Task Details</h3>
                             </div>
-                            <ol class="breadcrumb bg-transparent align-self-center ms-auto m-0 p-0">
+                            <ol class="hrm-page-actions m-0 p-0">
                                 <button (click)="goBack()"
                                     class="btn submenuTab active rounded-pill">
                                     <span class="bi bi-arrow-left"> Back</span>
@@ -22,31 +22,31 @@
                 <form class="taskDetails" [formGroup]="updateForm">
                     <div class="row mb-3">
                         <div class="col-12 align-self-center">
-                            <div class="sub-header mt-0 py-3 px-3 align-self-center w-100 rounded">
+                            <div class="tk-panel">
                                 <!-- Breadcrumb: Parent Task > Sub Task -->
-                                <div class="issue-type my-3">
-                                    <i class="bi bi-list-task btn-act px-1 rounded"></i>
+                                <div class="issue-type">
+                                    <i class="bi bi-list-task btn-act"></i>
                                     <span (click)="gotoParentTask(parentTask)"
-                                        class="parent rounded px-2 py-1"
+                                        class="parent"
                                         [tooltip]="(parentTask?.taskNumber || '') + ': ' + (parentTask?.taskName || '')">
                                         {{ getProjectNameInitials(parentTask?.project?.projectName) }}-{{parentTask?.taskNumber}}
                                     </span> /
-                                    <i class="bi bi-diagram-3 btn-act px-1 rounded mx-2"></i>
+                                    <i class="bi bi-diagram-3 btn-act"></i>
                                     <span [tooltip]="(subtask?.task?.taskNumber || '') + ': ' + (subtask?.task?.taskName || '')">
                                         {{ getProjectNameInitials(subtask?.task?.project?.projectName) }}-{{subtask?.task?.taskNumber}}
                                     </span>
                                 </div>
 
-                                <div class="d-flex align-items-center">
+                                <div class="tk-meta-bar">
                                     <!-- Status dropdown -->
                                     <div ngbDropdown class="d-inline-block">
-                                        <button class="btn dropdown-toggle status" [title]="subtask?.task?.status"
+                                        <button class="btn dropdown-toggle tk-status-btn" [title]="subtask?.task?.status"
                                             id="dropdownMenuButton" ngbDropdownToggle [ngClass]="{
-                                            'bg-warning text-white': subtask?.task?.status === 'In Progress',
-                                            'bg-success text-white': subtask?.task?.status === 'Done',
-                                            'bg-danger text-white': subtask?.task?.status === 'ToDo',
-                                            'bg-secondary text-white': subtask?.task?.status === 'Closed',
-                                            'bg-primary text-white': subtask?.task?.status === 'Active'
+                                            'tk-status--progress': subtask?.task?.status === 'In Progress',
+                                            'tk-status--done': subtask?.task?.status === 'Done',
+                                            'tk-status--todo': subtask?.task?.status === 'ToDo',
+                                            'tk-status--closed': subtask?.task?.status === 'Closed',
+                                            'tk-status--active': subtask?.task?.status === 'Active'
                                         }">
                                             <i class="fa fa-tasks"></i>
                                             {{ subtask?.task?.status }}
@@ -67,7 +67,7 @@
 
                                     <!-- Priority dropdown -->
                                     <div ngbDropdown class="d-inline-block">
-                                        <button class="btn dropdown-toggle" id="dropdownMenuButton2" ngbDropdownToggle>
+                                        <button class="btn dropdown-toggle tk-priority-btn" id="dropdownMenuButton2" ngbDropdownToggle>
                                             <img class="align-self-center"
                                                 [src]="selectedPriority ? selectedPriority?.url : getTaskPriorityUrl(subtask?.task?.priority)"
                                                 [title]="subtask?.task?.priority" height="24" width="24">
@@ -90,22 +90,20 @@
                                     <!-- Assignee -->
                                     <div ngbDropdown class="d-inline-block">
                                         <ng-container *ngIf="assignee && assignee.length === 0;">
-                                            <button type="button" class="btn btn-outline-primary"
+                                            <button type="button" class="btn btn-sm btn-outline-secondary"
                                                 id="dropdownBasic1" ngbDropdownToggle>
                                                 Toggle dropdown
                                             </button>
                                             <span type="button"
-                                                class="btn btn-sm rounded-pill btn-primary px-2 dropdown-toggle dropdown-toggle-no-caret"
+                                                class="btn btn-sm btn-outline-secondary rounded-pill px-3 dropdown-toggle dropdown-toggle-no-caret"
                                                 ngbDropdownToggle>Assignee <i class="bi bi-chevron-down"></i></span>
 
                                             <div ngbDropdownMenu aria-labelledby="dropdownBasic1">
                                                 <button ngbDropdownItem *ngFor="let assignee of projectUser"
                                                     [value]="assignee?.user?.id">
-                                                    <p *ngIf="assignee.user != null" class="ps-4 py-2 mb-1"
-                                                        style="font-size: 13px;"
+                                                    <p *ngIf="assignee.user != null" class="tk-person-option"
                                                         (click)="addUserToTask(subtask?.task?.id, assignee.user.id)">
-                                                        <span class="letter p-1 rounded text-light"
-                                                            style="font-size: 12px;"
+                                                        <span class="letter"
                                                             [tooltip]="(assignee?.user?.firstName | titlecase) + ' ' + (assignee?.user?.lastName | titlecase)"
                                                             [style.background-color]="commonservice.getRandomColor(assignee?.user?.firstName?.charAt(0) | uppercase)">
                                                             {{ assignee?.user?.firstName?.charAt(0) | uppercase }}
@@ -120,7 +118,7 @@
 
                                         <div class="user-container btn-group align-items-center"
                                             *ngFor="let user of assignee;" id="dropdownBasic2" ngbDropdown>
-                                            <span class="letters p-1 rounded text-light"
+                                            <span class="letters"
                                                 [tooltip]="(user?.user?.firstName | titlecase) + ' ' + (user?.user?.lastName | titlecase)"
                                                 [style.background-color]="commonservice.getRandomColor(user?.user?.firstName?.charAt(0) | uppercase)">
                                                 {{ user?.user?.firstName?.charAt(0) | uppercase }}&nbsp;{{
@@ -137,20 +135,17 @@
                                             <div ngbDropdownMenu aria-labelledby="dropdownBasic2">
                                                 <button ngbDropdownItem (click)="removeAssignee()"
                                                     *ngIf="assignee.length === 1 && assignee[0]?.id">
-                                                    <span class="ps-2 py-2 mb-1" style="font-size: 13px;">
-                                                        <i class="bi bi-person-circle me-3 text-secondary"
-                                                            style="font-size: 20px"></i>
+                                                    <span class="tk-person-option">
+                                                        <i class="bi bi-person-circle me-2 text-secondary"></i>
                                                         Unassigned
                                                     </span>
                                                 </button>
 
                                                 <button ngbDropdownItem *ngFor="let assignee of projectUser"
                                                     [value]="assignee?.user?.id">
-                                                    <p *ngIf="assignee.user != null" class="ps-2 py-2 mb-1"
-                                                        style="font-size: 13px;"
+                                                    <p *ngIf="assignee.user != null" class="tk-person-option"
                                                         (click)="addUserToTask(subtask?.task?.id, assignee.user.id)">
-                                                        <span class="letters p-1 rounded text-light"
-                                                            style="font-size: 12px;"
+                                                        <span class="letters"
                                                             [tooltip]="(assignee?.user?.firstName | titlecase) + ' ' + (assignee?.user?.lastName | titlecase)"
                                                             [style.background-color]="commonservice.getRandomColor(assignee?.user?.firstName?.charAt(0) | uppercase)">
                                                             {{ assignee?.user?.firstName?.charAt(0) | uppercase
@@ -164,18 +159,18 @@
                                         </div>
                                     </div>
 
-                                    <span>|</span>
+                                    <span class="tk-sep">|</span>
 
-                                    <span class="text-muted">&nbsp;&nbsp;<strong>Reporter:</strong>&nbsp;{{subtask?.task?.createdBy?.firstName | titlecase}}&nbsp;{{subtask?.task?.createdBy?.lastName | titlecase}}&nbsp;&nbsp;</span>
+                                    <span class="tk-meta-text"><strong>Reporter:</strong>&nbsp;{{subtask?.task?.createdBy?.firstName | titlecase}}&nbsp;{{subtask?.task?.createdBy?.lastName | titlecase}}&nbsp;&nbsp;</span>
 
-                                    <div class="mx-3 mt-2">
-                                        <i class="bi bi-trash actions" title="Delete Task" data-bs-toggle="modal"
+                                    <div>
+                                        <i class="bi bi-trash tk-icon-btn tk-icon-btn--danger" title="Delete Task" data-bs-toggle="modal"
                                             data-bs-target="#deleteModal"></i>
                                     </div>
 
-                                    <div class="d-flex justify-content-between mt-3">
+                                    <div class="tk-meta-actions">
                                         <div>
-                                            <button mat-flat-button class="mx-2" (click)="goBack()"
+                                            <button mat-stroked-button (click)="goBack()"
                                                 type="button">Cancel</button>
                                         </div>
                                         <div>
@@ -186,11 +181,11 @@
                                 </div>
 
                                 <!-- Task Name -->
-                                <div class="row mt-3">
-                                    <label for="taskName" class="text-start">Task</label>
+                                <div>
+                                    <label for="taskName" class="tk-field-label">Task</label>
                                 </div>
                                 <input type="text" name="taskName" id="project"
-                                    class="form-control input pt-0" *ngIf="subtask?.task?.id"
+                                    class="form-control tk-title-input" *ngIf="subtask?.task?.id"
                                     formControlName="taskName"
                                     onkeydown="return event.key != 'Enter';"
                                     [(ngModel)]="subtask?.task.taskName" required>
@@ -202,16 +197,15 @@
                                 </div>
 
                                 <!-- Description -->
-                                <div class="row mt-3">
-                                    <b class="text-start">Description</b>
+                                <div>
+                                    <b class="tk-field-label">Description</b>
                                 </div>
                                 <div *ngIf="!subtask?.task?.description && !showEditor">
-                                    <div (click)="onInputClick()" class="form-control px-0 form-feild"
-                                        style="height:50px">
+                                    <div (click)="onInputClick()" class="form-control tk-desc-empty">
                                     </div>
                                 </div>
                                 <div *ngIf="!showEditor && subtask?.task?.description" (click)="onInputClick()">
-                                    <div id="description" class="editorContent w-100"
+                                    <div id="description" class="editorContent tk-desc w-100"
                                         [innerHTML]="subtask?.task?.description">
                                     </div>
                                 </div>
@@ -229,27 +223,27 @@
                                 <!-- Attachments -->
                                 <div class="col-12 col-sm-6">
                                     <label for="fileUpload6"
-                                        class="file-upload btn btn-block rounded-pill shadow my-3">
+                                        class="file-upload tk-upload">
                                         <i class="fa fa-paperclip me-2"></i> Add attachment<input id="fileUpload6"
                                             type="file" (change)="onFileSelect($event)" multiple
                                             style="display: none;">
                                     </label>
-                                    <ul type="none">
-                                        <li class="contentHeading p-2" *ngFor="let files of selectedFiles">
+                                    <ul type="none" class="tk-file-list">
+                                        <li *ngFor="let files of selectedFiles">
                                             {{files.name}}
                                         </li>
                                     </ul>
                                 </div>
 
-                                <div class="d-flex row" *ngIf="subTaskDetail != null">
+                                <div class="tk-attachments" *ngIf="subTaskDetail != null">
                                     <ng-container *ngFor="let attachment of taskAttachment; let i = index">
-                                        <div class="col-md-2 mb-5" *ngIf="!attachment?.comment">
+                                        <div *ngIf="!attachment?.comment">
 
                                             <!-- Image attachments -->
                                             <div class="cardAttachment text-center"
                                                 *ngIf="attachment?.attachmentType == 'image/png' || attachment?.attachmentType == 'image/jpg' || attachment?.attachmentType == 'image/jpeg' || attachment?.attachmentType == 'image/avif' || attachment?.attachmentType == 'image/webp' || attachment?.attachmentType == 'image/gif'">
                                                 <button type="button"
-                                                    class="bi bi-trash btn text-danger text-right deleteAttachment"
+                                                    class="bi bi-trash text-danger deleteAttachment"
                                                     (click)="deleteTaskAttachment(attachment.id)"></button>
                                                 <img src="{{attachment.url}}" class="card-img-top" alt="..."
                                                     data-bs-toggle="modal" data-bs-target="#bigAttachmentModal"
@@ -263,7 +257,7 @@
                                             <div class="cardAttachment text-center"
                                                 *ngIf="attachment?.attachmentType == 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'">
                                                 <button type="button"
-                                                    class="bi bi-trash btn text-danger text-right deleteAttachment"
+                                                    class="bi bi-trash text-danger deleteAttachment"
                                                     (click)="deleteTaskAttachment(attachment.id)"></button>
                                                 <a href="{{attachment.url}}" class="card-img-top">
                                                     <i class="bi bi-file-earmark-spreadsheet file"></i>
@@ -277,7 +271,7 @@
                                             <div class="cardAttachment text-center"
                                                 *ngIf="attachment?.attachmentType == 'image/svg+xml'">
                                                 <button type="button"
-                                                    class="bi bi-trash btn text-danger text-right deleteAttachment"
+                                                    class="bi bi-trash text-danger deleteAttachment"
                                                     (click)="deleteTaskAttachment(attachment.id)"></button>
                                                 <a href="{{attachment.url}}" class="card-img-top">
                                                     <i class="bi bi-filetype-svg file"></i>
@@ -291,7 +285,7 @@
                                             <div class="cardAttachment text-center"
                                                 *ngIf="attachment?.attachmentType == 'application/pdf'">
                                                 <button type="button"
-                                                    class="bi bi-trash btn text-danger text-right deleteAttachment"
+                                                    class="bi bi-trash text-danger deleteAttachment"
                                                     (click)="deleteTaskAttachment(attachment.id)"></button>
                                                 <a href="{{attachment.url}}" class="card-img-top">
                                                     <i class="bi bi-filetype-pdf file"></i>
@@ -305,7 +299,7 @@
                                             <div class="cardAttachment text-center"
                                                 *ngIf="attachment?.attachmentType == 'application/json'">
                                                 <button type="button"
-                                                    class="bi bi-trash btn text-danger text-right deleteAttachment"
+                                                    class="bi bi-trash text-danger deleteAttachment"
                                                     (click)="deleteTaskAttachment(attachment.id)"></button>
                                                 <a href="{{attachment.url}}" class="card-img-top">
                                                     <i class="bi bi-filetype-json file"></i>
@@ -319,7 +313,7 @@
                                             <div class="cardAttachment text-center"
                                                 *ngIf="attachment?.attachmentType == 'text/plain'">
                                                 <button type="button"
-                                                    class="bi bi-trash btn text-danger text-right deleteAttachment"
+                                                    class="bi bi-trash text-danger deleteAttachment"
                                                     (click)="deleteTaskAttachment(attachment.id)"></button>
                                                 <a href="{{attachment.url}}" target="_blank"
                                                     download="{{attachment.attachmentName}}" class="card-img-top">
@@ -334,7 +328,7 @@
                                             <div class="cardAttachment text-center"
                                                 *ngIf="attachment?.attachmentType == 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'">
                                                 <button type="button"
-                                                    class="bi bi-trash btn text-danger text-right deleteAttachment"
+                                                    class="bi bi-trash text-danger deleteAttachment"
                                                     (click)="deleteTaskAttachment(attachment.id)"></button>
                                                 <a href="{{attachment.url}}" class="card-img-top">
                                                     <i class="bi bi-filetype-docx file"></i>
@@ -348,7 +342,7 @@
                                             <div class="cardAttachment text-center"
                                                 *ngIf="attachment?.attachmentType == 'text/csv'">
                                                 <button type="button"
-                                                    class="bi bi-trash btn text-danger text-right deleteAttachment"
+                                                    class="bi bi-trash text-danger deleteAttachment"
                                                     (click)="deleteTaskAttachment(attachment.id)"></button>
                                                 <a href="{{attachment.url}}" class="card-img-top">
                                                     <i class="bi bi-filetype-csv file"></i>
@@ -363,9 +357,9 @@
                                 </div>
 
                                 <!-- Dates -->
-                                <div class="row mt-3">
+                                <div class="row g-2 tk-dates">
                                     <div class="col-md-6">
-                                        <p class="dates mb-0">Created On: {{subtask?.task.createdOn | date: 'MMMM d, y, h:mm:ss a'}}</p>
+                                        <p class="dates">Created On: {{subtask?.task.createdOn | date: 'MMMM d, y, h:mm:ss a'}}</p>
                                     </div>
                                     <div class="col-md-6">
                                         <p class="dates">Updated On: {{subtask?.task.updatedOn | date: 'MMMM d, y, h:mm:ss a'}}</p>
@@ -378,9 +372,9 @@
                     <!-- Comments -->
                     <div class="row mb-3">
                         <div class="col-12 align-self-center">
-                            <div class="sub-header mt-3 py-3 px-3 align-self-center w-100 rounded">
-                                <div class="w-sm-100 pt-2 mr-auto border-bottom">
-                                    <h3 class="mb-0">Comments</h3>
+                            <div class="tk-panel">
+                                <div class="tk-panel-head">
+                                    <h3 class="tk-panel-title">Comments</h3>
                                 </div>
                                 <app-task-comment-list></app-task-comment-list>
                             </div>
@@ -395,7 +389,7 @@
         <button (click)="goBack()" class="btn submenuTab active rounded-pill">
             <span class="bi bi-arrow-left"> Back</span>
         </button>
-        <h2 class="mt-2">Sub Task Does Not Exist!</h2>
+        <h2 class="hrm-empty-title mt-3">Sub Task Does Not Exist!</h2>
     </div>
 </div>
 
@@ -404,7 +398,7 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-body">
-                <div class="d-flex justify-content-between">
+                <div class="d-flex justify-content-between align-items-center">
                     <div class="">
                         <h3 class="modal-title text-start">Delete Task</h3>
                     </div>
@@ -412,18 +406,17 @@
                         <button type="button" class="btn-close text-end" data-bs-dismiss="modal"></button>
                     </div>
                 </div>
-                <hr class="mt-0">
                 <div class="row">
-                    <div class="col-md-12 text-center">
-                        <h3>Do you really want to Delete?</h3>
+                    <div class="col-md-12">
+                        <h3 class="tk-confirm-text">Do you really want to Delete?</h3>
                     </div>
                 </div>
-                <div class="d-flex justify-content-between m-3">
+                <div class="tk-modal-actions">
                     <div>
-                        <button mat-flat-button class="mx-2" data-bs-dismiss="modal" type="button">Cancel</button>
+                        <button mat-stroked-button data-bs-dismiss="modal" type="button">Cancel</button>
                     </div>
                     <div>
-                        <button mat-flat-button class="addBtn" (click)="deleteTask()" data-bs-dismiss="modal"
+                        <button mat-flat-button color="warn" (click)="deleteTask()" data-bs-dismiss="modal"
                             type="submit">Delete</button>
                     </div>
                 </div>
@@ -437,7 +430,7 @@
     <div class="modal-dialog modal-xl">
         <div class="modal-content">
             <button type="button" class="btn-close m-3" data-bs-dismiss="modal" aria-label="Close"></button><br>
-            <div class="d-flex"> <span class="bi bi-image text-warning px-3" style="font-size: 40px;"></span>
+            <div class="tk-modal-caption"> <span class="bi bi-image"></span>
                 <small>{{selectedAttachment?.attachmentName }}<br>image - {{
                     convertBytesToKB(selectedAttachment?.attachmentSize) }}</small>
                 <div class="modal-body">
@@ -446,7 +439,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="carousel-item active text-center">
-                                        <img class="modal-image big-img w-75" [src]="selectedAttachment?.url" />
+                                        <img class="modal-image big-img" [src]="selectedAttachment?.url" />
                                     </div>
                                 </div>
                             </div>

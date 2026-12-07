@@ -1,38 +1,86 @@
-
 /* Nav Section */
 nav {
-  .spacer {
-    flex: 1 1 auto;
-  }
-  min-height: 80px;
+  min-height: 68px;
   height: auto;
-  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.05);
-  background-color: var(--white);
+  padding-block: var(--hrm-space-2);
+  border-bottom: 1px solid var(--hrm-border);
+  background-color: var(--hrm-surface);
+}
 
-  .navbar-nav {
-    align-items: flex-end;
+nav .container {
+  align-items: center;
+  gap: var(--hrm-space-2);
+}
 
-    .nav-link {
-      border: 0;
-      background: transparent;
-      min-height: 44px;
-      /** override Bootstrap's default link color **/
-      color: var(--grey) !important;
-      font-size: var(--size-16);
-      cursor: pointer;
+nav img {
+  width: auto;
+  height: 40px;
+}
 
-      mat-icon {
-        line-height: 1.5;
-      }
-    }
-  }
-  .login-link {
-    font-size: 18px;
-    text-decoration: none;
-  }
+.spacer {
+  flex: 1 1 auto;
+}
+
+nav .navbar-nav {
+  align-items: center;
+  gap: var(--hrm-space-1);
+}
+
+nav .navbar-nav .nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 40px;
+  padding: 0 var(--hrm-space-3);
+  border: 0;
+  border-radius: var(--hrm-radius-md);
+  background: transparent;
+  /** override Bootstrap's default link color **/
+  color: var(--hrm-text-secondary) !important;
+  font-size: var(--hrm-text-md);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--hrm-motion) var(--hrm-ease), color var(--hrm-motion) var(--hrm-ease);
+}
+
+nav .navbar-nav .nav-link:hover,
+nav .navbar-nav .nav-link[aria-expanded='true'] {
+  background: var(--hrm-surface-hover);
+  color: var(--hrm-text) !important;
+}
+
+nav .navbar-nav .nav-link mat-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--hrm-muted);
+  font-size: 18px;
+  line-height: 18px;
+}
+
+.login-link {
+  color: var(--hrm-text);
+  font-size: var(--hrm-text-md);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--hrm-motion) var(--hrm-ease);
+}
+
+.login-link:hover {
+  color: var(--hrm-action-text);
+}
+
+.lp-cta {
+  --mdc-filled-button-container-height: 40px;
+  font-size: var(--hrm-text-md);
 }
 
 @media (max-width: 575.98px) {
-  nav .container { gap: 4px; }
-  nav img { width: min(40vw, 180px); height: auto; }
+  nav .container {
+    gap: var(--hrm-space-1);
+  }
+
+  nav img {
+    width: min(40vw, 160px);
+    height: auto;
+  }
 }

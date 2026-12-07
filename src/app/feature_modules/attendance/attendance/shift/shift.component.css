@@ -1,15 +1,9 @@
-.colorPicker{
-    position: absolute;
-}
-
 .form-group {
-    margin-bottom: 1rem;
+  margin-bottom: var(--hrm-space-2);
 }
 
-mat-form-field {
-    margin-bottom: 0.5rem;
-}
-
-mat-error {
-    min-height: 20px;
+.form-group .form-label {
+  color: var(--hrm-text-secondary);
+  font-size: var(--hrm-text-sm);
+  font-weight: var(--hrm-weight-medium);
 }

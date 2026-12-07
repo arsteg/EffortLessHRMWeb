@@ -1,79 +1,170 @@
-
-// Custom Theming for Angular Material
-// For more information: https://material.angular.io/guide/theming
+// Angular Material theme for EffortlessHRM.
+// Colours here mirror src/app/styles/tokens.scss ("Ember & Ink"). Component
+// level refinements live in src/app/styles/material.scss and read the CSS
+// tokens directly so they follow the active light or dark theme.
 @use '@angular/material' as mat;
-// Plus imports for other components in your app.
 
-// Include the common styles for Angular Material. We include this here so that you only
-// have to load a single css file for Angular Material in your app.
-// Be sure that you only ever include this mixin once!
-// TODO(v15): As of v15 mat.legacy-core no longer includes default typography styles.
-//  The following line adds:
-//    1. Default typography styles for all components
-//    2. Styles for typography hierarchy classes (e.g. .mat-headline-1)
-//  If you specify typography styles for the components you use elsewhere, you should delete this line.
-//  If you don't need the default component typographies but still want the hierarchy styles,
-//  you can delete this line and instead use:
-//    `@include mat.legacy-typography-hierarchy(mat.define-legacy-typography-config());`
 @include mat.core();
 
-// Define the palettes for your theme using the Material Design palettes available in palette.scss
-// (imported above). For each palette, you can optionally specify a default, lighter, and darker
-// hue. Available color palettes: https://material.io/design/color/
-$custom-orange: (
-  50: #fcf1e7,
-  100: #f7d3b6,
-  200: #f3be92,
-  300: #eda060,
-  400: #e98d41,
-  500: #ad4c08,  // Accessible action shade of the existing orange brand
-  600: #873b06,
+$hrm-ember: (
+  50: #fff5ee,
+  100: #ffe8d9,
+  200: #ffd0b0,
+  300: #ffb07c,
+  400: #fb8c46,
+  500: #f26f1d,
+  600: #d9560e,
+  700: #c24a0c,
+  800: #a53e0a,
+  900: #7a2f0a,
+  A100: #ffd0b0,
+  A200: #ffb07c,
+  A400: #fb8c46,
+  A700: #d9560e,
   contrast: (
-    50: #000,
-    100: #000,
-    200: #000,
-    300: #000,
-    400: #000,
-    500: #fff,
-    600: #fff,
+    50: #1b222c,
+    100: #1b222c,
+    200: #1b222c,
+    300: #1b222c,
+    400: #1b222c,
+    500: #1b222c,
+    600: #ffffff,
+    700: #ffffff,
+    800: #ffffff,
+    900: #ffffff,
+    A100: #1b222c,
+    A200: #1b222c,
+    A400: #1b222c,
+    A700: #ffffff,
   )
 );
-$EffortLessHRMWeb-primary: mat.define-palette($custom-orange, 500, 100, 600);
-$EffortLessHRMWeb-accent: mat.define-palette(mat.$green-palette, 800);
-$EffortLessHRMWeb-warn: mat.define-palette(mat.$red-palette, 800);
 
-$custom-typography: mat.define-typography-config(
-  $font-family: '"Nunito Sans", sans-serif',
-  $headline-1: mat.define-typography-level(96px, 112px, 300),
-  $headline-2: mat.define-typography-level(60px, 72px, 300),
-  $headline-3: mat.define-typography-level(48px, 56px, 400),
-  $headline-4: mat.define-typography-level(34px, 40px, 400),
-  $headline-5: mat.define-typography-level(18px, 20px, 800),
-  $headline-6: mat.define-typography-level(18px, 20px, 600),
-  $subtitle-1: mat.define-typography-level(18px, 20px, 400),
-  $subtitle-2: mat.define-typography-level(14px, 24px, 500),
-  $body-1: mat.define-typography-level(16px, 24px, 400),
-  $body-2: mat.define-typography-level(14px, 20px, 400),
-  $button: mat.define-typography-level(14px, 14px, 500, uppercase),
-  $caption: mat.define-typography-level(12px, 20px, 400),
-  $overline: mat.define-typography-level(10px, 16px, 400, uppercase)
+$hrm-teal: (
+  50: #e6f7f5,
+  100: #c2ebe7,
+  200: #99ddd7,
+  300: #6ccdc5,
+  400: #3fbdb3,
+  500: #17a69c,
+  600: #11928a,
+  700: #0e7c76,
+  800: #0b6661,
+  900: #084b47,
+  A100: #99ddd7,
+  A200: #6ccdc5,
+  A400: #17a69c,
+  A700: #0e7c76,
+  contrast: (
+    50: #1b222c,
+    100: #1b222c,
+    200: #1b222c,
+    300: #1b222c,
+    400: #1b222c,
+    500: #ffffff,
+    600: #ffffff,
+    700: #ffffff,
+    800: #ffffff,
+    900: #ffffff,
+    A100: #1b222c,
+    A200: #1b222c,
+    A400: #ffffff,
+    A700: #ffffff,
+  )
 );
 
-@include mat.all-component-typographies($custom-typography);
+$hrm-red: (
+  50: #fef3f2,
+  100: #fee4e2,
+  200: #fecdca,
+  300: #fda29b,
+  400: #f97066,
+  500: #f04438,
+  600: #d92d20,
+  700: #b42318,
+  800: #912018,
+  900: #7a271a,
+  A100: #fecdca,
+  A200: #fda29b,
+  A400: #f04438,
+  A700: #b42318,
+  contrast: (
+    50: #1b222c,
+    100: #1b222c,
+    200: #1b222c,
+    300: #1b222c,
+    400: #1b222c,
+    500: #ffffff,
+    600: #ffffff,
+    700: #ffffff,
+    800: #ffffff,
+    900: #ffffff,
+    A100: #1b222c,
+    A200: #1b222c,
+    A400: #ffffff,
+    A700: #ffffff,
+  )
+);
 
-// Create the theme object. A theme consists of configurations for individual
-// theming systems such as "color" or "typography".
-$EffortLessHRMWeb-theme: mat.define-light-theme((
+$hrm-primary: mat.define-palette($hrm-ember, 700, 300, 800);
+$hrm-accent: mat.define-palette($hrm-teal, 700, 300, 800);
+$hrm-warn: mat.define-palette($hrm-red, 700, 300, 800);
+
+// Dark theme uses lighter steps so controls keep their contrast on dark surfaces.
+$hrm-primary-dark: mat.define-palette($hrm-ember, 400, 300, 500);
+$hrm-accent-dark: mat.define-palette($hrm-teal, 300, 200, 400);
+$hrm-warn-dark: mat.define-palette($hrm-red, 400, 300, 500);
+
+$hrm-font: '"Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
+
+$hrm-typography: mat.define-typography-config(
+  $font-family: $hrm-font,
+  $headline-1: mat.define-typography-level(56px, 64px, 700, $letter-spacing: -0.02em),
+  $headline-2: mat.define-typography-level(44px, 52px, 700, $letter-spacing: -0.02em),
+  $headline-3: mat.define-typography-level(36px, 44px, 700, $letter-spacing: -0.015em),
+  $headline-4: mat.define-typography-level(28px, 36px, 700, $letter-spacing: -0.01em),
+  // h1 – page titles
+  $headline-5: mat.define-typography-level(22px, 30px, 700, $letter-spacing: -0.01em),
+  // h2 – section and dialog titles
+  $headline-6: mat.define-typography-level(17px, 24px, 600, $letter-spacing: -0.005em),
+  // h3
+  $subtitle-1: mat.define-typography-level(15px, 22px, 600, $letter-spacing: 0),
+  // h4, table headers
+  $subtitle-2: mat.define-typography-level(13px, 20px, 600, $letter-spacing: 0),
+  // inputs, selects, lists
+  $body-1: mat.define-typography-level(14px, 20px, 400, $letter-spacing: 0),
+  // default body copy
+  $body-2: mat.define-typography-level(14px, 20px, 400, $letter-spacing: 0),
+  $button: mat.define-typography-level(14px, 20px, 600, $letter-spacing: 0),
+  $caption: mat.define-typography-level(12px, 16px, 400, $letter-spacing: 0),
+  $overline: mat.define-typography-level(11px, 16px, 600, $letter-spacing: 0.06em)
+);
+
+@include mat.all-component-typographies($hrm-typography);
+
+$hrm-light-theme: mat.define-light-theme((
   color: (
-    primary: $EffortLessHRMWeb-primary,
-    accent: $EffortLessHRMWeb-accent,
-    warn: $EffortLessHRMWeb-warn,
+    primary: $hrm-primary,
+    accent: $hrm-accent,
+    warn: $hrm-warn,
   ),
   density: -1,
-  typography: $custom-typography,
+  typography: $hrm-typography,
 ));
 
-// Include theme styles for core and each component used in your app.
-// Alternatively, you can import and @include the theme mixins for each component
-// that you are using.
-@include mat.all-component-themes($EffortLessHRMWeb-theme);
+$hrm-dark-theme: mat.define-dark-theme((
+  color: (
+    primary: $hrm-primary-dark,
+    accent: $hrm-accent-dark,
+    warn: $hrm-warn-dark,
+  ),
+));
+
+@include mat.all-component-themes($hrm-light-theme);
+
+// Comfortable 44px text fields throughout; `.densed-field` (36px) is defined in
+// styles/input.scss for filter bars.
+@include mat.form-field-density(-3);
+
+html[data-theme='dark'] {
+  @include mat.all-component-colors($hrm-dark-theme);
+}

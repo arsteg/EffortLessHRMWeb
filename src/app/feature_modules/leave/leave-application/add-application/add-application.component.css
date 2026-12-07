@@ -1,0 +1,19 @@
+.attachment-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 4px 10px;
+  border: 1px solid var(--hrm-border);
+  border-radius: var(--hrm-radius-pill);
+  background: var(--hrm-surface-subtle);
+  font-size: var(--hrm-text-sm);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: background-color var(--hrm-motion) var(--hrm-ease), border-color var(--hrm-motion) var(--hrm-ease);
+}
+
+.attachment-chip:hover {
+  border-color: var(--hrm-border-strong);
+  background: var(--hrm-surface-hover);
+}

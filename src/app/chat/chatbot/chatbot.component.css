@@ -1,87 +1,109 @@
 .chat-container {
-    display: flex;
-    flex-direction: column;
-    height: 450px;
-    /* Host is position: fixed at bottom: 80px / right: 20px (app.component.css).
-       Cap size so the panel always fits small viewports without changing desktop. */
-    max-height: calc(100dvh - 100px);
-    width: 400px;
-    max-width: calc(100vw - 40px);
-    margin: 0 auto;
-    border: 1px solid #ccc;
-    border-radius: var(--size-8);
-    overflow: hidden;
-    background-color: var(--neutral-grey);
+  display: flex;
+  flex-direction: column;
+  width: 400px;
+  max-width: calc(100vw - 40px);
+  height: 450px;
+  /* Host is position: fixed at bottom: 80px / right: 20px (app.component.css).
+     Cap size so the panel always fits small viewports without changing desktop. */
+  max-height: calc(100dvh - 100px);
+  margin: 0 auto;
+  border: 1px solid var(--hrm-border);
+  border-radius: var(--hrm-radius-lg);
+  background-color: var(--hrm-surface);
+  box-shadow: var(--hrm-overlay-shadow);
+  overflow: hidden;
 }
 
 .chat-header {
-    background-color: var(--hrm-action, #ad4c08);
-    color: var(--white);
-    padding: var(--size-10);
-    font-size: var(--size-18);
-    font-weight: bold;
+  padding: var(--hrm-space-3) var(--hrm-space-4);
+  background-color: var(--hrm-action);
+  color: var(--hrm-on-action);
+  font-size: var(--hrm-text-md);
+  font-weight: var(--hrm-weight-semibold);
+  line-height: 24px;
 }
 
 .chat-messages {
-    min-height: 0;
-    flex: 1;
-    padding: var(--size-10);
-    overflow-y: auto;
-    background-color: var(--white);
+  flex: 1;
+  min-height: 0;
+  padding: var(--hrm-space-3);
+  background-color: var(--hrm-surface);
+  overflow-y: auto;
 }
 
 .message {
-    display: flex;
-    margin-bottom: var(--size-10);
+  display: flex;
+  margin-bottom: var(--hrm-space-2);
 }
 
 .message.user {
-    justify-content: flex-end;
+  justify-content: flex-end;
 }
 
 .message.bot {
-    justify-content: flex-start;
+  justify-content: flex-start;
 }
 
 .message-bubble {
-    overflow-wrap: anywhere;
-    max-width: 70%;
-    padding: var(--size-10);
-    border-radius: 15px;
-    font-size: 14px;
-    line-height: 1.4;
+  max-width: 78%;
+  padding: var(--hrm-space-2) var(--hrm-space-3);
+  border-radius: var(--hrm-radius-lg);
+  color: var(--hrm-text);
+  font-size: var(--hrm-text-base);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
 }
 
 .message.user .message-bubble {
-    background-color: var(--hrm-action, #ad4c08);
-    color: var(--white);
-    border-top-right-radius: 0;
+  border-top-right-radius: var(--hrm-radius-xs);
+  background-color: var(--hrm-action);
+  color: var(--hrm-on-action);
 }
 
 .message.bot .message-bubble {
-    background-color: var(--neutral-grey);
-    border-top-left-radius: 0;
+  border-top-left-radius: var(--hrm-radius-xs);
+  background-color: var(--hrm-surface-sunken);
+}
+
+.chat-image {
+  max-width: 100%;
+  max-height: 200px;
+  margin-top: var(--hrm-space-2);
+  border-radius: var(--hrm-radius-md);
 }
 
 .chat-input {
-    display: flex;
-    padding: var(--size-10);
-    border-top: 1px solid #ccc;
-    background-color: var(--neutral-grey);
+  display: flex;
+  align-items: center;
+  gap: var(--hrm-space-1);
+  padding: var(--hrm-space-2) var(--hrm-space-3);
+  border-top: 1px solid var(--hrm-border);
+  background-color: var(--hrm-surface-subtle);
 }
 
 .chat-input input {
-    min-width: 0;
-    flex: 1;
-    padding: var(--size-10);
-    border: 1px solid #ccc;
-    border-radius: var(--size-4);
-    font-size: var(--size-14);
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 var(--hrm-space-3);
+  border: 1px solid var(--hrm-border-strong);
+  border-radius: var(--hrm-radius-md);
+  background: var(--hrm-surface);
+  color: var(--hrm-text);
+  font-size: var(--hrm-text-base);
+  transition: border-color var(--hrm-motion) var(--hrm-ease), box-shadow var(--hrm-motion) var(--hrm-ease);
+}
+
+.chat-input input:focus {
+  border-color: var(--hrm-action);
+  outline: none;
+  box-shadow: var(--hrm-focus-ring);
 }
 
 .loading-indicator {
-    text-align: center;
-    padding: var(--size-10);
-    font-size: var(--size-14);
-    color: var(--grey);
+  padding: var(--hrm-space-2);
+  color: var(--hrm-muted);
+  font-size: var(--hrm-text-sm);
+  text-align: center;
 }

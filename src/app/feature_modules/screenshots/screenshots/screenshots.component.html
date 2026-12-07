@@ -1,10 +1,10 @@
-<div class="row pb-2" [class.border-bottom]="screenshotRows.length > 0">
+<div class="row gx-3 gy-2 pb-2" [class.border-bottom]="screenshotRows.length > 0">
   <div class="col-lg-4 col-md-6 col-12">
-    <div class=" d-flex align-items-start">
+    <div class="d-flex align-items-start">
       <button mat-icon-button class="mt-1" (click)="SetPreviousDay()">
         <mat-icon>keyboard_arrow_left</mat-icon>
       </button>
-      <mat-form-field>
+      <mat-form-field class="flex-grow-1">
         <mat-label>Choose a date</mat-label>
         <input matInput [matDatepicker]="datepicker" [(ngModel)]="selectedDate" (dateChange)="showScreenShots()">
 
@@ -31,7 +31,7 @@
     </mat-select>
   </mat-form-field>
   
-  <div class="col-lg-4 col-md-8 col-12">
+  <div class="col-lg-4 col-md-8 col-12 ss-summary">
    
     <span>Today: {{padValue(totalHours)}} h {{padValue(totalMinutes)}} m</span>
     <span class="vr mx-2"></span>
@@ -42,12 +42,12 @@
       {{padValue(currentMonthTotalMinutes)}} m</span>
   </div>
 
-  <div class="col-lg-2 col-md-4 col-12 text-end">
-    <button mat-icon-button id="btnRefresh" class="refresh-btn ms-auto" (click)="showScreenShots()"
+  <div class="col-lg-2 col-md-4 col-12 ss-actions">
+    <button mat-icon-button id="btnRefresh" class="refresh-btn" (click)="showScreenShots()"
       [matTooltip]="'Refresh'">
       <mat-icon>sync</mat-icon>
     </button>
-    <button mat-icon-button (click)="deleteScreenShot()" class="delete-btn ms-2" [matTooltip]="'Delete'">
+    <button mat-icon-button (click)="deleteScreenShot()" class="delete-btn" [matTooltip]="'Delete'">
       <mat-icon>delete</mat-icon>
     </button>
   </div>
@@ -57,13 +57,13 @@
 
 <!-- Screenshot Row -->
 @if(screenshotRows.length === 0) {
-<div class="border text-center">
+<div class="hrm-empty">
   <img src="./assets/images/empty-data.svg" width="200px" alt="">
 </div>
 }
 <div *ngFor="let timeLog of screenshotRows; let index = index " class="row my-2">
-  <div class="d-flex my-2 align-items-center">
-    <span class="h4 mb-0">
+  <div class="ss-row-head">
+    <span class="ss-time">
       {{timeLog.col1.timeLabel}}
     </span>
     <mat-checkbox color="primary" [(ngModel)]="timeLog['isRowSelected']"
@@ -74,17 +74,17 @@
     @for(col of timeLog|keyvalue; track col.key){
     @if(col.key === 'col1' || col.key === 'col2' || col.key === 'col3' ||col.key === 'col4' ||col.key === 'col5'
     ||col.key === 'col6'){
-    <div class="col-lg-2 col-md-4 col-sm-6 py-2 px-1">
+    <div class="col-lg-2 col-md-4 col-6 py-2 px-1">
       @if(timeLog[col.key]?.url || timeLog[col.key]?.url) {
 
       <figure
         [matTooltip]="'Clicks: ' + (timeLog[col.key].clicks || 0) + ', Key Press: '+ (timeLog[col.key].keysPressed || 0) + ', Scroll: '+ (timeLog[col.key].scrolls || 0)"
-        class="bg-light" [matTooltipDisabled]="!timeLog[col.key]?.url">
+        [matTooltipDisabled]="!timeLog[col.key]?.url">
         @if(timeLog[col.key]?.url || timeLog[col.key]?.isManualTime){
-        <div class="form-check check">
+        <div class="check">
           <mat-checkbox color="primary" [(ngModel)]="timeLog[col.key]['isSelected']"
             (ngModelChange)="isRowSelected($event, timeLog[col.key]._id, index)"></mat-checkbox>
-          <span class="keypress p-2" *ngIf="role === 'admin'">
+          <span class="keypress" *ngIf="role === 'admin'">
             <mat-icon color="primary" [matTooltip]="timeLog[col.key].allKeysPressed">keyboard</mat-icon>
           </span>
         </div>
@@ -96,13 +96,13 @@
         }
       </figure>
       } @else {
-      <div class="p-2 border rounded h-75 d-flex align-items-center justify-content-center">
-        <p class="text-center m-0">User inactive at this time</p>
+      <div class="ss-inactive">
+        <p class="m-0">User inactive at this time</p>
       </div>
       }
-      <p class="d-flex align-center justify-content-between mt-2 px-1">
-        <span class="d-flex align-items-center gap-1">
-          <span class="px-2" style="height: 16px;"
+      <p class="ss-caption">
+        <span class="ss-level">
+          <span class="ss-swatch"
             [style.background-color]="getActivityColor(timeLog[col.key].GetActivityLevel)"></span>
           @switch(timeLog[col.key].GetActivityLevel){
           @case(3) {High Activity}
@@ -123,12 +123,12 @@
 
 <!-- Screenshot Modal -->
 <ng-template #bigImageModal>
-  <div class="d-flex justify-content-between">
+  <div class="ss-dialog-bar">
     <div>
-      <button mat-icon-button color="primary" class="" (click)="SetPreviousScreen()">
+      <button mat-icon-button color="primary" (click)="SetPreviousScreen()">
         <mat-icon>keyboard_arrow_left</mat-icon>
       </button>
-      <button mat-icon-button color="primary" class="" (click)="SetNextScreen()">
+      <button mat-icon-button color="primary" (click)="SetNextScreen()">
         <mat-icon>keyboard_arrow_right</mat-icon>
       </button>
     </div>

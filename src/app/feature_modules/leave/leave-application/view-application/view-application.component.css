@@ -1,3 +1,76 @@
-mat-label.label-bold {
+/* Label / value rows */
+.leave-details mat-list-item {
+  height: auto;
+  min-height: 44px;
+  padding: var(--hrm-space-2) 0;
+}
+
+.leave-details .hrm-detail-label {
+  font-size: var(--hrm-text-sm);
+  padding-right: var(--hrm-space-3);
+}
+
+.leave-details .hrm-detail-value {
+  white-space: normal;
+}
+
+/* Approval history */
+.approval-history-section {
+  max-height: 300px;
+  overflow-y: auto;
+  padding: var(--hrm-space-4);
+  border: 1px solid var(--hrm-border);
+  border-radius: var(--hrm-radius-lg);
+  background-color: var(--hrm-surface-subtle);
+}
+
+.approval-history-title {
+  margin: 0 0 var(--hrm-space-3);
+  color: var(--hrm-text);
+  font-size: var(--hrm-text-md);
   font-weight: 600;
+}
+
+/* The template keeps its original inline border colour expression; these
+   rules take over so the step follows the theme tokens in light and dark. */
+.approval-step {
+  padding: var(--hrm-space-3) var(--hrm-space-4);
+  border: 1px solid var(--hrm-border);
+  border-left: 3px solid var(--hrm-border-strong) !important;
+  border-radius: var(--hrm-radius-md);
+  background: var(--hrm-surface);
+}
+
+.approval-step--done {
+  border-left-color: var(--hrm-success-solid) !important;
+}
+
+.approval-step-body {
+  min-width: 0;
+}
+
+.approval-step-title {
+  margin-bottom: var(--hrm-space-2);
+  color: var(--hrm-text);
+  font-size: var(--hrm-text-base);
+  font-weight: 600;
+}
+
+.approval-step-meta {
+  color: var(--hrm-muted);
+  font-size: var(--hrm-text-sm);
+  overflow-wrap: anywhere;
+}
+
+.approval-step-meta strong {
+  font-weight: 500;
+}
+
+.approval-step-value {
+  color: var(--hrm-text);
+}
+
+.approval-step-pending {
+  color: var(--hrm-muted);
+  font-size: var(--hrm-text-sm);
 }

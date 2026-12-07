@@ -1,55 +1,55 @@
-<div class="row me-0 py-2">
-  <div class="col-md-7">
+<div class="row g-4 py-3">
+  <div class="col-lg-7 col-12">
     <hrm-table [data]="templatesList" [columns]="columns" [showExport]="'none'" [showSearch]="true"
       (actionClicked)="onActionClick($event)"></hrm-table>
   </div>
-  <div class="col-md-5 border-start">
-
-      <div>
-        <h2 class="contentHeading p-1">{{ isEditMode ? 'Update Document Template' : 'Add Document Template' }}</h2>
+  <div class="col-lg-5 col-12">
+    <div class="hrm-card">
+      <div class="hrm-card-header">
+        <h2 class="hrm-card-title">{{ isEditMode ? 'Update Document Template' : 'Add Document Template' }}</h2>
       </div>
-      <form class="p-3 bg-light border rounded" [formGroup]="addDocumentTemplateForm"
+      <form [formGroup]="addDocumentTemplateForm"
         (ngSubmit)="isEditMode ? updateTemplate(addDocumentTemplateForm.value) : addDocumentTemplate(addDocumentTemplateForm.value)">
-        <div class="form-group row">
-          <div class="col-sm-2">
+        <div class="form-group row gx-2">
+          <div class="col-12 form-label">
             Name:
           </div>
-          <div class="col-sm-10">
+          <div class="col-12 mb-3">
             <input type="text" placeholder="Add template Name..." formControlName="name" class="form-control">
-          </div> <br>
-          <div class="col-sm-2 mt-3">
+          </div>
+          <div class="col-auto form-label mb-3">
             Is&nbsp;Active:
           </div>
-          <div class="col-sm-10  mt-3">
-            <input type="checkbox" formControlName="isActive">
-          </div><br>
+          <div class="col mb-3">
+            <input type="checkbox" class="form-check-input" formControlName="isActive">
+          </div>
 
-          <div class="col-sm-2 mt-3">
+          <div class="col-12 form-label">
             Content&nbsp;Data:
           </div>
-          <div class="col-sm-8 ms-2">
-            <select (change)="onDropdownChange($event)" class="mt-3 py-2 w-50">
+          <div class="col-12 mb-3">
+            <select (change)="onDropdownChange($event)" class="form-select">
               <option selected>- Select -</option>
               <option *ngFor="let option of dropdownOptions" [value]="option.label">{{ option.label }}</option>
             </select>
           </div>
 
-          <div class="col-sm-0" style="margin-top: 12px;">
+          <div class="col-12 form-label">
             Template:
           </div>
-          <div class="col-sm-12">
+          <div class="col-12">
             <quill-editor #editor [styles]="{height: 'auto'}" formControlName="content"></quill-editor>
-          </div><br>
-          <br>
-          <div class="d-flex justify-content-between" style="margin-top: 12px;">
-            <button mat-flat-button type="submit" class="ml-5 addBtn" style="min-width: 100px;"
+          </div>
+          <div class="d-flex flex-row-reverse flex-wrap gap-2 mt-4">
+            <button mat-flat-button type="submit" color="primary"
               [disabled]="!addDocumentTemplateForm.valid">{{ isEditMode ? 'Update' : 'Add' }}</button>
-            <button mat-flat-button (click)="onCancel()" type="button">Cancel</button>
+            <button mat-stroked-button (click)="onCancel()" type="button">Cancel</button>
 
           </div>
         </div>
       </form>
     </div>
+  </div>
 
 </div>
 
@@ -57,58 +57,50 @@
 <div class="modal" id="updateModal">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
-      <div class="modal-body">
-        <div class="d-flex justify-content-between">
-          <div class="">
-            <h4 class="modal-title text-start">Update Document Template<b style="color: #76bc21"></b></h4>
-          </div>
-          <div class="">
-            <button type="button" class="btn-close text-end" data-bs-dismiss="modal"></button>
-          </div>
-        </div>
-        <div class="row" *ngIf="selectedTemplate">
-          <form class="row" [formGroup]="updateForm" (ngSubmit)="addDocumentTemplate(updateForm.value)">
-            <div class="row d-flex justify-content-center">
-              <div class="form-group row">
-                <div class="col-sm-0">
+      <div class="modal-header">
+        <h4 class="modal-title">Update Document Template</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+        <div *ngIf="selectedTemplate">
+          <form [formGroup]="updateForm" (ngSubmit)="addDocumentTemplate(updateForm.value)">
+            <div class="modal-body">
+              <div class="form-group row gx-2">
+                <div class="col-12 form-label">
                   Name:
                 </div>
-                <div class="col-sm-6">
+                <div class="col-12 mb-3">
                   <input type="text" formControlName="name" class="form-control">
-                </div> <br>
-                <div class="col-sm-0" style="margin-top: 12px;">
+                </div>
+                <div class="col-auto form-label mb-3">
                   Is Active
                 </div>
-                <div class="col-sm-6">
-                  <input type="checkbox" formControlName="isActive">
-                </div><br>
-                <div class="col-sm-0" style="margin-top: 12px;">
+                <div class="col mb-3">
+                  <input type="checkbox" class="form-check-input" formControlName="isActive">
+                </div>
+                <div class="col-12 form-label">
                   Content Data:
                 </div>
-                <select (change)="onDropdownChange($event)" class="my-2 w-50">
+                <div class="col-12 mb-3">
+                <select (change)="onDropdownChange($event)" class="form-select">
                   <option selected>- Select -</option>
                   <option *ngFor="let option of dropdownOptions" [value]="option.label">{{ option.label }}</option>
                 </select>
+                </div>
 
-                <div class="col-sm-0" style="margin-top: 12px;">
+                <div class="col-12 form-label">
                   Template:
                 </div>
-                <div class="col-sm-12">
-                  <textarea [style.width]="'100%'" name="content" formControlName="content"></textarea>
-                </div><br>
+                <div class="col-12">
+                  <textarea [style.width]="'100%'" name="content" class="form-control" rows="6" formControlName="content"></textarea>
+                </div>
               </div>
             </div>
-            <div class="d-flex justify-content-between m-3">
-              <div class="">
-                <button mat-flat-button class="mx-2" data-bs-dismiss="modal" type="button">Cancel</button>
-              </div>
-              <div>
-                <button mat-flat-button color="primary" class="" data-bs-dismiss="modal" type="submit">Update</button>
-              </div>
+            <div class="modal-footer">
+                <button mat-stroked-button data-bs-dismiss="modal" type="button">Cancel</button>
+                <button mat-flat-button color="primary" data-bs-dismiss="modal" type="submit">Update</button>
             </div>
           </form>
         </div>
-      </div>
     </div>
   </div>
 </div>

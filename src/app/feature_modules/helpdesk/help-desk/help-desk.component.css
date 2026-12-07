@@ -1,0 +1,66 @@
+.hd-subtitle {
+  margin: 0 0 var(--hrm-space-2);
+  color: var(--hrm-text);
+  font-size: var(--hrm-text-sm);
+  font-weight: var(--hrm-weight-semibold);
+}
+
+.hd-video {
+  display: block;
+  width: 100%;
+  max-width: 700px;
+  border: 1px solid var(--hrm-border);
+  border-radius: var(--hrm-radius-md);
+  background: var(--hrm-surface-sunken);
+}
+
+.hd-file-thumb {
+  display: block;
+  height: 100px;
+  max-width: 100%;
+  object-fit: cover;
+  border: 1px solid var(--hrm-border);
+  border-radius: var(--hrm-radius-md);
+}
+
+.hd-file-card {
+  width: 150px;
+  max-width: 100%;
+  min-height: 100px;
+  padding: var(--hrm-space-3);
+  border: 1px solid var(--hrm-border);
+  border-radius: var(--hrm-radius-md);
+  background: var(--hrm-surface-subtle);
+  color: var(--hrm-text);
+  font-size: var(--hrm-text-sm);
+  overflow-wrap: anywhere;
+}
+
+.hd-file-card small {
+  color: var(--hrm-muted);
+  font-size: var(--hrm-text-xs);
+}
+
+.hd-file-remove {
+  --mdc-icon-button-state-layer-size: 24px;
+  --mdc-icon-button-icon-size: 16px;
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--hrm-border);
+  border-radius: 50%;
+  background: var(--hrm-surface);
+  color: var(--hrm-danger);
+  box-shadow: var(--hrm-shadow-sm);
+}
+
+.hd-file-remove mat-icon {
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+}

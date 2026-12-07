@@ -1,5 +1,61 @@
-:host ::ng-deep .pagination .ngx-pagination .current {
-    background: #76bc21 !important;
-    border: transparent !important;
-    border-radius: 20px !important;
-  }
+.records-count {
+  color: var(--hrm-muted);
+  font-size: var(--hrm-text-sm);
+}
+
+.search-wrap {
+  flex: 0 1 260px;
+  min-width: 180px;
+}
+
+.search-wrap .search {
+  width: 100%;
+}
+
+.search-wrap .searchIcon {
+  top: 0;
+  left: 0;
+}
+
+th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.reason-cell {
+  max-width: 320px;
+  overflow-wrap: anywhere;
+}
+
+.row-action {
+  color: var(--hrm-muted);
+  transition: color var(--hrm-motion) var(--hrm-ease), background-color var(--hrm-motion) var(--hrm-ease);
+}
+
+.row-action:hover {
+  color: var(--hrm-action-text);
+}
+
+.row-action::after {
+  display: none;
+}
+
+.action-list {
+  display: flex;
+  align-items: center;
+  gap: var(--hrm-space-2);
+  cursor: pointer;
+}
+
+.action-list i {
+  color: var(--hrm-muted);
+}
+
+.action-list--danger,
+.action-list--danger i {
+  color: var(--hrm-danger);
+}
+
+.status-header {
+  padding: var(--hrm-space-5) var(--hrm-space-6) var(--hrm-space-2);
+}

@@ -1,0 +1,988 @@
+// Angular Material refinements. Colours come from the CSS tokens so every
+// component follows the active theme. The `html[data-theme]` prefix keeps these
+// rules ahead of the generated light and dark Material themes.
+@use '@angular/material' as mat;
+
+html[data-theme] {
+  // Application surfaces
+  --mat-app-background-color: var(--hrm-canvas);
+  --mat-app-text-color: var(--hrm-text);
+  --mat-sidenav-container-background-color: var(--hrm-sidebar-bg);
+  --mat-sidenav-container-text-color: var(--hrm-text);
+  --mat-sidenav-content-background-color: var(--hrm-canvas);
+  --mat-sidenav-content-text-color: var(--hrm-text);
+  --mat-sidenav-container-divider-color: var(--hrm-border);
+  --mat-sidenav-scrim-color: var(--hrm-backdrop);
+  --mat-divider-color: var(--hrm-border);
+
+  // Buttons
+  --mdc-text-button-container-shape: var(--hrm-control-radius);
+  --mdc-filled-button-container-shape: var(--hrm-control-radius);
+  --mdc-protected-button-container-shape: var(--hrm-control-radius);
+  --mdc-outlined-button-container-shape: var(--hrm-control-radius);
+  --mdc-text-button-container-height: var(--hrm-control-height);
+  --mdc-filled-button-container-height: var(--hrm-control-height);
+  --mdc-protected-button-container-height: var(--hrm-control-height);
+  --mdc-outlined-button-container-height: var(--hrm-control-height);
+  --mdc-outlined-button-outline-color: var(--hrm-border-strong);
+  --mdc-text-button-label-text-color: var(--hrm-text);
+  --mdc-outlined-button-label-text-color: var(--hrm-text);
+  --mdc-filled-button-label-text-color: var(--hrm-text);
+  --mdc-filled-button-container-color: var(--hrm-surface-sunken);
+  --mdc-protected-button-container-color: var(--hrm-surface);
+  --mdc-protected-button-label-text-color: var(--hrm-text);
+  --mdc-protected-button-container-elevation: var(--hrm-shadow-sm);
+  --mdc-icon-button-icon-color: var(--hrm-text-secondary);
+  --mdc-icon-button-state-layer-size: 40px;
+  --mdc-icon-button-icon-size: 20px;
+  --mdc-fab-container-shape: var(--hrm-radius-lg);
+  --mdc-fab-small-container-shape: var(--hrm-radius-md);
+
+  // Text fields
+  --mdc-outlined-text-field-container-shape: var(--hrm-control-radius);
+  --mdc-outlined-text-field-outline-color: var(--hrm-control-border);
+  --mdc-outlined-text-field-hover-outline-color: var(--hrm-ink-500);
+  --mdc-outlined-text-field-focus-outline-color: var(--hrm-action);
+  --mdc-outlined-text-field-disabled-outline-color: var(--hrm-border);
+  --mdc-outlined-text-field-error-outline-color: var(--hrm-danger-solid);
+  --mdc-outlined-text-field-error-hover-outline-color: var(--hrm-danger-solid);
+  --mdc-outlined-text-field-error-focus-outline-color: var(--hrm-danger-solid);
+  --mdc-outlined-text-field-label-text-color: var(--hrm-muted);
+  --mdc-outlined-text-field-hover-label-text-color: var(--hrm-text-secondary);
+  --mdc-outlined-text-field-focus-label-text-color: var(--hrm-action-text);
+  --mdc-outlined-text-field-error-label-text-color: var(--hrm-danger);
+  --mdc-outlined-text-field-error-focus-label-text-color: var(--hrm-danger);
+  --mdc-outlined-text-field-error-hover-label-text-color: var(--hrm-danger);
+  --mdc-outlined-text-field-input-text-color: var(--hrm-text);
+  --mdc-outlined-text-field-input-text-placeholder-color: var(--hrm-text-disabled);
+  --mdc-outlined-text-field-caret-color: var(--hrm-action);
+  --mdc-outlined-text-field-disabled-input-text-color: var(--hrm-muted);
+  --mdc-outlined-text-field-disabled-label-text-color: var(--hrm-text-disabled);
+  --mdc-outlined-text-field-focus-outline-width: 1.5px;
+  --mdc-filled-text-field-container-color: var(--hrm-surface-sunken);
+  --mdc-filled-text-field-container-shape: var(--hrm-control-radius);
+  --mdc-filled-text-field-label-text-color: var(--hrm-muted);
+  --mdc-filled-text-field-focus-label-text-color: var(--hrm-action-text);
+  --mdc-filled-text-field-input-text-color: var(--hrm-text);
+  --mdc-filled-text-field-input-text-placeholder-color: var(--hrm-text-disabled);
+  --mdc-filled-text-field-active-indicator-color: var(--hrm-control-border);
+  --mdc-filled-text-field-focus-active-indicator-color: var(--hrm-action);
+  --mdc-filled-text-field-caret-color: var(--hrm-action);
+  --mat-form-field-error-text-color: var(--hrm-danger);
+  --mat-form-field-disabled-input-text-placeholder-color: var(--hrm-text-disabled);
+  --mat-form-field-container-text-size: var(--hrm-text-base);
+  --mat-form-field-outlined-label-text-populated-size: var(--hrm-text-base);
+  --mat-form-field-subscript-text-size: var(--hrm-text-xs);
+  --mat-form-field-subscript-text-line-height: 16px;
+
+  // Select, option, autocomplete, menu
+  --mat-select-panel-background-color: var(--hrm-surface-raised);
+  --mat-select-enabled-trigger-text-color: var(--hrm-text);
+  --mat-select-disabled-trigger-text-color: var(--hrm-muted);
+  --mat-select-placeholder-text-color: var(--hrm-text-disabled);
+  --mat-select-enabled-arrow-color: var(--hrm-muted);
+  --mat-select-focused-arrow-color: var(--hrm-action);
+  --mat-select-trigger-text-size: var(--hrm-text-base);
+  --mat-autocomplete-background-color: var(--hrm-surface-raised);
+  --mat-option-label-text-color: var(--hrm-text);
+  --mat-option-label-text-size: var(--hrm-text-base);
+  --mat-option-hover-state-layer-color: var(--hrm-surface-hover);
+  --mat-option-focus-state-layer-color: var(--hrm-surface-hover);
+  --mat-option-selected-state-layer-color: var(--hrm-surface-selected);
+  --mat-option-selected-state-label-text-color: var(--hrm-action-text);
+  --mat-optgroup-label-text-color: var(--hrm-muted);
+  --mat-menu-container-color: var(--hrm-surface-raised);
+  --mat-menu-container-shape: var(--hrm-radius-lg);
+  --mat-menu-item-label-text-color: var(--hrm-text);
+  --mat-menu-item-icon-color: var(--hrm-muted);
+  --mat-menu-item-hover-state-layer-color: var(--hrm-surface-hover);
+  --mat-menu-item-focus-state-layer-color: var(--hrm-surface-hover);
+  --mat-menu-item-label-text-size: var(--hrm-text-base);
+  --mat-menu-item-label-text-weight: 500;
+
+  // Dialog
+  --mdc-dialog-container-color: var(--hrm-surface-raised);
+  --mdc-dialog-container-shape: var(--hrm-radius-xl);
+  --mdc-dialog-subhead-color: var(--hrm-text);
+  --mdc-dialog-supporting-text-color: var(--hrm-text);
+  --mdc-dialog-subhead-size: var(--hrm-text-lg);
+  --mdc-dialog-subhead-weight: 600;
+  --mdc-dialog-subhead-line-height: 24px;
+  --mdc-dialog-supporting-text-size: var(--hrm-text-base);
+  --mdc-dialog-supporting-text-line-height: 1.5;
+  --mdc-dialog-container-elevation: var(--hrm-overlay-shadow);
+
+  // Tabs
+  --mat-tab-header-divider-color: var(--hrm-border);
+  --mat-tab-header-divider-height: 1px;
+  --mdc-secondary-navigation-tab-container-height: 44px;
+  --mdc-tab-indicator-active-indicator-color: var(--hrm-action);
+  --mdc-tab-indicator-active-indicator-height: 2px;
+  --mat-tab-header-inactive-label-text-color: var(--hrm-muted);
+  --mat-tab-header-inactive-hover-label-text-color: var(--hrm-text);
+  --mat-tab-header-inactive-focus-label-text-color: var(--hrm-text);
+  --mat-tab-header-active-label-text-color: var(--hrm-action-text);
+  --mat-tab-header-active-hover-label-text-color: var(--hrm-action-text);
+  --mat-tab-header-active-focus-label-text-color: var(--hrm-action-text);
+  --mat-tab-header-active-ripple-color: var(--hrm-action);
+  --mat-tab-header-inactive-ripple-color: var(--hrm-ink-500);
+  --mat-tab-header-active-focus-indicator-color: var(--hrm-action);
+  --mat-tab-header-active-hover-indicator-color: var(--hrm-action);
+  --mat-tab-header-pagination-icon-color: var(--hrm-muted);
+  --mat-tab-header-label-text-size: var(--hrm-text-base);
+  --mat-tab-header-label-text-weight: 500;
+  --mat-tab-header-label-text-tracking: 0;
+
+  // Table and paginator
+  --mat-table-background-color: var(--hrm-surface);
+  --mat-table-header-headline-color: var(--hrm-muted);
+  --mat-table-header-headline-size: var(--hrm-text-xs);
+  --mat-table-header-headline-weight: 600;
+  --mat-table-header-headline-tracking: 0.02em;
+  --mat-table-row-item-label-text-color: var(--hrm-text);
+  --mat-table-row-item-label-text-size: var(--hrm-text-base);
+  --mat-table-row-item-outline-color: var(--hrm-border);
+  --mat-table-header-container-height: 44px;
+  --mat-table-row-item-container-height: 52px;
+  --mat-table-footer-container-height: 48px;
+  --mat-paginator-container-background-color: transparent;
+  --mat-paginator-container-text-color: var(--hrm-muted);
+  --mat-paginator-container-text-size: var(--hrm-text-sm);
+  --mat-paginator-select-trigger-text-size: var(--hrm-text-sm);
+  --mat-paginator-enabled-icon-color: var(--hrm-text-secondary);
+  --mat-paginator-disabled-icon-color: var(--hrm-text-disabled);
+  --mat-paginator-container-size: 52px;
+
+  // Selection controls
+  --mdc-checkbox-unselected-icon-color: var(--hrm-control-border);
+  --mdc-checkbox-unselected-hover-icon-color: var(--hrm-ink-500);
+  --mdc-checkbox-unselected-focus-icon-color: var(--hrm-ink-500);
+  --mdc-checkbox-unselected-pressed-icon-color: var(--hrm-ink-500);
+  --mdc-checkbox-selected-icon-color: var(--hrm-action);
+  --mdc-checkbox-selected-hover-icon-color: var(--hrm-action-hover);
+  --mdc-checkbox-selected-focus-icon-color: var(--hrm-action);
+  --mdc-checkbox-selected-pressed-icon-color: var(--hrm-action);
+  --mdc-checkbox-selected-checkmark-color: var(--hrm-on-action);
+  --mdc-checkbox-state-layer-size: 36px;
+  --mdc-radio-unselected-icon-color: var(--hrm-control-border);
+  --mdc-radio-unselected-hover-icon-color: var(--hrm-ink-500);
+  --mdc-radio-selected-icon-color: var(--hrm-action);
+  --mdc-radio-selected-hover-icon-color: var(--hrm-action-hover);
+  --mdc-radio-selected-focus-icon-color: var(--hrm-action);
+  --mdc-radio-selected-pressed-icon-color: var(--hrm-action);
+  --mat-radio-checked-ripple-color: var(--hrm-action);
+  --mdc-radio-state-layer-size: 36px;
+  --mdc-form-field-label-text-color: var(--hrm-text);
+  --mdc-form-field-label-text-size: var(--hrm-text-base);
+
+  // Date picker
+  --mat-datepicker-calendar-container-background-color: var(--hrm-surface-raised);
+  --mat-datepicker-calendar-container-text-color: var(--hrm-text);
+  --mat-datepicker-calendar-container-shape: var(--hrm-radius-lg);
+  --mat-datepicker-calendar-container-elevation-shadow: var(--hrm-overlay-shadow);
+  --mat-datepicker-calendar-container-touch-shape: var(--hrm-radius-lg);
+  --mat-datepicker-calendar-date-selected-state-background-color: var(--hrm-action);
+  --mat-datepicker-calendar-date-selected-state-text-color: var(--hrm-on-action);
+  --mat-datepicker-calendar-date-today-outline-color: var(--hrm-action);
+  --mat-datepicker-calendar-date-today-selected-state-outline-color: var(--hrm-on-action);
+  --mat-datepicker-calendar-date-hover-state-background-color: var(--hrm-action-soft);
+  --mat-datepicker-calendar-date-focus-state-background-color: var(--hrm-action-soft);
+  --mat-datepicker-calendar-date-in-range-state-background-color: var(--hrm-action-soft);
+  --mat-datepicker-calendar-date-text-color: var(--hrm-text);
+  --mat-datepicker-calendar-date-disabled-state-text-color: var(--hrm-text-disabled);
+  --mat-datepicker-calendar-body-label-text-color: var(--hrm-muted);
+  --mat-datepicker-calendar-header-text-color: var(--hrm-muted);
+  --mat-datepicker-calendar-header-divider-color: var(--hrm-border);
+  --mat-datepicker-calendar-period-button-icon-color: var(--hrm-muted);
+  --mat-datepicker-calendar-navigation-button-icon-color: var(--hrm-text-secondary);
+  --mat-datepicker-toggle-icon-color: var(--hrm-muted);
+  --mat-datepicker-toggle-active-state-icon-color: var(--hrm-action);
+  --mat-datepicker-range-input-separator-color: var(--hrm-muted);
+
+  // Expansion, stepper, card, list
+  --mat-expansion-container-background-color: var(--hrm-surface);
+  --mat-expansion-container-text-color: var(--hrm-text);
+  --mat-expansion-container-shape: var(--hrm-radius-lg);
+  --mat-expansion-header-text-color: var(--hrm-text);
+  --mat-expansion-header-description-color: var(--hrm-muted);
+  --mat-expansion-header-indicator-color: var(--hrm-muted);
+  --mat-expansion-header-hover-state-layer-color: var(--hrm-surface-hover);
+  --mat-expansion-header-focus-state-layer-color: var(--hrm-surface-hover);
+  --mat-expansion-actions-divider-color: var(--hrm-border);
+  --mat-expansion-header-text-size: var(--hrm-text-base);
+  --mat-expansion-header-text-weight: 600;
+  --mat-expansion-container-text-size: var(--hrm-text-base);
+  --mat-stepper-container-color: transparent;
+  --mat-stepper-line-color: var(--hrm-border-strong);
+  --mat-stepper-header-label-text-color: var(--hrm-muted);
+  --mat-stepper-header-selected-state-label-text-color: var(--hrm-text);
+  --mat-stepper-header-optional-label-text-color: var(--hrm-muted);
+  --mat-stepper-header-icon-background-color: var(--hrm-ink-400);
+  --mat-stepper-header-icon-foreground-color: #fff;
+  --mat-stepper-header-selected-state-icon-background-color: var(--hrm-action);
+  --mat-stepper-header-selected-state-icon-foreground-color: var(--hrm-on-action);
+  --mat-stepper-header-done-state-icon-background-color: var(--hrm-success-solid);
+  --mat-stepper-header-done-state-icon-foreground-color: #fff;
+  --mat-stepper-header-edit-state-icon-background-color: var(--hrm-action);
+  --mat-stepper-header-edit-state-icon-foreground-color: var(--hrm-on-action);
+  --mat-stepper-header-hover-state-layer-color: var(--hrm-surface-hover);
+  --mat-stepper-header-focus-state-layer-color: var(--hrm-surface-hover);
+  --mat-stepper-header-label-text-size: var(--hrm-text-base);
+  --mat-stepper-header-selected-state-label-text-size: var(--hrm-text-base);
+  --mat-stepper-header-selected-state-label-text-weight: 600;
+  --mdc-elevated-card-container-color: var(--hrm-surface);
+  --mdc-elevated-card-container-shape: var(--hrm-radius-lg);
+  --mdc-elevated-card-container-elevation: var(--hrm-shadow-xs);
+  --mdc-outlined-card-container-color: var(--hrm-surface);
+  --mdc-outlined-card-container-shape: var(--hrm-radius-lg);
+  --mdc-outlined-card-outline-color: var(--hrm-border);
+  --mat-card-subtitle-text-color: var(--hrm-muted);
+  --mdc-list-list-item-label-text-color: var(--hrm-text);
+  --mdc-list-list-item-supporting-text-color: var(--hrm-muted);
+  --mdc-list-list-item-hover-label-text-color: var(--hrm-text);
+  --mdc-list-list-item-focus-label-text-color: var(--hrm-text);
+  --mdc-list-list-item-leading-icon-color: var(--hrm-muted);
+  --mdc-list-list-item-hover-state-layer-color: var(--hrm-ink-500);
+  --mdc-list-list-item-label-text-size: var(--hrm-text-base);
+
+  // Feedback
+  --mdc-plain-tooltip-container-color: var(--hrm-ink-900);
+  --mdc-plain-tooltip-supporting-text-color: #fff;
+  --mdc-plain-tooltip-container-shape: var(--hrm-radius-sm);
+  --mdc-plain-tooltip-supporting-text-size: var(--hrm-text-xs);
+  --mdc-plain-tooltip-supporting-text-weight: 500;
+  --mdc-snackbar-container-color: var(--hrm-ink-900);
+  --mdc-snackbar-supporting-text-color: #fff;
+  --mdc-snackbar-container-shape: var(--hrm-radius-md);
+  --mat-snack-bar-button-color: var(--hrm-ember-300);
+  --mdc-linear-progress-active-indicator-color: var(--hrm-action);
+  --mdc-linear-progress-track-color: var(--hrm-surface-sunken);
+  --mdc-circular-progress-active-indicator-color: var(--hrm-action);
+  --mdc-chip-container-shape-radius: var(--hrm-radius-pill);
+  --mdc-chip-elevated-container-color: var(--hrm-surface-sunken);
+  --mdc-chip-label-text-color: var(--hrm-text);
+  --mdc-chip-label-text-size: var(--hrm-text-sm);
+  --mdc-chip-with-trailing-icon-trailing-icon-color: var(--hrm-muted);
+  --mat-badge-background-color: var(--hrm-action);
+  --mat-badge-text-color: var(--hrm-on-action);
+  --mdc-switch-selected-handle-color: var(--hrm-action);
+  --mdc-switch-selected-hover-handle-color: var(--hrm-action-hover);
+  --mdc-switch-selected-focus-handle-color: var(--hrm-action-hover);
+  --mdc-switch-selected-pressed-handle-color: var(--hrm-action-hover);
+  --mdc-switch-selected-track-color: var(--hrm-action-border);
+  --mdc-switch-selected-hover-track-color: var(--hrm-action-border);
+  --mdc-switch-selected-focus-track-color: var(--hrm-action-border);
+  --mdc-switch-selected-pressed-track-color: var(--hrm-action-border);
+  --mdc-switch-unselected-track-color: var(--hrm-border-strong);
+  --mdc-switch-unselected-hover-track-color: var(--hrm-border-strong);
+  --mdc-switch-unselected-focus-track-color: var(--hrm-border-strong);
+  --mdc-switch-unselected-pressed-track-color: var(--hrm-border-strong);
+  --mdc-switch-unselected-handle-color: var(--hrm-ink-500);
+  --mdc-switch-unselected-hover-handle-color: var(--hrm-ink-600);
+  --mdc-switch-unselected-focus-handle-color: var(--hrm-ink-600);
+  --mdc-switch-unselected-pressed-handle-color: var(--hrm-ink-600);
+  --mdc-slider-handle-color: var(--hrm-action);
+  --mdc-slider-focus-handle-color: var(--hrm-action);
+  --mdc-slider-hover-handle-color: var(--hrm-action);
+  --mdc-slider-active-track-color: var(--hrm-action);
+  --mdc-slider-inactive-track-color: var(--hrm-border-strong);
+  --mat-slider-ripple-color: var(--hrm-action);
+}
+
+// ---- Buttons --------------------------------------------------------------------
+html[data-theme] {
+  .mat-mdc-button-base {
+    letter-spacing: 0;
+    transition: background-color var(--hrm-motion) var(--hrm-ease), border-color var(--hrm-motion) var(--hrm-ease),
+      color var(--hrm-motion) var(--hrm-ease), box-shadow var(--hrm-motion) var(--hrm-ease);
+  }
+
+  .mat-mdc-button,
+  .mat-mdc-unelevated-button,
+  .mat-mdc-raised-button,
+  .mat-mdc-outlined-button {
+    padding: 0 16px;
+    min-width: 0;
+    font-weight: var(--hrm-weight-semibold);
+    white-space: nowrap;
+  }
+
+  .mat-mdc-button > .mat-icon,
+  .mat-mdc-unelevated-button > .mat-icon,
+  .mat-mdc-raised-button > .mat-icon,
+  .mat-mdc-outlined-button > .mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    line-height: 18px;
+  }
+
+  // Primary action
+  .mat-mdc-unelevated-button.mat-primary,
+  .mat-mdc-raised-button.mat-primary {
+    --mdc-filled-button-container-color: var(--hrm-action);
+    --mdc-filled-button-label-text-color: var(--hrm-on-action);
+    --mdc-protected-button-container-color: var(--hrm-action);
+    --mdc-protected-button-label-text-color: var(--hrm-on-action);
+    --mat-filled-button-state-layer-color: var(--hrm-on-action);
+    --mat-protected-button-state-layer-color: var(--hrm-on-action);
+    box-shadow: var(--hrm-shadow-xs);
+  }
+
+  .mat-mdc-unelevated-button.mat-primary:not(:disabled):hover,
+  .mat-mdc-raised-button.mat-primary:not(:disabled):hover {
+    --mdc-filled-button-container-color: var(--hrm-action-hover);
+    --mdc-protected-button-container-color: var(--hrm-action-hover);
+  }
+
+  .mat-mdc-unelevated-button.mat-accent,
+  .mat-mdc-raised-button.mat-accent {
+    --mdc-filled-button-container-color: var(--hrm-secondary);
+    --mdc-filled-button-label-text-color: var(--hrm-text-inverse);
+    --mdc-protected-button-container-color: var(--hrm-secondary);
+    --mdc-protected-button-label-text-color: var(--hrm-text-inverse);
+  }
+
+  .mat-mdc-unelevated-button.mat-warn,
+  .mat-mdc-raised-button.mat-warn {
+    --mdc-filled-button-container-color: var(--hrm-danger-solid);
+    --mdc-filled-button-label-text-color: #fff;
+    --mdc-protected-button-container-color: var(--hrm-danger-solid);
+    --mdc-protected-button-label-text-color: #fff;
+  }
+
+  // Neutral filled button (no colour attribute) reads as a secondary action.
+  .mat-mdc-unelevated-button:not(.mat-primary):not(.mat-accent):not(.mat-warn):not(:disabled) {
+    border: 1px solid var(--hrm-border-strong);
+    background-color: var(--hrm-surface);
+    box-shadow: var(--hrm-shadow-xs);
+  }
+
+  .mat-mdc-unelevated-button:not(.mat-primary):not(.mat-accent):not(.mat-warn):not(:disabled):hover {
+    background-color: var(--hrm-surface-hover);
+  }
+
+  .mat-mdc-unelevated-button:disabled,
+  .mat-mdc-raised-button:disabled {
+    --mdc-filled-button-disabled-container-color: var(--hrm-surface-sunken);
+    --mdc-filled-button-disabled-label-text-color: var(--hrm-text-disabled);
+    --mdc-protected-button-disabled-container-color: var(--hrm-surface-sunken);
+    --mdc-protected-button-disabled-label-text-color: var(--hrm-text-disabled);
+  }
+
+  .mat-mdc-outlined-button {
+    background-color: var(--hrm-surface);
+    box-shadow: var(--hrm-shadow-xs);
+  }
+
+  .mat-mdc-outlined-button:not(:disabled):hover {
+    background-color: var(--hrm-surface-hover);
+  }
+
+  .mat-mdc-outlined-button.mat-primary,
+  .mat-mdc-button.mat-primary {
+    --mdc-outlined-button-label-text-color: var(--hrm-action-text);
+    --mdc-text-button-label-text-color: var(--hrm-action-text);
+    --mdc-outlined-button-outline-color: var(--hrm-action-border);
+  }
+
+  .mat-mdc-outlined-button.mat-primary:not(:disabled):hover {
+    background-color: var(--hrm-action-soft);
+  }
+
+  .mat-mdc-outlined-button.mat-warn,
+  .mat-mdc-button.mat-warn {
+    --mdc-outlined-button-label-text-color: var(--hrm-danger);
+    --mdc-text-button-label-text-color: var(--hrm-danger);
+    --mdc-outlined-button-outline-color: var(--hrm-danger-border);
+  }
+
+  .mat-mdc-outlined-button.mat-warn:not(:disabled):hover {
+    background-color: var(--hrm-danger-bg);
+  }
+
+  .mat-mdc-outlined-button.mat-accent,
+  .mat-mdc-button.mat-accent {
+    --mdc-outlined-button-label-text-color: var(--hrm-secondary);
+    --mdc-text-button-label-text-color: var(--hrm-secondary);
+    --mdc-outlined-button-outline-color: var(--hrm-secondary-border);
+  }
+
+  // Icon buttons: compact, softly rounded square hit area.
+  .mat-mdc-icon-button.mat-mdc-button-base {
+    width: 36px;
+    height: 36px;
+    padding: 8px;
+    border-radius: var(--hrm-radius-md);
+    display: inline-grid;
+    place-items: center;
+  }
+
+  .mat-mdc-icon-button .mat-mdc-button-persistent-ripple,
+  .mat-mdc-icon-button .mat-mdc-button-ripple {
+    border-radius: var(--hrm-radius-md);
+  }
+
+  .mat-mdc-icon-button .mat-mdc-button-touch-target {
+    width: 40px;
+    height: 40px;
+  }
+
+  .mat-mdc-icon-button:not(:disabled):hover {
+    background-color: var(--hrm-surface-hover);
+    color: var(--hrm-text);
+  }
+
+  .mat-mdc-icon-button.mat-primary { --mdc-icon-button-icon-color: var(--hrm-action-text); }
+  .mat-mdc-icon-button.mat-warn { --mdc-icon-button-icon-color: var(--hrm-danger); }
+  .mat-mdc-icon-button.mat-accent { --mdc-icon-button-icon-color: var(--hrm-secondary); }
+
+  .mat-mdc-icon-button > .mat-icon,
+  .mat-mdc-icon-button svg {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+    line-height: 20px;
+  }
+
+  // FABs are used as compact row and card actions; keep them flat and quiet.
+  .mat-mdc-mini-fab,
+  .mat-mdc-fab {
+    --mdc-fab-container-color: var(--hrm-action-soft);
+    --mdc-fab-small-container-color: var(--hrm-action-soft);
+    --mat-fab-foreground-color: var(--hrm-action-text);
+    --mat-fab-small-foreground-color: var(--hrm-action-text);
+    --mdc-fab-container-elevation-shadow: none;
+    --mdc-fab-small-container-elevation-shadow: none;
+    --mdc-fab-hover-container-elevation-shadow: none;
+    --mdc-fab-small-hover-container-elevation-shadow: none;
+    --mdc-fab-focus-container-elevation-shadow: none;
+    --mdc-fab-small-focus-container-elevation-shadow: none;
+    --mdc-fab-pressed-container-elevation-shadow: none;
+    --mdc-fab-small-pressed-container-elevation-shadow: none;
+    box-shadow: none;
+    background-color: var(--hrm-action-soft);
+    color: var(--hrm-action-text);
+  }
+
+  .mat-mdc-mini-fab {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--hrm-radius-md);
+  }
+
+  .mat-mdc-mini-fab:not(:disabled):hover,
+  .mat-mdc-fab:not(:disabled):hover {
+    background-color: var(--hrm-action-soft-hover);
+  }
+
+  .mat-mdc-mini-fab.mat-warn,
+  .mat-mdc-fab.mat-warn {
+    background-color: var(--hrm-danger-bg);
+    color: var(--hrm-danger);
+  }
+
+  .mat-mdc-mini-fab.mat-accent,
+  .mat-mdc-fab.mat-accent {
+    background-color: var(--hrm-secondary-soft);
+    color: var(--hrm-secondary);
+  }
+
+  .mat-mdc-mini-fab .mat-icon,
+  .mat-mdc-mini-fab i {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    line-height: 18px;
+  }
+
+  .mat-button-toggle-group {
+    --mat-standard-button-toggle-shape: var(--hrm-control-radius);
+    --mat-standard-button-toggle-divider-color: var(--hrm-border-strong);
+    --mat-standard-button-toggle-background-color: var(--hrm-surface);
+    --mat-standard-button-toggle-text-color: var(--hrm-text-secondary);
+    --mat-standard-button-toggle-selected-state-background-color: var(--hrm-action-soft);
+    --mat-standard-button-toggle-selected-state-text-color: var(--hrm-action-text);
+    --mat-standard-button-toggle-height: 38px;
+    border-color: var(--hrm-border-strong);
+  }
+
+  // ---- Form fields ---------------------------------------------------------------
+  .mat-mdc-form-field {
+    --mat-form-field-container-height: 44px;
+    letter-spacing: 0;
+  }
+
+  .mat-mdc-text-field-wrapper.mdc-text-field--outlined {
+    background-color: var(--hrm-surface);
+    border-radius: var(--hrm-control-radius);
+    transition: box-shadow var(--hrm-motion) var(--hrm-ease);
+  }
+
+  .mat-mdc-form-field.mat-focused .mat-mdc-text-field-wrapper.mdc-text-field--outlined {
+    box-shadow: var(--hrm-focus-ring);
+  }
+
+  .mat-mdc-form-field.mat-form-field-invalid.mat-focused .mat-mdc-text-field-wrapper.mdc-text-field--outlined {
+    box-shadow: 0 0 0 3px rgb(217 45 32 / 18%);
+  }
+
+  .mat-mdc-text-field-wrapper.mdc-text-field--outlined.mdc-text-field--disabled {
+    background-color: var(--hrm-surface-sunken);
+  }
+
+  .mat-mdc-form-field .mdc-floating-label,
+  .mat-mdc-form-field .mat-mdc-floating-label {
+    letter-spacing: 0;
+    font-weight: var(--hrm-weight-regular);
+  }
+
+  .mat-mdc-form-field .mdc-floating-label--float-above {
+    font-weight: var(--hrm-weight-medium);
+  }
+
+  .mat-mdc-form-field-required-marker,
+  .mdc-floating-label--required::after {
+    color: var(--hrm-danger);
+  }
+
+  .mat-mdc-form-field .mat-icon,
+  .mat-mdc-form-field .mat-mdc-icon-button .mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+    line-height: 20px;
+    color: var(--hrm-muted);
+  }
+
+  .mat-mdc-form-field.mat-focused .mat-mdc-form-field-icon-prefix .mat-icon {
+    color: var(--hrm-action);
+  }
+
+  .mat-mdc-form-field-icon-prefix > .mat-icon,
+  .mat-mdc-form-field-icon-suffix > .mat-icon {
+    padding: 10px;
+    box-sizing: content-box;
+  }
+
+  .mat-mdc-form-field-subscript-wrapper {
+    letter-spacing: 0;
+  }
+
+  .mat-mdc-form-field-error {
+    font-weight: var(--hrm-weight-medium);
+  }
+
+  .mat-mdc-form-field-hint {
+    color: var(--hrm-muted);
+  }
+
+  // ---- Panels: select, autocomplete, menu ---------------------------------------
+  .mat-mdc-select-panel,
+  .mat-mdc-autocomplete-panel,
+  .mat-mdc-menu-panel {
+    border: 1px solid var(--hrm-border);
+    border-radius: var(--hrm-radius-lg);
+    box-shadow: var(--hrm-overlay-shadow);
+  }
+
+  div.mat-mdc-select-panel,
+  div.mat-mdc-autocomplete-panel {
+    padding: 6px;
+    margin-top: 4px;
+  }
+
+  .mat-mdc-menu-panel {
+    margin-top: 6px;
+    min-width: 168px;
+  }
+
+  .mat-mdc-menu-content {
+    padding: 6px;
+  }
+
+  .mat-mdc-option,
+  .mat-mdc-menu-item {
+    min-height: 38px;
+    border-radius: var(--hrm-radius-sm);
+    letter-spacing: 0;
+    transition: background-color var(--hrm-motion-fast) var(--hrm-ease);
+  }
+
+  .mat-mdc-option {
+    padding-inline: 10px;
+  }
+
+  .mat-mdc-menu-item {
+    padding-inline: 10px;
+  }
+
+  .mat-mdc-menu-item .mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    line-height: 18px;
+    margin-right: 10px;
+  }
+
+  .mat-mdc-menu-item .mat-mdc-menu-item-text,
+  .mat-mdc-option .mdc-list-item__primary-text {
+    letter-spacing: 0;
+  }
+
+  .mat-mdc-option.mdc-list-item--selected:not(.mdc-list-item--disabled):not(.mat-mdc-option-multiple) {
+    background-color: var(--hrm-surface-selected);
+  }
+
+  .mat-mdc-option .mat-pseudo-checkbox-full {
+    --mat-full-pseudo-checkbox-selected-icon-color: var(--hrm-action);
+    --mat-full-pseudo-checkbox-selected-checkmark-color: var(--hrm-on-action);
+    --mat-full-pseudo-checkbox-unselected-icon-color: var(--hrm-control-border);
+    border-radius: 4px;
+  }
+
+  .mat-mdc-option .mat-pseudo-checkbox-minimal {
+    --mat-minimal-pseudo-checkbox-selected-checkmark-color: var(--hrm-action);
+  }
+
+  .mat-mdc-menu-item.delete-btn,
+  .mat-mdc-menu-item.text-danger {
+    --mat-menu-item-label-text-color: var(--hrm-danger);
+    --mat-menu-item-icon-color: var(--hrm-danger);
+    background-color: transparent !important;
+  }
+
+  .mat-mdc-menu-item.delete-btn:hover,
+  .mat-mdc-menu-item.text-danger:hover {
+    background-color: var(--hrm-danger-bg) !important;
+  }
+
+  .mat-mdc-menu-item.success-btn {
+    --mat-menu-item-label-text-color: var(--hrm-success);
+    --mat-menu-item-icon-color: var(--hrm-success);
+    background-color: transparent !important;
+  }
+
+  // ---- Dialogs --------------------------------------------------------------------
+  .mat-mdc-dialog-container .mdc-dialog__surface {
+    border: 1px solid var(--hrm-border);
+    box-shadow: var(--hrm-overlay-shadow);
+  }
+
+  .mat-mdc-dialog-container .mdc-dialog__title,
+  .mat-mdc-dialog-title {
+    font-family: var(--hrm-font-display);
+    letter-spacing: -0.005em;
+    padding: var(--hrm-space-5) var(--hrm-space-6) var(--hrm-space-3);
+    margin: 0;
+  }
+
+  .mat-mdc-dialog-container .mdc-dialog__title::before {
+    display: none;
+  }
+
+  .mat-mdc-dialog-container .mdc-dialog__content,
+  .mat-mdc-dialog-content {
+    padding: var(--hrm-space-2) var(--hrm-space-6) var(--hrm-space-5);
+    letter-spacing: 0;
+    color: var(--hrm-text);
+  }
+
+  .mat-mdc-dialog-actions {
+    padding: var(--hrm-space-3) var(--hrm-space-6) var(--hrm-space-5);
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    min-height: 0;
+  }
+
+  .mat-mdc-dialog-actions .mat-button-base + .mat-button-base,
+  .mat-mdc-dialog-actions .mat-mdc-button-base + .mat-mdc-button-base {
+    margin-left: 0;
+  }
+
+  // ---- Tabs -----------------------------------------------------------------------
+  .mat-mdc-tab,
+  .mat-mdc-tab-link {
+    min-width: 0;
+    padding: 0 14px;
+    letter-spacing: 0;
+    border-radius: var(--hrm-radius-sm) var(--hrm-radius-sm) 0 0;
+    text-decoration: none;
+    transition: background-color var(--hrm-motion) var(--hrm-ease), color var(--hrm-motion) var(--hrm-ease);
+  }
+
+  .mat-mdc-tab:hover,
+  .mat-mdc-tab-link:hover {
+    text-decoration: none;
+  }
+
+  .mat-mdc-tab.mdc-tab--active .mdc-tab__text-label,
+  .mat-mdc-tab-link.mdc-tab--active .mdc-tab__text-label {
+    font-weight: var(--hrm-weight-semibold);
+  }
+
+  .mat-mdc-tab .mdc-tab-indicator__content--underline,
+  .mat-mdc-tab-link .mdc-tab-indicator__content--underline {
+    border-radius: 2px 2px 0 0;
+  }
+
+  .mat-mdc-tab-body-content {
+    overflow-x: hidden;
+  }
+
+  // ---- Tables ---------------------------------------------------------------------
+  .mat-mdc-table {
+    letter-spacing: 0;
+  }
+
+  .mat-mdc-header-row {
+    background: var(--hrm-surface-subtle);
+  }
+
+  .mat-mdc-header-cell {
+    background: var(--hrm-surface-subtle);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .mat-mdc-row {
+    transition: background-color var(--hrm-motion-fast) var(--hrm-ease);
+  }
+
+  .mat-mdc-row:hover {
+    background: var(--hrm-surface-hover);
+  }
+
+  .mat-mdc-row:last-child .mat-mdc-cell {
+    border-bottom: 0;
+  }
+
+  .mat-sort-header-arrow {
+    color: var(--hrm-muted);
+  }
+
+  .mat-mdc-paginator {
+    border-top: 0;
+    letter-spacing: 0;
+    color: var(--hrm-muted);
+  }
+
+  .mat-mdc-paginator-container {
+    padding: 0 4px;
+    min-height: 52px;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+
+  .mat-mdc-paginator .mat-mdc-select {
+    font-size: var(--hrm-text-sm);
+  }
+
+  .mat-mdc-paginator-page-size-select {
+    width: 72px;
+    --mat-form-field-container-height: 34px;
+  }
+
+  .mat-mdc-paginator-page-size-select .mat-mdc-form-field-infix {
+    min-height: 34px;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+  }
+
+  .mat-mdc-paginator-page-size-select .mat-mdc-text-field-wrapper {
+    padding-inline: 10px;
+  }
+
+  .mat-mdc-paginator-range-label {
+    margin: 0 12px;
+  }
+
+  // ---- Selection controls -------------------------------------------------------
+  .mat-mdc-checkbox .mdc-checkbox__background {
+    border-radius: 4px;
+    border-width: 1.5px;
+  }
+
+  .mat-mdc-radio-button .mdc-form-field,
+  .mat-mdc-checkbox .mdc-form-field,
+  .mat-mdc-slide-toggle .mdc-form-field {
+    letter-spacing: 0;
+  }
+
+  .mat-mdc-radio-button label,
+  .mat-mdc-checkbox label,
+  .mat-mdc-slide-toggle label {
+    color: var(--hrm-text);
+    font-size: var(--hrm-text-base);
+    font-weight: var(--hrm-weight-regular);
+    cursor: pointer;
+  }
+
+  // ---- Expansion panels, stepper, cards, lists --------------------------------
+  .mat-expansion-panel {
+    border: 1px solid var(--hrm-border);
+    box-shadow: none !important;
+    border-radius: var(--hrm-radius-lg) !important;
+    overflow: hidden;
+  }
+
+  .mat-accordion .mat-expansion-panel + .mat-expansion-panel {
+    margin-top: var(--hrm-space-2);
+  }
+
+  .mat-expansion-panel-header {
+    min-height: 52px;
+    height: auto;
+    padding: 12px var(--hrm-space-5);
+    letter-spacing: 0;
+  }
+
+  .mat-expansion-panel-header.mat-expanded {
+    border-bottom: 1px solid var(--hrm-border);
+  }
+
+  .mat-expansion-panel-body {
+    padding: var(--hrm-space-5);
+  }
+
+  .mat-step-header {
+    border-radius: var(--hrm-radius-md);
+  }
+
+  .mat-step-icon {
+    font-weight: var(--hrm-weight-semibold);
+    font-size: var(--hrm-text-sm);
+  }
+
+  .mat-mdc-card {
+    border: 1px solid var(--hrm-border);
+  }
+
+  .mat-mdc-card-title {
+    font-family: var(--hrm-font-display);
+    font-size: var(--hrm-text-lg);
+    font-weight: var(--hrm-weight-semibold);
+    letter-spacing: -0.005em;
+  }
+
+  .mat-mdc-list-item {
+    border-radius: var(--hrm-radius-md);
+  }
+
+  // ---- Date picker ------------------------------------------------------------------
+  .mat-datepicker-content {
+    border: 1px solid var(--hrm-border);
+  }
+
+  .mat-calendar-body-cell-content {
+    border-radius: var(--hrm-radius-md);
+  }
+
+  .mat-calendar-table-header th {
+    font-weight: var(--hrm-weight-semibold);
+    font-size: var(--hrm-text-2xs);
+  }
+
+  .mat-datepicker-toggle .mat-mdc-icon-button {
+    width: 36px;
+    height: 36px;
+    padding: 8px;
+  }
+
+  // ---- Tooltip, snackbar, chips, progress ---------------------------------------
+  .mat-mdc-tooltip .mdc-tooltip__surface {
+    padding: 6px 10px;
+    letter-spacing: 0;
+    line-height: 16px;
+    max-width: 280px;
+  }
+
+  .mat-mdc-snack-bar-container .mdc-snackbar__surface {
+    box-shadow: var(--hrm-overlay-shadow);
+  }
+
+  .mat-mdc-snack-bar-container .mdc-snackbar__label {
+    letter-spacing: 0;
+    font-size: var(--hrm-text-base);
+  }
+
+  .mat-mdc-chip {
+    letter-spacing: 0;
+  }
+
+  .mat-mdc-progress-bar {
+    border-radius: var(--hrm-radius-pill);
+    overflow: hidden;
+  }
+
+  .mat-divider {
+    border-top-color: var(--hrm-border);
+  }
+
+  // Overlay backdrops
+  .cdk-overlay-dark-backdrop {
+    background: var(--hrm-backdrop);
+  }
+}
+
+// Compact fields for filter bars and toolbars.
+.densed-field {
+  @include mat.form-field-density(-5);
+}
+
+html[data-theme] .densed-field.mat-mdc-form-field {
+  --mat-form-field-container-height: 36px;
+}
+
+// Overlay layering relative to Bootstrap modals
+.cdk-global-overlay-wrapper {
+  z-index: 1000 !important;
+}
+
+.cdk-overlay-container {
+  z-index: 1066 !important;
+}
+
+.custom-select-panel,
+.mat-datepicker-content {
+  z-index: 1060 !important;
+}
+
+// Dialogs and overlays must fit the viewport on small screens
+@media (max-width: 767.98px) {
+  .cdk-overlay-pane {
+    max-width: 100vw !important;
+  }
+
+  .mat-mdc-dialog-container {
+    max-width: 100vw;
+  }
+
+  .mat-mdc-menu-panel {
+    max-width: calc(100vw - 16px) !important;
+  }
+}
+
+@media (max-width: 575.98px) {
+  // Legacy dialogs request 50% width, which leaves only 160px on a phone.
+  .cdk-overlay-pane:has(.mat-mdc-dialog-container) {
+    width: calc(100vw - 24px) !important;
+    max-width: calc(100vw - 24px) !important;
+  }
+
+  .mat-mdc-dialog-container .mat-mdc-dialog-title {
+    overflow-wrap: anywhere;
+  }
+
+  html[data-theme] .mat-mdc-dialog-container .mdc-dialog__title,
+  html[data-theme] .mat-mdc-dialog-title,
+  html[data-theme] .mat-mdc-dialog-content,
+  html[data-theme] .mat-mdc-dialog-actions {
+    padding-inline: var(--hrm-space-4);
+  }
+
+  .mat-mdc-paginator-container {
+    justify-content: center;
+  }
+}

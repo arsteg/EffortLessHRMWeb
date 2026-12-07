@@ -1,0 +1,192 @@
+/* Token-based theme for the embedded CRM web form. The vendor <style> block in the
+   template is kept as supplied; these higher-specificity rules restyle it. */
+:host {
+  display: block;
+  padding: var(--hrm-space-6) var(--hrm-space-4);
+}
+
+#crmWebToEntityForm.zcwf_lblLeft {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: var(--hrm-space-6);
+  box-sizing: border-box;
+  background: var(--hrm-surface);
+  border: 1px solid var(--hrm-border);
+  border-radius: var(--hrm-radius-lg);
+  box-shadow: var(--hrm-shadow-xs);
+  color: var(--hrm-text);
+  font-size: var(--hrm-text-base);
+  text-align: left;
+}
+
+#crmWebToEntityForm * {
+  box-sizing: border-box;
+  direction: ltr;
+}
+
+#crmWebToEntityForm .zcwf_title {
+  padding: 0;
+  margin-bottom: var(--hrm-space-5);
+  color: var(--hrm-text);
+  font-family: var(--hrm-font-display);
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: var(--hrm-weight-bold);
+  overflow-wrap: anywhere;
+}
+
+#crmWebToEntityForm .zcwf_row {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(120px, 30%) minmax(0, 1fr);
+  gap: var(--hrm-space-2) var(--hrm-space-4);
+  align-items: start;
+  margin-bottom: var(--hrm-space-4);
+}
+
+#crmWebToEntityForm .zcwf_row::after,
+#crmWebToEntityForm .zcwf_col_fld::after {
+  content: none;
+}
+
+#crmWebToEntityForm .zcwf_col_lab {
+  float: none;
+  width: auto;
+  margin: 0;
+  padding: 10px 0 0;
+  color: var(--hrm-text-secondary);
+  font-size: var(--hrm-text-sm);
+  font-weight: var(--hrm-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+#crmWebToEntityForm .zcwf_col_lab label {
+  margin: 0;
+}
+
+#crmWebToEntityForm .zcwf_required {
+  color: var(--hrm-danger);
+}
+
+#crmWebToEntityForm .zcwf_col_fld {
+  float: none;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  min-width: 0;
+}
+
+#crmWebToEntityForm .zcwf_col_fld input[type='text'],
+#crmWebToEntityForm .zcwf_col_fld textarea,
+#crmWebToEntityForm .zcwf_col_fld_slt {
+  display: block;
+  width: 100%;
+  min-height: var(--hrm-control-height);
+  padding: var(--hrm-space-2) var(--hrm-space-3);
+  float: none;
+  border: 1px solid var(--hrm-control-border) !important;
+  border-radius: var(--hrm-control-radius);
+  background: var(--hrm-surface);
+  color: var(--hrm-text);
+  font: inherit;
+  font-size: var(--hrm-text-base);
+  transition: border-color var(--hrm-motion) var(--hrm-ease), box-shadow var(--hrm-motion) var(--hrm-ease);
+}
+
+#crmWebToEntityForm .zcwf_col_fld textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+#crmWebToEntityForm .zcwf_col_fld input[type='text']:focus,
+#crmWebToEntityForm .zcwf_col_fld textarea:focus,
+#crmWebToEntityForm .zcwf_col_fld_slt:focus {
+  outline: 0;
+  border-color: var(--hrm-focus);
+  box-shadow: var(--hrm-focus-ring);
+}
+
+#crmWebToEntityForm .zcwf_col_help {
+  float: none;
+  max-width: none;
+  margin-left: 0;
+  margin-top: var(--hrm-space-1);
+  color: var(--hrm-muted);
+  font-size: var(--hrm-text-xs);
+  overflow-wrap: anywhere;
+}
+
+#crmWebToEntityForm .zcwf_col_help:empty {
+  display: none;
+}
+
+#crmWebToEntityForm .zcwf_error {
+  margin-top: var(--hrm-space-1);
+  color: var(--hrm-danger);
+  font-size: var(--hrm-text-xs);
+}
+
+#crmWebToEntityForm .g-recaptcha {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+#crmWebToEntityForm .zcwf_button {
+  min-height: var(--hrm-control-height);
+  max-width: none;
+  margin-right: var(--hrm-space-2);
+  padding: 0 var(--hrm-space-5);
+  border: 1px solid var(--hrm-border-strong);
+  border-radius: var(--hrm-control-radius);
+  background: var(--hrm-surface);
+  color: var(--hrm-text);
+  font: inherit;
+  font-size: var(--hrm-text-base);
+  font-weight: var(--hrm-weight-semibold);
+  cursor: pointer;
+  transition: background-color var(--hrm-motion) var(--hrm-ease), border-color var(--hrm-motion) var(--hrm-ease);
+}
+
+#crmWebToEntityForm .zcwf_button:hover {
+  background: var(--hrm-surface-hover);
+}
+
+#crmWebToEntityForm .formsubmit.zcwf_button {
+  border-color: var(--hrm-action);
+  background: var(--hrm-action);
+  color: var(--hrm-on-action) !important;
+}
+
+#crmWebToEntityForm .formsubmit.zcwf_button:hover {
+  border-color: var(--hrm-action-hover);
+  background: var(--hrm-action-hover);
+}
+
+#crmWebToEntityForm .zcwf_button:focus-visible {
+  outline: 0;
+  box-shadow: var(--hrm-focus-ring);
+}
+
+#crmWebToEntityForm .wfrm_fld_dpNn {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  #crmWebToEntityForm.zcwf_lblLeft {
+    padding: var(--hrm-space-4);
+  }
+
+  #crmWebToEntityForm .zcwf_row {
+    grid-template-columns: 1fr;
+  }
+
+  #crmWebToEntityForm .zcwf_col_lab {
+    padding-top: 0;
+  }
+
+  #crmWebToEntityForm .zcwf_col_lab:empty {
+    display: none;
+  }
+}

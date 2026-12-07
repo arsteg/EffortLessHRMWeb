@@ -1,75 +1,72 @@
-/* src/app/components/barcode-list/barcode-list.component.css */
-.barcodeContainer {
-  padding: 15px;
+.feedbackContainer {
+  padding: var(--hrm-space-4);
 }
 
-.contentHeading {
-  font-size: 1.5rem;
-  font-weight: 500;
+.fb-title {
+  margin: 0;
+  color: var(--hrm-text);
+  font-size: var(--hrm-text-lg);
+  line-height: 24px;
+  font-weight: var(--hrm-weight-semibold);
 }
 
-.tableContainer {
-  padding: 0 15px;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-th, td {
-  padding: 10px;
-}
-
-th {
-  background-color: #343a40;
-  color: white;
-}
-
-tr:nth-child(even) {
-  background-color: #f8f9fa;
-}
-
-tr:hover {
-  background-color: #e9ecef;
+.fb-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  max-width: 100%;
 }
 
 .search {
-  width: 200px;
+  width: 220px;
+  max-width: 100%;
 }
 
-.searchIcon {
-  margin-right: 5px;
+.fb-qr {
+  display: block;
+  width: 100px;
+  height: 100px;
+  max-width: 100%;
+  border: 1px solid var(--hrm-border);
+  border-radius: var(--hrm-radius-sm);
+  background: #fff;
+}
+
+.fb-actions {
+  white-space: nowrap;
 }
 
 .actions {
-  width: 36px;
-  height: 36px;
-  line-height: 36px;
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--hrm-radius-md);
+  background: transparent;
+  color: var(--hrm-muted);
+  font-size: 18px;
+  cursor: pointer;
+  transition: background-color var(--hrm-motion) var(--hrm-ease), color var(--hrm-motion) var(--hrm-ease);
 }
 
-.form-label {
-  font-weight: 500;
+.actions:hover {
+  background: var(--hrm-surface-hover);
+  color: var(--hrm-text);
 }
 
-.form-control {
-  border-radius: 4px;
+.actions.delete-btn {
+  color: var(--hrm-danger);
 }
 
-.btn-primary, .btn-secondary {
-  padding: 8px 20px;
-  border-radius: 4px;
+.actions.delete-btn:hover {
+  background: var(--hrm-danger-bg);
+  color: var(--hrm-danger);
 }
 
-@media (max-width: 576px) {
-  .contentHeading {
-    font-size: 1.2rem;
-  }
-  .search {
-    width: 100%;
-  }
-  .btn-primary, .btn-secondary {
-    width: 100%;
-    margin-top: 10px;
-  }
+.fb-empty {
+  padding: var(--hrm-space-8) var(--hrm-space-4);
+  color: var(--hrm-muted);
+  text-align: center;
 }

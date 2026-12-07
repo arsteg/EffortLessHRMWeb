@@ -1,18 +1,20 @@
-<div class="bg-white py-4 px-0  tableContainer">
+<div class="tableContainer">
     <div class="table-responsive">
-    <table>
+    <table class="table mb-0">
         <thead>
+            <tr>
             <th>Name</th>
             <th>Level</th>
+            </tr>
         </thead>
         <tbody>
             <tr *ngFor="let supervisor of supervisors">
-                <td class="py-2">{{getUser(supervisor?.primaryApprover) | titlecase}}</td>
-                <td>First Level</td>
+                <td>{{getUser(supervisor?.primaryApprover) | titlecase}}</td>
+                <td><span class="hrm-badge hrm-badge--plain hrm-badge--brand">First Level</span></td>
             </tr>
             <tr *ngFor="let supervisor of supervisors">
                 <td>{{getUser(supervisor?.secondaryApprover) | titlecase}}</td>
-                <td>Second Level</td>
+                <td><span class="hrm-badge hrm-badge--plain hrm-badge--neutral">Second Level</span></td>
             </tr>
         </tbody>
     </table>

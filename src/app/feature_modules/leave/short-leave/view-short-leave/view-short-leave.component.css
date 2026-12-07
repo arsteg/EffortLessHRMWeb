@@ -1,0 +1,25 @@
+.view-title {
+  margin: 0;
+  padding: var(--hrm-space-5) var(--hrm-space-6) var(--hrm-space-3);
+  color: var(--hrm-text);
+  font-size: var(--hrm-text-lg);
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.view-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 2fr) 3fr;
+  gap: var(--hrm-space-3);
+  align-items: center;
+  padding: var(--hrm-space-3) 0;
+  border-bottom: 1px solid var(--hrm-border);
+}
+
+.view-row:last-child {
+  border-bottom: 0;
+}
+
+.view-row .hrm-detail-label {
+  font-size: var(--hrm-text-sm);
+}

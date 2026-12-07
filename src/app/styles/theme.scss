@@ -1,9 +1,11 @@
-@use 'src/app/styles/button';
-@use 'src/app/styles/checkbox';
-@use 'src/app/styles/paginator';
-@use 'src/app/styles/table';
-@use 'src/app/styles/input';
-@use 'src/app/styles/card';
-@use 'src/app/styles/typography';
-@use 'src/app/styles/link';
-@use 'src/app/styles/tabs';
+// EffortlessHRM design system entry point. Order matters: tokens first, then
+// base elements, library bridges, shared patterns, and legacy class names.
+@use 'src/app/styles/tokens';
+@use 'src/app/styles/base';
+@use 'src/app/styles/bootstrap';
+@use 'src/app/styles/material';
+@use 'src/app/styles/icons';
+@use 'src/app/styles/components';
+@use 'src/app/styles/dashboard';
+@use 'src/app/styles/legacy';
+@use 'src/app/styles/vendor';

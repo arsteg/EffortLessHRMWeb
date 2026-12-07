@@ -1,46 +1,42 @@
-<div class="modal-body">
-    <div class="d-flex justify-content-between">
-        <div>
-            <h3 class="px-3 pt-2 mb-0 text-muted">{{ 'leave.showShortLeaveDetailsTitle' | translate }}</h3>
-        </div>
-        <div mat-dialog-actions>
-            <button mat-button mat-dialog-close (click)="closeModal()">
-                   
-                <mat-icon>close</mat-icon>
-            </button>
-        </div>
+<div class="d-flex align-items-center justify-content-between">
+    <h3 class="view-title">{{ 'leave.showShortLeaveDetailsTitle' | translate }}</h3>
+    <div mat-dialog-actions class="p-0 me-3">
+        <button mat-icon-button mat-dialog-close (click)="closeModal()" aria-label="Close dialog">
+            <mat-icon>close</mat-icon>
+        </button>
     </div>
-    <hr class="my-0">
-    <div class="row pt-0" mat-dialog-content>
-        <div class="tableContainer">
-            <div class="table-responsive">
-            <table>
-                <tr>
-                    <th class="w-50">{{ 'leave.employeeName' | translate }}</th>
-                    <td>{{ leaveService?.leave?.getValue()?.employee | titlecase }}</td>
-                </tr>
-                <tr>
-                    <th class="w-50">{{ 'leave._status' | translate }}</th>
-                    <td>{{ leaveService?.leave?.getValue()?.status }}</td>
-                </tr>
-                <tr>
-                    <th class="w-50">{{ 'leave.startTime' | translate }}</th>
-                    <td>{{ leaveService?.leave?.getValue()?.startTime }}</td>
-                </tr>
-                <tr>
-                    <th class="w-50">{{ 'leave.endTime' | translate }}</th>
-                    <td>{{ leaveService?.leave?.getValue()?.endTime }}</td>
-                </tr>
-                <tr>
-                    <th class="w-50">{{ 'leave.totalTimeLabel' | translate }}</th>
-                    <td>{{ leaveService?.leave?.getValue()?.durationInMinutes }}</td>
-                </tr>
-                <tr>
-                    <th class="w-50">{{ 'leave.commentLabel' | translate }}</th>
-                    <td>{{ leaveService?.leave?.getValue()?.comments }}</td>
-                </tr>
-            </table>
+</div>
+<div mat-dialog-content>
+    <div class="view-rows">
+        <div class="view-row">
+            <div class="hrm-detail-label">{{ 'leave.employeeName' | translate }}</div>
+            <div class="hrm-detail-value">{{ leaveService?.leave?.getValue()?.employee | titlecase }}</div>
+        </div>
+        <div class="view-row">
+            <div class="hrm-detail-label">{{ 'leave._status' | translate }}</div>
+            <div class="hrm-detail-value">
+                <span class="hrm-badge" [ngClass]="{
+                    'hrm-badge--success': leaveService?.leave?.getValue()?.status === 'Approved' || leaveService?.leave?.getValue()?.status === 'Approve',
+                    'hrm-badge--danger': leaveService?.leave?.getValue()?.status === 'Rejected' || leaveService?.leave?.getValue()?.status === 'Reject',
+                    'hrm-badge--pending': leaveService?.leave?.getValue()?.status === 'Pending'
+                }">{{ leaveService?.leave?.getValue()?.status }}</span>
             </div>
+        </div>
+        <div class="view-row">
+            <div class="hrm-detail-label">{{ 'leave.startTime' | translate }}</div>
+            <div class="hrm-detail-value">{{ leaveService?.leave?.getValue()?.startTime }}</div>
+        </div>
+        <div class="view-row">
+            <div class="hrm-detail-label">{{ 'leave.endTime' | translate }}</div>
+            <div class="hrm-detail-value">{{ leaveService?.leave?.getValue()?.endTime }}</div>
+        </div>
+        <div class="view-row">
+            <div class="hrm-detail-label">{{ 'leave.totalTimeLabel' | translate }}</div>
+            <div class="hrm-detail-value">{{ leaveService?.leave?.getValue()?.durationInMinutes }}</div>
+        </div>
+        <div class="view-row">
+            <div class="hrm-detail-label">{{ 'leave.commentLabel' | translate }}</div>
+            <div class="hrm-detail-value">{{ leaveService?.leave?.getValue()?.comments }}</div>
         </div>
     </div>
 </div>

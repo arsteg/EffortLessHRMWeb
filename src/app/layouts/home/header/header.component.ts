@@ -1,8 +1,10 @@
 import { Component, EventEmitter, Output, Input, inject, ViewChild, ElementRef, SimpleChanges } from '@angular/core';
-import { Router } from '@angular/router';
+import { NavigationEnd, Router } from '@angular/router';
+import { Subscription } from 'rxjs';
 import { PreferenceService } from '../../../_services/user-preference.service';
 import { AuthenticationService } from 'src/app/_services/authentication.service';
 import { PreferenceKeys } from 'src/app/constants/preference-keys.constant';
+import { ThemeService } from 'src/app/_services/theme.service';
 
 @Component({
   selector: 'app-header',
@@ -11,6 +13,11 @@ import { PreferenceKeys } from 'src/app/constants/preference-keys.constant';
 })
 export class HeaderComponent {
   private router = inject(Router);
+  /** Light/dark theme switch (presentation only). */
+  readonly theme = inject(ThemeService);
+  /** Location trail shown in the header, derived from the current URL. */
+  breadcrumbs: string[] = [];
+  private navigationSubscription?: Subscription;
   @Output() onMenuToggled = new EventEmitter<boolean>();
   @Output() onProfileSwitch = new EventEmitter<string>();
   @Input() loggedInUser: any;
@@ -45,6 +52,32 @@ export class HeaderComponent {
       this.isTrialMode = true;
       this.daysLeft = parseInt(String(user?.daysLeft || 0));
     }
+    this.updateBreadcrumbs(this.router.url);
+    this.navigationSubscription = this.router.events.subscribe(event => {
+      if (event instanceof NavigationEnd) this.updateBreadcrumbs(event.urlAfterRedirects);
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.navigationSubscription?.unsubscribe();
+  }
+
+  /** Builds a readable location trail from the URL path. Display only; it does not navigate. */
+  private updateBreadcrumbs(url: string): void {
+    const path = (url || '').split('?')[0].split('#')[0];
+    this.breadcrumbs = path
+      .split('/')
+      .filter(segment => segment && segment !== 'home')
+      .map(segment => {
+        try { return decodeURIComponent(segment); } catch { return segment; }
+      })
+      // Skip record identifiers; they are not meaningful as a location label.
+      .filter(segment => !/^[0-9a-f]{24}$/i.test(segment) && !/^\d+$/.test(segment))
+      .map(segment => segment
+        .replace(/[-_]+/g, ' ')
+        .replace(/([a-z])([A-Z])/g, '$1 $2')
+        .trim()
+        .replace(/\b[a-z]/g, letter => letter.toUpperCase()));
   }
     
   private loadMenuPreference() {

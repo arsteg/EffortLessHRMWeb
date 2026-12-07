@@ -37,12 +37,12 @@
         <div class="row m-0">
 
             <div class="form-group col-12 my-2">
-                <label>{{ 'leave.createTemplate.approvalType' | translate }} <span class="text-danger">*</span></label>
+                <label class="form-label">{{ 'leave.createTemplate.approvalType' | translate }} <span class="text-danger">*</span></label>
                 <div class="d-flex">
                     <mat-radio-group formControlName="approvalType">
                         <mat-radio-button color="primary" value="template-wise">{{ 'leave.createTemplate.templateWise' |
                             translate }}</mat-radio-button>
-                        <mat-radio-button color="primary" value="employee-wise">{{ 'leave.createTemplate.employeeWise' |
+                        <mat-radio-button color="primary" value="employee-wise" class="ms-3">{{ 'leave.createTemplate.employeeWise' |
                             translate }}</mat-radio-button>
                     </mat-radio-group>
                 </div>
@@ -100,7 +100,7 @@
         <div class="row m-0">
 
             <div class="form-group col-12 my-2">
-                <label>{{ 'leave.createTemplate.isCommentMandatory' | translate }} <span
+                <label class="form-label">{{ 'leave.createTemplate.isCommentMandatory' | translate }} <span
                         class="text-danger">*</span></label>
                 <div class="d-flex">
                     <mat-radio-group formControlName="isCommentMandatory">
@@ -130,7 +130,7 @@
         </div>
         <div class="row m-0" *ngif="false">
             <div class="form-group col-12 my-2">
-                <label>{{ 'leave.createTemplate.clubbingRestrictions' | translate }} <span
+                <label class="form-label">{{ 'leave.createTemplate.clubbingRestrictions' | translate }} <span
                         class="text-danger">*</span></label>
                 <div class="d-flex">
                     <mat-radio-group formControlName="clubbingRestrictions">
@@ -150,7 +150,7 @@
         <div *ngIf="addTemplateForm.get('clubbingRestrictions')?.value === true">
           <div class="row m-0">
             <div class="col-12 my-2">
-              <button mat-flat-button color="primary" type="button" (click)="addClubbedCategory()">
+              <button mat-stroked-button color="primary" type="button" (click)="addClubbedCategory()">
                 {{ 'leave.createTemplate.addClubbingRestriction' | translate }}
               </button>
             </div>
@@ -191,7 +191,7 @@
           </div>
           <div class="row m-0">
             <div class="form-group col-12 my-2">
-              <label>{{ 'leave.createTemplate.weeklyOffClubTogether' | translate }}</label>
+              <label class="form-label">{{ 'leave.createTemplate.weeklyOffClubTogether' | translate }}</label>
               <div class="d-flex">
                 <mat-radio-group formControlName="weeklyOffClubTogether">
                   <mat-radio-button color="primary" [value]="true">{{ 'leave.createTemplate.yes' | translate }}</mat-radio-button>
@@ -200,7 +200,7 @@
               </div>
             </div>
             <div class="form-group col-12 my-2">
-              <label>{{ 'leave.createTemplate.holidayClubTogether' | translate }}</label>
+              <label class="form-label">{{ 'leave.createTemplate.holidayClubTogether' | translate }}</label>
               <div class="d-flex">
                 <mat-radio-group formControlName="holidayClubTogether">
                   <mat-radio-button color="primary" [value]="true">{{ 'leave.createTemplate.yes' | translate }}</mat-radio-button>
@@ -211,8 +211,8 @@
           </div>
         </div>
     </div>
-    <div mat-dialog-actions class="d-flex align-items-center justify-content-between">
-        <button mat-flat-button (click)="closeModal()">
+    <div mat-dialog-actions>
+        <button mat-stroked-button (click)="closeModal()">
             {{ 'leave.createTemplate.cancel' | translate }}
         </button>
         <button mat-flat-button color="primary" type="submit">

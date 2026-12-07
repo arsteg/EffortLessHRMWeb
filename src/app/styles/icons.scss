@@ -1,0 +1,201 @@
+// One icon family for the whole product: Material Symbols Rounded.
+//
+// * <mat-icon> ligatures render with it directly.
+// * Legacy Bootstrap Icons (`bi bi-*`) and Font Awesome (`fa fa-*`) class names
+//   that templates already use are mapped to the matching Material Symbol, so
+//   older screens share the same stroke weight and shape without each template
+//   being rewritten. Brand logos (social networks) keep their original glyphs.
+
+$hrm-icon-font: 'Material Symbols Rounded';
+
+@mixin hrm-symbol {
+  font-family: $hrm-icon-font !important;
+  font-weight: 400 !important;
+  font-style: normal;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  font-feature-settings: 'liga';
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+}
+
+.material-icons,
+.material-icons-outlined,
+.material-icons-round,
+.material-symbols-rounded,
+.mat-icon.mat-ligature-font {
+  @include hrm-symbol;
+  line-height: 1;
+}
+
+.mat-icon {
+  flex-shrink: 0;
+  user-select: none;
+}
+
+// Filled variant for emphasis (active states, ratings).
+.hrm-icon-filled,
+.mat-icon.hrm-icon-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.hrm-icon-sm { font-size: 16px !important; width: 16px !important; height: 16px !important; line-height: 16px !important; }
+.hrm-icon-md { font-size: 20px !important; width: 20px !important; height: 20px !important; line-height: 20px !important; }
+.hrm-icon-lg { font-size: 28px !important; width: 28px !important; height: 28px !important; line-height: 28px !important; }
+
+// ---- Bootstrap Icons → Material Symbols -------------------------------------------
+$bi-map: (
+  'arrow-up': 'arrow_upward',
+  'arrow-down': 'arrow_downward',
+  'arrow-left': 'arrow_back',
+  'arrow-right': 'arrow_forward',
+  'arrow-repeat': 'sync',
+  'trash': 'delete',
+  'trash3': 'delete',
+  'search': 'search',
+  'pencil': 'edit',
+  'pencil-fill': 'edit',
+  'check-circle': 'check_circle',
+  'check-circle-fill': 'check_circle',
+  'x-circle': 'cancel',
+  'x-circle-fill': 'cancel',
+  'x-lg': 'close',
+  'download': 'download',
+  'send': 'send',
+  'person-dash': 'person_remove',
+  'person-circle': 'account_circle',
+  'person-workspace': 'co_present',
+  'filetype-txt': 'article',
+  'filetype-json': 'data_object',
+  'filetype-svg': 'image',
+  'filetype-pdf': 'picture_as_pdf',
+  'filetype-csv': 'csv',
+  'filetype-docx': 'description',
+  'filetype-xls': 'table_view',
+  'file-earmark-spreadsheet': 'table_view',
+  'file-earmark-spreadsheet-fill': 'table_view',
+  'files': 'file_copy',
+  'chevron-right': 'chevron_right',
+  'chevron-left': 'chevron_left',
+  'chevron-down': 'expand_more',
+  'chevron-bar-right': 'last_page',
+  'chevron-bar-left': 'first_page',
+  'inbox': 'inbox',
+  'image': 'image',
+  'card-checklist': 'checklist',
+  'list-task': 'checklist',
+  'list': 'menu',
+  'three-dots': 'more_horiz',
+  'star-fill': 'star',
+  'printer': 'print',
+  'plus': 'add',
+  'kanban': 'view_kanban',
+  'grip-horizontal': 'drag_indicator',
+  'diagram-3': 'account_tree',
+  'clock-history': 'history',
+  'clock': 'schedule'
+);
+
+@each $name, $symbol in $bi-map {
+  .bi-#{$name}::before {
+    @include hrm-symbol;
+    content: '#{$symbol}';
+    font-size: 1.25em;
+    line-height: 1;
+    vertical-align: -0.22em;
+  }
+}
+
+.bi-check-circle-fill::before,
+.bi-x-circle-fill::before,
+.bi-star-fill::before,
+.bi-pencil-fill::before,
+.bi-file-earmark-spreadsheet-fill::before {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+// ---- Font Awesome → Material Symbols ------------------------------------------------
+// Font Awesome itself is no longer loaded; these rules provide every `fa-*`
+// class the templates use.
+.fa,
+.fas,
+.far,
+.fal,
+.fab {
+  display: inline-block;
+  font-style: normal;
+  font-variant: normal;
+  line-height: 1;
+  text-rendering: auto;
+}
+
+.fa-lg { font-size: 1.3333em; vertical-align: -0.0667em; }
+.fa-2x { font-size: 2em; }
+.fa-3x { font-size: 3em; }
+.fa-fw { width: 1.25em; text-align: center; }
+
+$fa-map: (
+  'paperclip': 'attach_file',
+  'tasks': 'checklist',
+  'eye': 'visibility',
+  'sort-up': 'arrow_drop_up',
+  'sort-down': 'arrow_drop_down',
+  'download': 'download',
+  'window-close-o': 'close',
+  'times-circle': 'cancel',
+  'times': 'close',
+  'close': 'close',
+  'thumbs-up': 'thumb_up',
+  'thumbs-down': 'thumb_down',
+  'long-arrow-right': 'arrow_right_alt',
+  'indent': 'format_indent_increase',
+  'check-square-o': 'check_box',
+  'check-circle': 'check_circle',
+  'check': 'check',
+  'calendar': 'calendar_today',
+  'calendar-alt': 'calendar_month',
+  'calendar-week': 'date_range',
+  'calendar-day': 'today',
+  'video': 'videocam',
+  'users': 'group',
+  'trash': 'delete',
+  'taxi': 'local_taxi',
+  'stop': 'stop',
+  'sign-out-alt': 'logout',
+  'sign-in-alt': 'login',
+  'search': 'search',
+  'plus-square-o': 'add_box',
+  'plus-circle': 'add_circle',
+  'pencil-square-o': 'edit_square',
+  'edit': 'edit',
+  'minus': 'remove',
+  'list': 'list',
+  'floppy-o': 'save',
+  'flag-o': 'flag',
+  'expand': 'open_in_full',
+  'compress': 'close_fullscreen',
+  'clock-o': 'schedule',
+  'chevron-left': 'chevron_left',
+  'angle-left': 'chevron_left',
+  'angle-right': 'chevron_right',
+  'birthday-cake': 'cake'
+);
+
+@each $name, $symbol in $fa-map {
+  .fa-#{$name}::before {
+    @include hrm-symbol;
+    content: '#{$symbol}';
+    font-size: 1.25em;
+    line-height: 1;
+    vertical-align: -0.22em;
+  }
+}
+
+// Sidebar and header SVG icons inherit the current text colour.
+.mat-icon svg {
+  fill: currentColor;
+}

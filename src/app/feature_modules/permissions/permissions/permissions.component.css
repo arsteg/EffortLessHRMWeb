@@ -1,11 +1,7 @@
-.tableContainer {
-  padding: 16px;
+.perm-add-btn {
+  z-index: 1;
 }
 
-.text-center {
-  text-align: center;
-}
-
-.me-1 {
-  margin-right: 8px;
+.perm-group {
+  box-shadow: var(--hrm-shadow-xs);
 }

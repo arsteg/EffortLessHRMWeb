@@ -94,15 +94,15 @@
                             <mat-error *ngIf="detail.get('date').hasError('required')">{{'payroll.date_required' | translate}}</mat-error>
                         </mat-form-field>
 
-                        <button mat-flat-button color="warn" type="button" class="col-md-1 my-2"
+                        <button mat-icon-button color="warn" type="button" class="col-auto my-2" aria-label="Delete"
                             (click)="removeAdjustmentDetail(i)"><mat-icon>delete</mat-icon></button>
                     </div>
-                    <button mat-flat-button type="button" (click)="addAdjustmentDetail()">{{'payroll.add_adjustment_details' | translate}}</button>
+                    <button mat-stroked-button type="button" (click)="addAdjustmentDetail()">{{'payroll.add_adjustment_details' | translate}}</button>
                 </div>
             </form>
         </div>
-        <div mat-dialog-actions class="d-flex justify-content-between">
-            <button mat-flat-button (click)="onCancel()">{{'payroll.cancel' | translate}}</button>
+        <div mat-dialog-actions class="d-flex justify-content-end gap-2">
+            <button mat-stroked-button (click)="onCancel()">{{'payroll.cancel' | translate}}</button>
             <button mat-flat-button color="primary" (click)="onSubmit()">{{'payroll.submit' | translate}}</button>
         </div>
     </ng-template>

@@ -1,10 +1,12 @@
-<div class="main-content mt-2">
-  <div class="container-fluid">
+<div class="main-content">
+  <div class="container-fluid px-0">
     <div class="position-relative">
-      <button mat-flat-button class="position-absolute end-0" color="primary" 
+      <div class="page-action">
+      <button mat-flat-button color="primary" 
               (click)="isEdit = false; changeMode='Add'; open(addModal);">
         {{ 'leave.addButton' | translate }}
       </button>
+      </div>
     </div>
     <hrm-table [data]="tableService.dataSource.data" [isServerSide]="true" [columns]="columns" 
                [showSearch]="true" [totalItems]="tableService.totalRecords"

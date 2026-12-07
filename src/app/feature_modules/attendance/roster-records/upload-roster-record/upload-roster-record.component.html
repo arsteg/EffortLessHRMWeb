@@ -1,34 +1,32 @@
-<div class="d-flex justify-content-between">
+<div class="d-flex align-items-center justify-content-between">
     <h2 mat-dialog-title>Upload Attendance Record</h2>
-    <mat-dialog-actions>
-        <button mat-button mat-dialog-close><mat-icon>close</mat-icon></button>
+    <mat-dialog-actions class="p-0 me-3">
+        <button mat-icon-button mat-dialog-close aria-label="Close dialog"><mat-icon>close</mat-icon></button>
     </mat-dialog-actions>
 </div>
-<hr>
 <mat-dialog-content>
     <form>
         <p>Step - 1: Select date Range</p>
-        <div class="row">
+        <div class="row g-3">
             <div class="form-group col-md-6">
-                <label for="">Start Date</label>
+                <label class="form-label" for="">Start Date</label>
                 <input type="text" class="form-control" #dp="bsDatepicker" bsDatepicker [bsValue]="bsValue"
                     [bsConfig]="{ dateInputFormat: 'YYYY-MM-DD' }" formControlName="startDate" />
             </div>
 
             <div class="form-group col-md-6">
-                <label for="">End Date</label>
+                <label class="form-label" for="">End Date</label>
                 <input type="text" class="form-control" #dp="bsDatepicker" bsDatepicker [bsValue]="bsValue"
                     [bsConfig]="{ dateInputFormat: 'YYYY-MM-DD' }" formControlName="endDate" />
             </div>
         </div>
-        <p class="my-3">Step - 2: Download roster global format <button mat-flat-button type="button">Download</button></p>
+        <p class="my-3">Step - 2: Download roster global format <button mat-stroked-button type="button" class="ms-2">Download</button></p>
 
         <p>Make necessary changes in the downloaded file and upload<span class="text-danger">*</span></p>
-        <button type="button" class="rounded-pill submenuTab active">Upload</button>
-        <hr>
-        <div class="d-flex justify-content-between mt-2">
-            <button type="button" mat-flat-button>Cancel</button>
-            <button type="submit" class="addBtn" mat-flat-button>Submit</button>
+        <button type="button" mat-stroked-button>Upload</button>
+        <div class="d-flex flex-wrap justify-content-end gap-2 border-top mt-4 pt-3">
+            <button type="button" mat-stroked-button>Cancel</button>
+            <button type="submit" color="primary" mat-flat-button>Submit</button>
         </div>
     </form>
 </mat-dialog-content>

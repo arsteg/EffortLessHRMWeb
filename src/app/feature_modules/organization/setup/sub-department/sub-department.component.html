@@ -3,7 +3,7 @@
     mat-flat-button 
     color="primary" 
     (click)="clearselectedRequest(); isEdit=false; open(addModal)" 
-    class="position-absolute end-0">
+    class="position-absolute end-0 z-1">
         Add New
     </button>
 </div>
@@ -13,19 +13,19 @@
 
 <!-- add company -->
 <ng-template #addModal let-modal>
-    <div class="modal-header d-flex justify-content-between border-bottom mb-2 pt-0">
+    <div class="modal-header">
         <div>
-            <h1 class="modal-title text-muted mb-0">{{isEdit? 'Update': 'Add'}} Sub Department</h1>
+            <h1 class="modal-title">{{isEdit? 'Update': 'Add'}} Sub Department</h1>
         </div>
-        <div class=""><button type="button" data-bs-dismiss="modal" class="btn-close text-end"
+        <div><button type="button" data-bs-dismiss="modal" class="btn-close" aria-label="Close"
                 (click)="modal.close('Escape clicked')"></button>
         </div>
     </div>
 
     <form [formGroup]="subDepartmentForm" (ngSubmit)="onSubmission()">
-
-        <div class="form-group mt-2">
-            <label for="subDepartmentName">Sub Department Name <span class="text-danger">*</span></label>
+      <div class="modal-body">
+        <div class="form-group mb-3">
+            <label for="subDepartmentName" class="form-label">Sub Department Name <span class="text-danger">*</span></label>
             <input id="subDepartmentName" type="text" class="form-control" placeholder="Enter Sub Department Name"
                 formControlName="subDepartmentName">
             <div
@@ -35,8 +35,8 @@
             </div>
         </div>
 
-        <div class="form-group mt-2">
-            <label for="subDepartmentCode">Sub Department Code <span class="text-danger">*</span></label>
+        <div class="form-group">
+            <label for="subDepartmentCode" class="form-label">Sub Department Code <span class="text-danger">*</span></label>
             <input id="subDepartmentCode" type="text" class="form-control" placeholder="Enter Sub Department Code"
                 formControlName="subDepartmentCode">
             <div
@@ -46,9 +46,10 @@
             </div>
         </div>
 
-        <div class="d-flex border-top mt-4 pb-2 pt-4 justify-content-between">
-            <button mat-flat-button type="button" (click)="clearselectedRequest()">Cancel</button>
-            <button mat-flat-button class="addBtn" type="submit" [disabled]="isSubmitting">Submit</button>
+      </div>
+        <div class="modal-footer">
+            <button mat-stroked-button type="button" (click)="clearselectedRequest()">Cancel</button>
+            <button mat-flat-button color="primary" type="submit" [disabled]="isSubmitting">Submit</button>
         </div>
     </form>
 

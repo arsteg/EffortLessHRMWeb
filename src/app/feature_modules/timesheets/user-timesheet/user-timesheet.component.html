@@ -1,6 +1,6 @@
-<div class="row py-2">
-  <div class="col-auto">
-    <mat-form-field appearance="outline">
+<div class="hrm-toolbar align-items-start pt-2 mb-0">
+  <div class="ts-filter">
+    <mat-form-field appearance="outline" class="w-100">
       <mat-label>{{ 'reports.timesheet.date_range' | translate }}</mat-label>
       <mat-date-range-input [rangePicker]="picker">
         <input matStartDate name="fromDate" id="fromDate" [(ngModel)]="fromDate" (ngModelChange)="filterData()"
@@ -19,7 +19,7 @@
     </mat-form-field>
   </div>
 
-  <div class="col-auto">
+  <div class="ts-export">
     <div class="dropdown">
       <button mat-icon-button aria-label="Download timesheet" matTooltip="Download" matTooltipPosition="below"
           class="me-2" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
@@ -34,7 +34,7 @@
   </div>
 </div>
 
-<div tabindex="0" role="region" aria-label="Timesheet" class="table-wrapper border-start border-end" style="overflow-x: auto;">
+<div tabindex="0" role="region" aria-label="Timesheet" class="hrm-card hrm-card--flush ts-table-wrap">
   <div class="table-responsive">
   <table class="table table-bordered table-hover" id="userTimeSheet" #userTimeSheet style="min-width: max-content;">
     <thead>

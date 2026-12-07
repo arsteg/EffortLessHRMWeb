@@ -36,7 +36,7 @@
                     <div class="d-flex flex-column">
                         <mat-label>{{'expenses.add_approvers' | translate}}<span
                                 class="text-danger">*</span></mat-label>
-                        <mat-radio-group formControlName="approvalType" required>
+                        <mat-radio-group class="d-flex flex-wrap gap-3" formControlName="approvalType" required>
                             <mat-radio-button color="primary" value="template-wise">{{'expenses.template_wise' |
                                 translate}}</mat-radio-button>
                             <mat-radio-button color="primary" value="employee-wise">{{'expenses.employee_wise' |
@@ -79,7 +79,7 @@
 
             <div class="mt-2">
                 <mat-label>{{'expenses.is_downloadable' | translate}}</mat-label>
-                <div class="d-flex flex-wrap">
+                <div class="d-flex flex-wrap gap-3">
                     <ng-container *ngFor="let format of downloadableFormat; let i = index">
                         <!-- disabled because currently we are not using -->
                         <!-- May be use in future -->
@@ -97,7 +97,7 @@
 
             <div class="row my-4">
                 <div class="col-12 col-md-12">
-                    <div class="d-flex ">
+                    <div class="d-flex align-items-center gap-3">
                         <mat-label>{{'expenses.restriction_same_date_category' | translate}} </mat-label>
                         <mat-slide-toggle color="primary" class="ms-auto"
                             formControlName="applyforSameCategorySamedate"></mat-slide-toggle>
@@ -105,7 +105,7 @@
                 </div>
 
                 <div class="col-12 col-md-12">
-                    <div class="my-2 d-flex">
+                    <div class="mt-3 d-flex align-items-center gap-3">
                         <mat-label>{{'expenses.enable_advance_amount' | translate}}</mat-label>
                         <mat-slide-toggle color="primary" class="ms-auto"
                             formControlName="advanceAmount"></mat-slide-toggle>
@@ -114,8 +114,8 @@
             </div>
         </div>
     </div>
-    <div mat-dialog-actions class="d-flex align-items-center justify-content-between">
-        <button mat-flat-button type="button" (click)="closeModal()">{{'expenses.cancel' | translate}}</button>
+    <div mat-dialog-actions>
+        <button mat-stroked-button type="button" (click)="closeModal()">{{'expenses.cancel' | translate}}</button>
         <button mat-flat-button color="primary" [disabled]="isSubmitted" type="submit">{{'expenses.next' | translate}}</button>
     </div>
 </form>

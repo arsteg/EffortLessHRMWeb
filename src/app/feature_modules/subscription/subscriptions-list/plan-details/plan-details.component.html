@@ -1,13 +1,14 @@
 <h1 mat-dialog-title>Plan Details</h1>
 <mat-dialog-content>
-<div>Plan ID: {{plan()?.planId || data?.id}}</div>
-<div>Plan Name: {{plan()?.name}}</div>
-<div>Plan Amount: {{plan()?.currentprice}}</div>
-<div>Description: {{plan()?.description}}</div>
-<div>Frequency: {{plan()?.frequency}}</div>
-<div>
+<div class="plan-details">
+<div class="plan-details-row">Plan ID: {{plan()?.planId || data?.id}}</div>
+<div class="plan-details-row">Plan Name: {{plan()?.name}}</div>
+<div class="plan-details-row">Plan Amount: {{plan()?.currentprice}}</div>
+<div class="plan-details-row">Description: {{plan()?.description}}</div>
+<div class="plan-details-row">Frequency: {{plan()?.frequency}}</div>
+<div class="plan-details-row">
     Notes: 
-    <ul>
+    <ul class="plan-details-notes">
         @if(plan()?.notes?.note1){
             <li>{{plan().notes.note1}}</li>
         }
@@ -16,8 +17,9 @@
         }
     </ul>
 </div>
+</div>
 
 </mat-dialog-content>
 <mat-dialog-actions align="end">
-  <button mat-flat-button mat-dialog-close>Close</button>
+  <button mat-stroked-button mat-dialog-close>Close</button>
 </mat-dialog-actions>

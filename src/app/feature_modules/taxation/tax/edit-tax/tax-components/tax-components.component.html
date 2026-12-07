@@ -1,7 +1,8 @@
 <form [formGroup]="incomeTaxDecComponentForm" class="table-responsive">
-    <table class="hrm-table mt-2">
+    <table class="hrm-table">
         <thead>
-            <th class="py-2" style="width:12%">{{'taxation.component_name' | translate}}</th>
+            <tr>
+            <th>{{'taxation.component_name' | translate}}</th>
             <th>{{'taxation.maximum_amount' | translate}}</th>
             <th>{{'taxation.applied_amount' | translate}}</th>
             <th>{{'taxation.approved_amount' | translate}}</th>
@@ -9,25 +10,28 @@
             <th>{{'taxation.remarks' | translate}}</th>
             <th>{{'taxation.attachment' | translate}}</th>
             <th class="text-center">{{'taxation.actions' | translate}}</th>
+            </tr>
         </thead>
         @if(!taxComponents?.length){
         <tr>
-            <td colspan="8" class="p-3 text-center">
+            <td colspan="8" class="empty-cell">
+                <div class="hrm-empty">
                 <img src="./assets/images/empty-data.svg" alt="">
-                <h4>{{'taxation.no_components_available' | translate}}</h4>
+                <h4 class="hrm-empty-title">{{'taxation.no_components_available' | translate}}</h4>
+                </div>
             </td>
         </tr>
         }
         <tbody formArrayName="incomeTaxComponent">
             <tr *ngFor="let group of incomeTaxDecComponentForm.get('incomeTaxComponent')['controls']; let i = index"
                 [formGroupName]="i">
-                <td>{{ taxComponents[i]?.componantName }}</td>
-                <td style="max-width: 135px;">
+                <td class="component-name cell-center">{{ taxComponents[i]?.componantName }}</td>
+                <td class="cell-field">
                     <mat-form-field class="densed-field w-100">
                         <input matInput formControlName="maximumAmount" type="number" [readonly]="true" />
                     </mat-form-field>
                 </td>
-                <td style="max-width: 135px;">
+                <td class="cell-field">
                     <mat-form-field class="densed-field w-100" appearance="outline">
                         <mat-label>{{'taxation.applied_amount' | translate}}</mat-label>
                         <input matInput type="number" formControlName="appliedAmount"
@@ -45,41 +49,37 @@
                     </mat-form-field>
 
                 </td>
-                <td style="max-width: 135px;">
+                <td class="cell-field">
                     <mat-form-field class="densed-field w-100">
                         <input matInput formControlName="approvedAmount" type="number" [readonly]="true" />
                     </mat-form-field>
                 </td>
-                <td style="width: 100px;">
+                <td class="cell-center">
                     <ng-container [ngSwitch]="group.get('approvalStatus')?.value" [readonly]="true">
-                        <mat-icon *ngSwitchCase="'Pending'" matTooltip="Pending"
-                            color="primary">hourglass_empty</mat-icon>
-                        <mat-icon *ngSwitchCase="'Approved'" matTooltip="Approved"
-                            color="accent">check_circle</mat-icon>
-                        <mat-icon *ngSwitchCase="'Rejected'" matTooltip="Rejected" color="warn">cancel</mat-icon>
+                        <mat-icon *ngSwitchCase="'Pending'" matTooltip="Pending" class="status-icon--pending">hourglass_empty</mat-icon>
+                        <mat-icon *ngSwitchCase="'Approved'" matTooltip="Approved" class="status-icon--approved">check_circle</mat-icon>
+                        <mat-icon *ngSwitchCase="'Rejected'" matTooltip="Rejected" class="status-icon--rejected">cancel</mat-icon>
                         <span *ngSwitchDefault>{{ group.get('approvalStatus')?.value }}</span>
                     </ng-container>
                 </td>
-                <td style="max-width: 135px;">
+                <td class="cell-field">
                     <mat-form-field class="densed-field w-100">
                         <input matInput formControlName="remark" type="text" [readonly]="true" />
                     </mat-form-field>
                 </td>
-                <td class="text-center">
+                <td>
                     <div class="attachment-container">
                         <ng-container
                             *ngIf="group.get('employeeIncomeTaxDeclarationAttachments')?.value?.length > 0; else noAttachment">
-                            <div
+                            <div class="attachment-chip"
                                 *ngFor="let attachment of group.get('employeeIncomeTaxDeclarationAttachments')?.value; let j = index">
-                                <span class="attachment-name me-2" matTooltip="Download Attachment"
+                                <span class="attachment-name" matTooltip="Download Attachment"
                                     matTooltipPosition="below">
-                                    <a (click)="downloadAttachment(attachment, i, j)"
-                                        style="cursor: pointer; text-decoration: underline; color: rgba(244, 135, 0, 1);">
+                                    <a (click)="downloadAttachment(attachment, i, j)" class="attachment-link">
                                         {{ attachment.attachmentName || 'Unnamed Attachment' }}</a>
                                 </span>
                                 <ng-container *ngIf="group.get('isEditable')?.value">
-                                    <mat-icon matTooltip="Remove Attachment" matTooltipPosition="below"
-                                        style="cursor: pointer;" (click)="removeAttachment(i, j)">
+                                    <mat-icon matTooltip="Remove Attachment" matTooltipPosition="below" class="attachment-remove" (click)="removeAttachment(i, j)">
                                         cancel
                                     </mat-icon>
                                 </ng-container>
@@ -87,9 +87,9 @@
                         </ng-container>
                         <ng-template #noAttachment>
                             <!-- Show only the icon if no attachments -->
-                            <label for="attachment-{{i}}" *ngIf="group.get('isEditable')?.value">
+                            <label class="attach-trigger" for="attachment-{{i}}" *ngIf="group.get('isEditable')?.value">
                                 <mat-icon matTooltip="Add Attachment File" matTooltipPosition="below">
-                                    attachment_file
+                                    attach_file
                                 </mat-icon>
                             </label>
                         </ng-template>

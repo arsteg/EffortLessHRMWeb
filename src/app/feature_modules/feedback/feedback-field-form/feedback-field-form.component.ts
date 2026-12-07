@@ -10,40 +10,40 @@ import { ChangeDetectorRef } from '@angular/core';
   selector: 'app-feedback-field-form',
   standalone: true,
   template: `
-    <form [formGroup]="fieldForm" (ngSubmit)="onSubmit()" class="mt-4 p-3 me-4 bg-light border rounded">
-      <div class="form-group">
-        <label for="name">Name</label>
+    <form [formGroup]="fieldForm" (ngSubmit)="onSubmit()" class="hrm-card">
+      <div class="form-group mb-3">
+        <label for="name" class="form-label">Name</label>
         <input type="text" id="name" class="form-control" formControlName="name" required>
-        <div *ngIf="fieldForm.get('name')?.touched && fieldForm.get('name')?.hasError('required')" class="text-danger">
+        <div *ngIf="fieldForm.get('name')?.touched && fieldForm.get('name')?.hasError('required')" class="validationErroMessage">
           Name is required.
         </div>
       </div>
-      <div class="form-group">
-        <label for="dataType">Data Type</label>
-        <select id="dataType" class="form-control" formControlName="dataType" required>
+      <div class="form-group mb-3">
+        <label for="dataType" class="form-label">Data Type</label>
+        <select id="dataType" class="form-select" formControlName="dataType" required>
           <option value="" disabled>Select a data type</option>
           <option *ngFor="let type of dataTypes" [value]="type">{{ type }}</option>
         </select>
-        <div *ngIf="fieldForm.get('dataType')?.touched && fieldForm.get('dataType')?.hasError('required')" class="text-danger">
+        <div *ngIf="fieldForm.get('dataType')?.touched && fieldForm.get('dataType')?.hasError('required')" class="validationErroMessage">
           Data Type is required.
         </div>
       </div>
-      <div class="form-group">
-        <label for="description">Description</label>
+      <div class="form-group mb-3">
+        <label for="description" class="form-label">Description</label>
         <input type="text" id="description" class="form-control" formControlName="description" required>
-        <div *ngIf="fieldForm.get('description')?.touched && fieldForm.get('description')?.hasError('required')" class="text-danger">
+        <div *ngIf="fieldForm.get('description')?.touched && fieldForm.get('description')?.hasError('required')" class="validationErroMessage">
           Description is required.
         </div>
       </div>
-      <div class="form-group form-check">
+      <div class="form-group form-check mb-3">
         <input type="checkbox" id="isRequired" class="form-check-input" formControlName="isRequired">
         <label for="isRequired" class="form-check-label">Is Required</label>
       </div>
-      <div class="form-group d-flex justify-content-between mt-2">
-        <button type="submit" mat-flat-button color="primary" [disabled]="fieldForm.invalid">
+      <div class="form-group d-flex flex-wrap gap-2 mt-2">
+        <button type="submit" class="btn btn-primary" mat-flat-button color="primary" [disabled]="fieldForm.invalid">
           {{ isEdit ? 'Update' : 'Add' }}
         </button>
-        <button *ngIf="isEdit" type="button" mat-flat-button (click)="onCancel()">Cancel</button>
+        <button *ngIf="isEdit" type="button" class="btn btn-outline-secondary" mat-flat-button (click)="onCancel()">Cancel</button>
       </div>
     </form>
   `,

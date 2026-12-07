@@ -1,15 +1,15 @@
-<div class="row  me-0 py-2">
-  <div class="col-lg-8">
+<div class="row g-4 py-3">
+  <div class="col-lg-8 col-12">
 
-    <div class="row">
-      <div class="col-6">
-        <mat-form-field>
+    <div class="row gx-3">
+      <div class="col-sm-6">
+        <mat-form-field class="w-100">
           <mat-icon matPrefix>search</mat-icon>
           <input matInput placeholder="Search" (input)="filterAssets()" [(ngModel)]="searchText" />
         </mat-form-field>
       </div>
-      <div class="col-6">
-        <mat-form-field>
+      <div class="col-sm-6">
+        <mat-form-field class="w-100">
           <mat-label>Select&nbsp;Asset&nbsp;Type</mat-label>
           <mat-select [(ngModel)]="selectedAssetType" (selectionChange)="onAssetTypeChange()">
             <mat-option *ngFor="let asset of assetTypes" [value]="asset._id">{{ asset.typeName }}</mat-option>
@@ -19,7 +19,7 @@
     </div>
 
     <div class="table-responsive">
-    <table class="table hrm-table">
+    <table class="table hrm-table align-middle">
       <thead>
         <tr>
           <th>Asset Name</th>
@@ -38,7 +38,7 @@
           <td>{{ asset.warrantyExpiry | date }}</td>
           <td>{{ getStatusName(asset?.status)}}</td>
           <td>
-            <img *ngIf="asset.image" [src]="asset.image" alt="{{ asset.assetName }}" width="50">
+            <img *ngIf="asset.image" [src]="asset.image" alt="{{ asset.assetName }}" width="50" class="asset-thumb">
           </td>
           <td *ngFor="let item of asset.customAttributes"> {{item.value}} </td>
           <td>
@@ -50,7 +50,7 @@
                 <mat-icon>edit</mat-icon> Edit
               </button>
               <button mat-menu-item (click)="openDialog(asset)">
-                <mat-icon>delete</mat-icon> Delete
+                <mat-icon color="warn">delete</mat-icon> Delete
               </button>
             </mat-menu>
           </td>
@@ -59,19 +59,19 @@
     </table>
     </div>
   </div>
-  <div class="col-lg-4 border-start">
-    <h2 class="contentHeading p-2">Add/Edit Asset</h2>
-    <form [formGroup]="assetForm" (ngSubmit)="isEdit ? updateAsset() : addAsset()"
-      class="mt-4 me-3 p-3 bg-light border rounded" style="background-color: gray;">
+  <div class="col-lg-4 col-12">
+    <div class="hrm-card">
+    <div class="hrm-card-header"><h2 class="hrm-card-title">Add/Edit Asset</h2></div>
+    <form [formGroup]="assetForm" (ngSubmit)="isEdit ? updateAsset() : addAsset()">
 
       <!-- Basic Fields -->
-      <div class="form-group">
-        <label for="assetType">Selected Asset Type:</label>
+      <div class="form-group mb-3">
+        <label for="assetType" class="form-label">Selected Asset Type:</label>
         <input type="text" name="assetType" [value]="selectedAssetTypeName" class="form-control" disabled>
 
       </div>
-      <div class="form-group mt-1">
-        <label>Asset Name</label>
+      <div class="form-group mb-3">
+        <label class="form-label">Asset Name</label>
         <input type="text" formControlName="assetName" [value]="selectedAsset?.assetName" class="form-control"
           [ngClass]="{ 'is-invalid': assetForm.get('assetName').touched && assetForm.get('assetName').invalid }">
         <div *ngIf="assetForm.get('assetName').touched && assetForm.get('assetName').hasError('required')"
@@ -84,21 +84,21 @@
         </div>
       </div>
 
-      <div class="form-group mt-1">
-        <label>Purchase Date</label>
+      <div class="form-group mb-3">
+        <label class="form-label">Purchase Date</label>
         <input placeholder="YYYY-MM-DD" class="form-control" #datepickerYMD="bsDatepicker" bsDatepicker
           [bsConfig]="{ dateInputFormat: 'YYYY-MM-DD' }" [value]="selectedAsset?.purchaseDate | date"
           formControlName="purchaseDate">
       </div>
-      <div class="form-group mt-1">
-        <label>Warranty Expiry</label>
+      <div class="form-group mb-3">
+        <label class="form-label">Warranty Expiry</label>
         <input placeholder="YYYY-MM-DD" class="form-control" #datepickerYMD="bsDatepicker" bsDatepicker
           [bsConfig]="{ dateInputFormat: 'YYYY-MM-DD' }" [value]="selectedAsset?.warrantyExpiry | date"
           formControlName="warrantyExpiry">
       </div>
-      <div class="form-group mt-1">
-        <label for="assetStatus">Select Asset Status:</label>
-        <select id="assetStatus" formControlName="status" class="p-1"
+      <div class="form-group mb-3">
+        <label for="assetStatus" class="form-label">Select Asset Status:</label>
+        <select id="assetStatus" formControlName="status" class="form-select"
           [ngClass]="{ 'is-invalid': assetForm.get('status').touched && assetForm.get('status').hasError('required') }">
           <option value="" disabled>Select Status</option>
           <option *ngFor="let status of assetStatuses" [ngValue]="status._id">{{ status.statusName }}</option>
@@ -110,11 +110,11 @@
       </div>
 
       <div formArrayName="customAttributes">
-        <ng-container class="form-group"
+        <ng-container class="form-group mb-3"
           *ngFor="let customAttribute of assetForm.get('customAttributes')['controls']; let i=index;"
           [formGroupName]="i">
-          <div *ngIf="customAttribute.get('dataType').value=='string'" class="form-group mt-1">
-            <label>{{ customAttribute.get('attributeName').value }}</label>
+          <div *ngIf="customAttribute.get('dataType').value=='string'" class="form-group mb-3">
+            <label class="form-label">{{ customAttribute.get('attributeName').value }}</label>
             <input type="text" formControlName="value" class="form-control"
               [required]="customAttribute.get('isRequired').value">
             <div
@@ -124,20 +124,20 @@
             </div>
           </div>
 
-          <div *ngIf="customAttribute.get('dataType').value === 'number'" class="form-group mt-1">
-            <label>{{ customAttribute.get('attributeName').value }}</label>
+          <div *ngIf="customAttribute.get('dataType').value === 'number'" class="form-group mb-3">
+            <label class="form-label">{{ customAttribute.get('attributeName').value }}</label>
             <input type="number" formControlName="value" class="form-control">
           </div>
 
-          <div *ngIf="customAttribute.get('dataType').value === 'boolean'" class="form-group mt-1">
-            <label class="checkbox-label-space">{{ customAttribute.get('attributeName').value }}</label>
+          <div *ngIf="customAttribute.get('dataType').value === 'boolean'" class="form-group mb-3">
+            <label class="form-label checkbox-label-space">{{ customAttribute.get('attributeName').value }}</label>
             <input type="checkbox" class="form-check-input" formControlName="value" />
           </div>
 
 
 
-          <div *ngIf="customAttribute.get('dataType').value=='date'" class="form-group mt-1">
-            <label>{{ customAttribute.get('attributeName').value }}</label>
+          <div *ngIf="customAttribute.get('dataType').value=='date'" class="form-group mb-3">
+            <label class="form-label">{{ customAttribute.get('attributeName').value }}</label>
             <input type="date" formControlName="value" class="form-control"
               [required]="customAttribute.get('isRequired').value">
             <div
@@ -150,14 +150,15 @@
 
       </div>
 
-      <div class="form-group d-flex justify-content-between mt-2">
+      <div class="d-flex flex-row-reverse flex-wrap gap-2 mt-4">
         <div class="">
           <button type="submit" mat-flat-button color="primary">{{ isEdit ? 'Update' : 'Add' }}</button>
         </div>
         <div class="">
-          <button type="button" *ngIf="isEdit" (click)="isEdit = false" mat-flat-button>Cancel</button>
+          <button type="button" *ngIf="isEdit" (click)="isEdit = false" mat-stroked-button>Cancel</button>
         </div>
       </div>
     </form>
+  </div>
   </div>
 </div>

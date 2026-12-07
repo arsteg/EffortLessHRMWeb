@@ -1,6 +1,24 @@
-strong{
-    font-size: x-small;
-}
 .contentHeading {
-    cursor: pointer;
+  cursor: pointer;
+}
+
+/* Selected file, click to remove */
+.file-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 2px 10px;
+  border: 1px solid var(--hrm-border);
+  border-radius: var(--hrm-radius-pill);
+  background: var(--hrm-surface-subtle);
+  font-size: var(--hrm-text-sm);
+  line-height: 20px;
+  overflow-wrap: anywhere;
+  transition: border-color var(--hrm-motion) var(--hrm-ease), background-color var(--hrm-motion) var(--hrm-ease);
+}
+
+.file-chip:hover {
+  border-color: var(--hrm-danger-border);
+  background: var(--hrm-danger-bg);
 }

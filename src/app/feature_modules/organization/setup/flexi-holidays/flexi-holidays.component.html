@@ -1,8 +1,8 @@
 <div class="main-content">
-    <div class="container-fluid">
-        <div class="tableContainer bg-white py-2">
+    <div class="container-fluid px-0">
+        <div class="tableContainer">
             <div class="table-responsive">
-            <table>
+            <table class="table align-middle mb-0">
                 <thead>
                     <th [appSort]="holidays" data-name="label"
                         (click)="sortOrder = (sortOrder === 'asc' ? 'desc' : 'asc')">Holiday Name
@@ -35,7 +35,7 @@
                         </td>
                         <td>{{holiday?.holidaysAppliesFor}}</td>
                         <td>
-                            <input type="checkbox" [(ngModel)]="holiday.isSelected" (change)="onCheckboxChange(holiday, $event)">
+                            <input type="checkbox" class="form-check-input" [(ngModel)]="holiday.isSelected" (change)="onCheckboxChange(holiday, $event)">
                         </td>
                     </tr>
                 </tbody>

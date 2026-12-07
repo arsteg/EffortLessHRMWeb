@@ -1,9 +1,4 @@
-.table-responsive {
-    overflow-x: auto;
-  }
-  
-  .tableContainer {
-    width: 100%;
-    overflow-x: hidden;
-  }
-  
+.ap-actions {
+  min-height: 56px;
+  margin-bottom: var(--hrm-space-3);
+}

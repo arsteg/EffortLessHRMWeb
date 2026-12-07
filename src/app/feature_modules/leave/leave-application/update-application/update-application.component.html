@@ -42,8 +42,8 @@
     </div>
   </div>
 
-  <div mat-dialog-actions class="d-flex align-items-center justify-content-between">
-    <button mat-button type="button" (click)="closeModal()" [attr.aria-label]="'leave.noButton' | translate">
+  <div mat-dialog-actions>
+    <button mat-stroked-button type="button" (click)="closeModal()" [attr.aria-label]="'leave.noButton' | translate">
       {{ 'leave.noButton' | translate }}
     </button>
     <button mat-flat-button color="primary" type="submit" [disabled]="updateLeaveReport.invalid"

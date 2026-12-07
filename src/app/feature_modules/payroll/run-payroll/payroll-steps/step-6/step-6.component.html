@@ -1,5 +1,5 @@
 <div class="">
-    <div class="my-2"><label>{{selectedPayroll?.month}}-{{selectedPayroll?.year}} | {{'payroll._flexi_benefits' |
+    <div class="pb-2"><label class="hrm-card-title">{{selectedPayroll?.month}}-{{selectedPayroll?.year}} | {{'payroll._flexi_benefits' |
             translate}}</label></div>
     <div class="position-relative">
         <div class="d-flex position-absolute end-0 gap-2 mt-1">
@@ -48,8 +48,8 @@
                 </div>
 
             </div>
-            <div class="d-flex justify-content-between mt-3">
-                <button mat-flat-button type="button" (click)="closeDialog()">{{'payroll.cancel' | translate}}</button>
+            <div class="d-flex justify-content-end gap-2 mt-3">
+                <button mat-stroked-button type="button" (click)="closeDialog()">{{'payroll.cancel' | translate}}</button>
                 <button mat-flat-button color="primary" [disabled]="isSubmitted" type="submit">{{'payroll.save' |
                     translate}}</button>
             </div>

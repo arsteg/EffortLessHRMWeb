@@ -1,106 +1,69 @@
-/* Sticky column for User */
+.ts-filter {
+  flex: 1 1 240px;
+  max-width: 320px;
+  min-width: 0;
+}
+
+.ts-export {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+}
+
+.ts-table-wrap {
+  overflow-x: auto;
+}
+
+.ts-table-wrap:focus-visible {
+  outline: none;
+  box-shadow: var(--hrm-focus-ring);
+}
+
+/* Sticky first columns (user, project) */
 .sticky-col {
   position: sticky;
   left: 0;
-  background: #fff;
+  background: var(--hrm-surface) !important;
   z-index: 3;
   min-width: 120px;
   max-width: 120px;
   white-space: nowrap;
-}
-
-/* Sticky column for Project (next to User) */
-.sticky-col-2 {
-  position: sticky;
-  left: 120px; /* match the width of .sticky-col */
-  background: #fff;
-  z-index: 2;
-  min-width: 150px;
-  max-width: 150px;
-  white-space: nowrap;
-}
-
-/* Ensure table header stays above cells */
-th {
-  z-index: 4;
-}
-
-
-/* .sticky-col {
-  position: sticky;
-  left: 0;
-  background: #fff;
-  z-index: 3;
-  min-width: 120px;
-  max-width: 120px;
-  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .sticky-col-2 {
   position: sticky;
-  left: 120px;
-  background: #fff;
+  left: 120px; /* match the width of .sticky-col */
+  background: var(--hrm-surface) !important;
   z-index: 2;
   min-width: 150px;
   max-width: 150px;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-th {
-  z-index: 4;
+thead .sticky-col,
+thead .sticky-col-2 {
+  background: var(--hrm-surface-subtle) !important;
 }
 
-th.sticky-col, td.sticky-col {
-  position: sticky;
-  left: 0;
-  background: white;
-  z-index: 1;
+.total-row-background > td {
+  background: var(--hrm-surface-subtle) !important;
 }
 
-th.sticky-col-2, td.sticky-col-2 {
-  position: sticky;
-  left: 150px; 
-  background: white;
-  z-index: 1;
-} */
-
-
-/* .table-container {
-  max-width: 100%;
-  overflow-x: auto;
-}
-.table {
-  width: 100%;
-}
-.table th,
-.table td {
-  padding: 0.5rem;
-  text-align: left;
-  vertical-align: middle;
-}
-
-.align-center {
-  vertical-align: center;
-}
-
-.search{
-  border: none;
-  box-shadow: none;
-}
-:host ::ng-deep .pagination .ngx-pagination .current {
-  background: #3f51b5 !important;
-  border: transparent !important;
-  border-radius: 20px !important;
-}
-.calendar{
-  height: 52px;
-}
-.mat-form-field-wrapper {
-  padding-bottom: 0 !important;
-}
-.total-row-background {
-  background-color:#E8FDE8;
-}
 .bold-text {
-  font-weight: bold;
-} */
+  font-weight: var(--hrm-weight-semibold);
+}
+
+td,
+th {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 575.98px) {
+  .ts-filter {
+    max-width: none;
+  }
+}

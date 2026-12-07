@@ -53,8 +53,8 @@
                       </mat-error>
                 </mat-form-field>
             </div>
-            <div class="d-flex mt-2 justify-content-between" mat-dialog-actions>
-                <button mat-flat-button mat-dialog-close="">{{ 'payroll.cancel' | translate }}</button>
+            <div class="d-flex justify-content-end gap-2" mat-dialog-actions>
+                <button mat-stroked-button mat-dialog-close="">{{ 'payroll.cancel' | translate }}</button>
                 <button mat-flat-button type="submit"  color=primary [disabled]="isSubmitting">
                     {{ 'payroll.submit' | translate }}
                 </button>

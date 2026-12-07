@@ -61,9 +61,8 @@
             </mat-form-field>
 
             <div class="mt-2">
-                <mat-label>{{'expenses.add_approvers' | translate}}</mat-label>
-                <br>
-                <mat-radio-group color="primary" formControlName="approvalType" required>
+                <mat-label class="d-block mb-1">{{'expenses.add_approvers' | translate}}</mat-label>
+                <mat-radio-group class="d-flex flex-wrap gap-3" color="primary" formControlName="approvalType" required>
                     <mat-radio-button value="template-wise">{{'expenses.template_wise' | translate}}</mat-radio-button>
                     <mat-radio-button value="employee-wise">{{'expenses.employee_wise' | translate}}</mat-radio-button>
                 </mat-radio-group>
@@ -89,8 +88,8 @@
                 </div>
             </div>
         </div>
-        <div mat-dialog-actions class="d-flex align-items-center justify-content-between">
-            <button mat-flat-button type="button" (click)="dialogRef.close()">{{'expenses.cancel' | translate}}</button>
+        <div mat-dialog-actions>
+            <button mat-stroked-button type="button" (click)="dialogRef.close()">{{'expenses.cancel' | translate}}</button>
             <button mat-flat-button color="primary" type="submit" [disabled]="isSubmitted">
                 {{isEdit?('expenses.update' | translate): ('expenses.add' | translate)}}
             </button>

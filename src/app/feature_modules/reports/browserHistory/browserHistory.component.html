@@ -1,7 +1,7 @@
 <div class="position-relative">
-  <div class="position-absolute end-0">
-    <subordinateSelection class="me-2" (selectedUsersChange)="selectedUsersChanged($event)"></subordinateSelection>
-    <mat-form-field appearance="outline" class="date-picker me-2">
+  <div class="rp-floating">
+    <subordinateSelection (selectedUsersChange)="selectedUsersChanged($event)"></subordinateSelection>
+    <mat-form-field appearance="outline" class="date-picker">
       <mat-label>{{ 'reports.history.date' | translate }}</mat-label>
       <mat-date-range-input [rangePicker]="picker">
         <input matStartDate [(ngModel)]="startDate" (ngModelChange)="onStartDateChange($event)" placeholder="Start date">

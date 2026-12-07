@@ -1,0 +1,356 @@
+// Shared UI patterns. Use these classes in feature templates instead of
+// writing one-off layout and colour rules in component stylesheets.
+//
+//   .hrm-page-header / .hrm-page-title / .hrm-page-subtitle / .hrm-page-actions
+//   .hrm-card (+ .hrm-card-header / .hrm-card-title / .hrm-card-body)
+//   .hrm-section-title
+//   .hrm-toolbar            filter / action row above tables
+//   .hrm-badge              status pill (+ --success --warning --danger --info --pending --neutral --brand)
+//   .hrm-stat               KPI tile (+ .hrm-stat-label .hrm-stat-value .hrm-stat-meta .hrm-stat-icon)
+//   .hrm-empty              empty state
+//   .hrm-skeleton           loading placeholder
+//   .hrm-avatar             initials / photo avatar (+ --sm --lg)
+//   .hrm-detail-list        label / value pairs
+//   .hrm-divider, .hrm-muted, .hrm-truncate
+
+// ---- Page header ---------------------------------------------------------------
+.hrm-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hrm-space-3) var(--hrm-space-4);
+  margin-bottom: var(--hrm-space-5);
+}
+
+.hrm-page-title {
+  margin: 0 !important;
+  font-family: var(--hrm-font-display);
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: var(--hrm-weight-bold);
+  letter-spacing: -0.01em;
+  color: var(--hrm-text);
+}
+
+.hrm-page-subtitle {
+  margin: 2px 0 0 !important;
+  color: var(--hrm-muted);
+  font-size: var(--hrm-text-base);
+}
+
+.hrm-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hrm-space-2);
+  margin-left: auto;
+}
+
+// ---- Cards and sections -----------------------------------------------------------
+.hrm-card {
+  background: var(--hrm-surface);
+  border: 1px solid var(--hrm-border);
+  border-radius: var(--hrm-radius-lg);
+  box-shadow: var(--hrm-shadow-xs);
+  padding: var(--hrm-space-5);
+  min-width: 0;
+}
+
+.hrm-card--flush {
+  padding: 0;
+}
+
+.hrm-card--interactive {
+  cursor: pointer;
+  transition: border-color var(--hrm-motion) var(--hrm-ease), box-shadow var(--hrm-motion) var(--hrm-ease),
+    transform var(--hrm-motion) var(--hrm-ease);
+}
+
+.hrm-card--interactive:hover {
+  border-color: var(--hrm-border-strong);
+  box-shadow: var(--hrm-shadow-md);
+  transform: translateY(-1px);
+}
+
+.hrm-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hrm-space-2) var(--hrm-space-3);
+  margin-bottom: var(--hrm-space-4);
+}
+
+.hrm-card-title {
+  margin: 0 !important;
+  font-family: var(--hrm-font-display);
+  font-size: var(--hrm-text-md);
+  line-height: 22px;
+  font-weight: var(--hrm-weight-semibold);
+  color: var(--hrm-text);
+}
+
+.hrm-card-body {
+  min-width: 0;
+}
+
+.hrm-section-title,
+.formHeading {
+  display: block;
+  margin: var(--hrm-space-5) 0 var(--hrm-space-3);
+  padding-bottom: var(--hrm-space-2);
+  border-bottom: 1px solid var(--hrm-border);
+  color: var(--hrm-text);
+  font-size: var(--hrm-text-sm);
+  line-height: 20px;
+  font-weight: var(--hrm-weight-semibold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.hrm-section-title:first-child,
+.formHeading:first-child {
+  margin-top: 0;
+}
+
+// ---- Toolbar ----------------------------------------------------------------------
+.hrm-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hrm-space-3);
+  margin-bottom: var(--hrm-space-4);
+}
+
+.hrm-toolbar > .hrm-toolbar-spacer {
+  flex: 1 1 auto;
+}
+
+// ---- Status badges ------------------------------------------------------------------
+.hrm-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 2px 10px;
+  border: 1px solid var(--hrm-neutral-border);
+  border-radius: var(--hrm-radius-pill);
+  background: var(--hrm-neutral-bg);
+  color: var(--hrm-neutral);
+  font-size: var(--hrm-text-xs);
+  line-height: 18px;
+  font-weight: var(--hrm-weight-semibold);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.hrm-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: 0 0 auto;
+}
+
+.hrm-badge--plain::before {
+  display: none;
+}
+
+.hrm-badge--success { background: var(--hrm-success-bg); border-color: var(--hrm-success-border); color: var(--hrm-success); }
+.hrm-badge--warning { background: var(--hrm-warning-bg); border-color: var(--hrm-warning-border); color: var(--hrm-warning); }
+.hrm-badge--danger { background: var(--hrm-danger-bg); border-color: var(--hrm-danger-border); color: var(--hrm-danger); }
+.hrm-badge--info { background: var(--hrm-info-bg); border-color: var(--hrm-info-border); color: var(--hrm-info); }
+.hrm-badge--pending { background: var(--hrm-pending-bg); border-color: var(--hrm-pending-border); color: var(--hrm-pending); }
+.hrm-badge--brand { background: var(--hrm-action-soft); border-color: var(--hrm-action-border); color: var(--hrm-action-text); }
+.hrm-badge--neutral { background: var(--hrm-neutral-bg); border-color: var(--hrm-neutral-border); color: var(--hrm-neutral); }
+
+// ---- KPI tiles --------------------------------------------------------------------
+.hrm-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: var(--hrm-space-4);
+}
+
+.hrm-stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: var(--hrm-space-4) var(--hrm-space-5);
+  background: var(--hrm-surface);
+  border: 1px solid var(--hrm-border);
+  border-radius: var(--hrm-radius-lg);
+  box-shadow: var(--hrm-shadow-xs);
+}
+
+.mat-typography .hrm-stat-label,
+.hrm-stat-label {
+  margin: 0 !important;
+  color: var(--hrm-muted);
+  font-size: var(--hrm-text-sm);
+  font-weight: var(--hrm-weight-medium);
+  line-height: 18px;
+}
+
+.mat-typography .hrm-stat-value,
+.hrm-stat-value {
+  margin: 0 !important;
+  color: var(--hrm-text);
+  font-family: var(--hrm-font-display);
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: var(--hrm-weight-bold);
+  letter-spacing: -0.02em;
+}
+
+.hrm-stat-meta {
+  margin: 0 !important;
+  color: var(--hrm-muted);
+  font-size: var(--hrm-text-xs);
+  line-height: 16px;
+}
+
+.hrm-stat-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--hrm-radius-md);
+  background: var(--hrm-action-soft);
+  color: var(--hrm-action-text);
+  flex: 0 0 auto;
+}
+
+.hrm-trend-up { color: var(--hrm-success); }
+.hrm-trend-down { color: var(--hrm-danger); }
+
+// ---- Empty state -------------------------------------------------------------------
+.hrm-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--hrm-space-2);
+  padding: var(--hrm-space-10) var(--hrm-space-4);
+  color: var(--hrm-muted);
+  text-align: center;
+}
+
+.hrm-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--hrm-space-1);
+  border-radius: 50%;
+  background: var(--hrm-surface-sunken);
+  color: var(--hrm-muted);
+}
+
+.hrm-empty-title {
+  margin: 0 !important;
+  color: var(--hrm-text);
+  font-size: var(--hrm-text-base);
+  font-weight: var(--hrm-weight-semibold);
+}
+
+.hrm-empty-text {
+  margin: 0 !important;
+  max-width: 44ch;
+  font-size: var(--hrm-text-sm);
+}
+
+// ---- Skeleton loading ----------------------------------------------------------------
+.hrm-skeleton {
+  display: block;
+  min-height: 12px;
+  border-radius: var(--hrm-radius-sm);
+  background: linear-gradient(90deg, var(--hrm-skeleton-base) 25%, var(--hrm-skeleton-shine) 37%, var(--hrm-skeleton-base) 63%);
+  background-size: 400% 100%;
+  animation: hrm-shimmer 1.4s ease infinite;
+  color: transparent !important;
+  user-select: none;
+}
+
+// ---- Avatar -----------------------------------------------------------------------
+.hrm-avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--hrm-action-soft);
+  color: var(--hrm-action-text);
+  font-size: var(--hrm-text-xs);
+  font-weight: var(--hrm-weight-semibold);
+  text-transform: uppercase;
+  object-fit: cover;
+  overflow: hidden;
+}
+
+.hrm-avatar--sm { width: 24px; height: 24px; font-size: 10px; }
+.hrm-avatar--lg { width: 44px; height: 44px; font-size: var(--hrm-text-base); }
+.hrm-avatar--xl { width: 72px; height: 72px; font-size: var(--hrm-text-xl); }
+
+// ---- Detail list --------------------------------------------------------------------
+.hrm-detail-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--hrm-space-4) var(--hrm-space-6);
+  margin: 0;
+}
+
+.hrm-detail-label,
+.detail-label {
+  color: var(--hrm-muted);
+  font-size: var(--hrm-text-xs);
+  font-weight: var(--hrm-weight-medium);
+  line-height: 16px;
+}
+
+.hrm-detail-value,
+.detail-value {
+  color: var(--hrm-text);
+  font-size: var(--hrm-text-base);
+  font-weight: var(--hrm-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+// ---- Small helpers -------------------------------------------------------------------
+.hrm-divider {
+  height: 1px;
+  background: var(--hrm-border);
+  border: 0;
+  margin: var(--hrm-space-4) 0;
+}
+
+.hrm-muted {
+  color: var(--hrm-muted) !important;
+}
+
+.hrm-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.hrm-rise-in {
+  animation: hrm-rise-in var(--hrm-motion-slow) var(--hrm-ease) both;
+}
+
+.hrm-kbd {
+  padding: 1px 6px;
+  border: 1px solid var(--hrm-border-strong);
+  border-bottom-width: 2px;
+  border-radius: var(--hrm-radius-xs);
+  background: var(--hrm-surface-subtle);
+  color: var(--hrm-text-secondary);
+  font-family: var(--hrm-font-mono);
+  font-size: var(--hrm-text-2xs);
+}

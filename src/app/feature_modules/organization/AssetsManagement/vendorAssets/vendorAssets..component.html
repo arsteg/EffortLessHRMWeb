@@ -1,6 +1,7 @@
 <!-- Vendors Dropdown -->
-<div class="mt-4">
-    <mat-form-field>
+<div class="hrm-card vendor-assets mt-3">
+<div>
+    <mat-form-field class="w-100">
         <mat-label>Vendor</mat-label>
         <mat-select [(ngModel)]="selectedVendor">
             @for(vendor of vendors; track vendor){
@@ -11,8 +12,8 @@
 </div>
 
 <!-- Assets List -->
-<h3>Assets:</h3>
-<ul class="list-unstyled">
+<h3 class="hrm-section-title">Assets:</h3>
+<ul class="list-unstyled vendor-assets-list">
     <li *ngFor="let asset of assets">
         <mat-checkbox color="primary" [(ngModel)]="asset.isSelected" id="{{asset._id}}">
             {{ asset?.assetName }}
@@ -22,4 +23,7 @@
 
 
 <!-- Assign Button -->
+<div class="d-flex justify-content-end">
 <button mat-flat-button color="primary" (click)="assignAssetsToVendor()">Assign Assets</button>
+</div>
+</div>

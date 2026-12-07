@@ -1,9 +1,9 @@
 <div class="mt-3 px-0">
     <!-- filters/create section -->
-    <div class="pt-3">
-        <div class="d-flex flex-wrap">
+    <div>
+        <div class="hrm-toolbar tk-toolbar">
 
-            <mat-form-field class="mx-1">
+            <mat-form-field>
                 <mat-label>Select User</mat-label>
                 <mat-select [(ngModel)]="userId">
                     <mat-option *ngFor="let member of members" [value]="member.id"
@@ -13,7 +13,7 @@
                 </mat-select>
             </mat-form-field>
 
-            <mat-form-field class="mx-1">
+            <mat-form-field>
                 <mat-label>Select Project</mat-label>
                 <mat-select [(ngModel)]="projectId" (ngModelChange)="onProjectSelectionChange()">
                     <mat-option [value]="''">ALL</mat-option>
@@ -23,7 +23,7 @@
                 </mat-select>
             </mat-form-field>
 
-            <mat-form-field class="mx-1">
+            <mat-form-field>
                 <mat-label>Status</mat-label>
                 <mat-select [formControl]="status" multiple>
                     <mat-select-trigger>
@@ -41,8 +41,8 @@
             </mat-form-field>
 
 
-            <button (click)="toggleViewMode()" mat-stroked-button class="mx-1 align-top">
-                <span class="d-flex align-items-center justify-content-between" style="width: 120px">
+            <button (click)="toggleViewMode()" mat-stroked-button>
+                <span class="tk-view-toggle-label">
                     <ng-container *ngIf="isListView; else boardIcon">
                         <span>Board&nbsp;View</span>
                         <mat-icon>leaderboard</mat-icon>
@@ -55,9 +55,9 @@
             </button>
 
             @if(isListView){
-            <mat-form-field class="ms-xl-auto mx-1">
+            <mat-form-field class="tk-toolbar-search">
                 <mat-label>Search</mat-label>
-                <input #searchInput matInput class="form-control" type="text" placeholder="Search..."
+                <input #searchInput matInput type="text" placeholder="Search..."
                     name="searchText" [(ngModel)]="searchText" (input)="onSearchChange(searchInput.value)">
             </mat-form-field>
             }
@@ -73,31 +73,31 @@
 
     <!-- List view status -->
     <div *ngIf="isListView">
-        <div class="table-responsive mt-2 py-3 px-2 bg-white">
-            <table class="px-2" class="hrm-table">
+        <div class="tableContainer">
+            <table class="table hrm-table tk-table mb-0">
                 <thead>
                     <tr>
-                        <th class="ps-2 pe-lg-1 pe-4" scope="col" [appSort]="tasks" data-name="taskNumber"
+                        <th scope="col" [appSort]="tasks" data-name="taskNumber"
                             (click)="sortOrder = (sortOrder === 'asc' ? 'desc' : 'asc')">Key&nbsp;<i
                                 [class]="sortOrder === 'asc' ? 'bi bi-arrow-up sort-asc' : 'bi bi-arrow-down sort-desc'"></i>
                         </th>
 
-                        <th class="pe-lg-1 pe-4" scope="col" [appSort]="tasks" data-name="taskName"
+                        <th scope="col" [appSort]="tasks" data-name="taskName"
                             (click)="sortOrder = (sortOrder === 'asc' ? 'desc' : 'asc')">Task&nbsp;Name&nbsp;<i
                                 [class]="sortOrder === 'asc' ? 'bi bi-arrow-up sort-asc' : 'bi bi-arrow-down sort-desc'"></i>
                         </th>
 
-                        <th class="pe-lg-1 pe-4" scope="col" [appSort]="tasks" data-name="endDate"
+                        <th scope="col" [appSort]="tasks" data-name="endDate"
                             (click)="sortOrder = (sortOrder === 'asc' ? 'desc' : 'asc')">Due&nbsp;Date&nbsp;<i
                                 [class]="sortOrder === 'asc' ? 'bi bi-arrow-up sort-asc' : 'bi bi-arrow-down sort-desc'"></i>
                         </th>
 
-                        <th class="pe-lg-1 pe-4" scope="col" [appSort]="tasks" data-name="priority"
+                        <th scope="col" [appSort]="tasks" data-name="priority"
                             (click)="sortOrder = (sortOrder === 'asc' ? 'desc' : 'asc')">Priority&nbsp;<i
                                 [class]="sortOrder === 'asc' ? 'bi bi-arrow-up sort-asc' : 'bi bi-arrow-down sort-desc'"></i>
                         </th>
 
-                        <th class="pe-lg-1 pe-4" scope="col" [appSort]="tasks" data-order="desc" data-name="status">
+                        <th scope="col" [appSort]="tasks" data-order="desc" data-name="status">
                             Status&nbsp;</th>
 
                         <th>Comments</th>
@@ -106,14 +106,14 @@
 
                         <th>Reporter</th>
 
-                        <th scope="col" class="text-center pe-lg-1 pe-4">Action</th>
+                        <th scope="col" class="text-center">Action</th>
                     </tr>
                 </thead>
 
                 <tbody *ngIf="tasks!= null">
                     <tr *ngFor="let task of tasks ;let i = index"
                         [ngClass]="{ 'd-none': !isStatusChecked(task.status) }">
-                        <td class="ps-2 pe-lg-1 pe-4">
+                        <td class="tk-key">
                             <span *ngIf="task.project != null">
                                 {{getProjectNameInitials(task.project.projectName)}} - {{task?.taskNumber}}
                             </span>
@@ -121,28 +121,26 @@
                         </td>
 
                         <!-- task name -->
-                        <td class="pe-lg-1 pe-4" (click)="navigateToEditPage(task)"
-                            style="cursor: pointer; width:300px">
+                        <td class="tk-task-name" (click)="navigateToEditPage(task)">
                             {{task?.taskName| titlecase}}</td>
 
                         <!-- due date -->
-                        <td class="pe-lg-1 pe-4" [class.text-danger]="task?.isOverdue" [class.fw-bold]="task?.isOverdue">
+                        <td class="tk-due" [class.text-danger]="task?.isOverdue" [class.fw-semibold]="task?.isOverdue">
                             {{(task?.dueDate || task?.endDate) | date:'mediumDate'}}
-                            <span *ngIf="task?.isOverdue" class="badge bg-danger ms-1" title="Past due date">Overdue</span>
+                            <span *ngIf="task?.isOverdue" class="hrm-badge hrm-badge--danger hrm-badge--plain ms-1" title="Past due date">Overdue</span>
                         </td>
 
                         <!-- priority task -->
-                        <td class="pe-lg-1 pe-4"
+                        <td
                             (click)="selectedTaskIndex === i?selectedTaskIndex=-1:selectedTaskIndex=i">
                             <div class="dropdown show">
                                 <span data-toggle="dropdown" aria-haspopup="true"
-                                    class="align-items-left d-flex justify-content-left status-picker-image-span"
+                                    class="d-flex"
                                     aria-expanded="true">
-                                    <div aria-label="Normal priority" class="">
+                                    <div aria-label="Normal priority">
                                         <div class="d-none">
                                         </div>
-                                        <div
-                                            class="align-self-left text-left align-items-left pointer d-flex position-relative">
+                                        <div class="tk-picker">
                                             <img class="align-self-center" [src]="getTaskPriorityUrl(task.priority)"
                                                 height="24" width="24">
                                         </div>
@@ -169,19 +167,22 @@
                         </td>
 
                         <!-- status -->
-                        <td class="status pe-lg-1 pe-4"
+                        <td class="status"
                             (click)="selectedTaskStatusIndex === i?selectedTaskStatusIndex=-1:selectedTaskStatusIndex=i">
                             <div class="dropdown show">
-                                <span data-toggle="dropdown" aria-haspopup="true" class="align-items-left d-flex"
+                                <span data-toggle="dropdown" aria-haspopup="true" class="d-flex"
                                     aria-expanded="true">
                                     <div aria-label="Normal priority">
                                         <div class="d-none">
                                         </div>
-                                        <div
-                                            class="align-self-left text-left align-items-left pointer d-flex position-relative">
-                                            <i class="fa pt-1" [ngClass]="getFaclass(task.status)"></i>
-                                            <span
-                                                [ngStyle]="{'color': getColor(task.status)}">&nbsp;{{task.status}}</span>
+                                        <div class="hrm-badge hrm-badge--plain tk-picker" [ngClass]="{
+                                                'tk-status--progress': task.status === 'In Progress',
+                                                'tk-status--done': task.status === 'Done',
+                                                'tk-status--todo': task.status === 'ToDo',
+                                                'tk-status--closed': task.status === 'Closed',
+                                                'tk-status--active': task.status === 'Active'}">
+                                            <i class="fa tk-status-icon" [ngClass]="getFaclass(task.status)"></i>
+                                            <span>{{task.status}}</span>
                                         </div>
                                     </div>
                                 </span>
@@ -190,7 +191,7 @@
                                     class="dropdown-menu show" data-popper-placement="bottom-start"
                                     style="position: absolute; inset: 0px auto auto 0px; transform: translate(0px, 28px);">
                                     <button *ngFor="let s of statusList" type="button" tabindex="0" role="menuitem"
-                                        class="dropdown-item border-left" (click)="updateTaskStatus(task,s.name)">
+                                        class="dropdown-item" (click)="updateTaskStatus(task,s.name)">
                                         <span class="d-flex align-items-center">
                                             <span>{{s.name}}</span>
                                         </span>
@@ -206,19 +207,18 @@
 
                         <!-- Comments -->
                         <td class="text-center">
-                            <div style="position:relative;max-width:60px;">
+                            <div class="tk-comments">
                                 <img [src]="getCommentsCount(task) > 0 ? 'https://www.webwork-tracker.com/images/tasks/icons/icon-comment.svg' : 'assets/images/icon-comment-add.svg'"
-                                     class="me-3" height="24" width="24">
-                                <span *ngIf="getCommentsCount(task) > 0" class="position-absolute comments-count"
-                                      style="margin-left:12em;">{{ getCommentsCount(task) }}</span>
+                                     height="22" width="22">
+                                <span *ngIf="getCommentsCount(task) > 0" class="position-absolute comments-count">{{ getCommentsCount(task) }}</span>
                             </div>
                         </td>
 
                         <!-- Assignee -->
-                        <td class="pe-lg-1 pe-4">
+                        <td>
 
-                            <div class="d-flex flex-nowrap users">
-                                <span *ngFor="let users of task?.TaskUsers">
+                            <div class="tk-people users">
+                                <span *ngFor="let users of task?.TaskUsers" class="tk-people">
                                     <span *ngIf="users?.user?.firstName == null">N/A</span>
 
                                     <span *ngIf="users?.user?.firstName != null"
@@ -227,14 +227,15 @@
                                         [style.background-color]="commonservice.getRandomColor(users?.user?.firstName)">
                                         {{users?.user?.firstName.charAt(0) | uppercase}}
                                     </span>
-                                    <span class="ms-lg-2 ms-0">{{users?.user?.firstName |
+                                    <span>{{users?.user?.firstName |
                                         titlecase}}&nbsp;{{users?.user?.lastName | titlecase}}</span>
                                 </span>
                             </div>
                         </td>
 
                         <!-- Reporter -->
-                        <td class="pe-lg-1 pe-4">
+                        <td>
+                          <div class="tk-people">
                             <span *ngIf="task?.createdBy?.firstName == null">N/A</span>
 
                             <span *ngIf="task?.createdBy?.firstName != null"
@@ -243,12 +244,13 @@
                                 [style.background-color]="commonservice.getRandomColor(task?.createdBy?.firstName)">
                                 {{task?.createdBy?.firstName.charAt(0) | uppercase}}
                             </span>
-                            <span class="ms-lg-2 ms-0">{{task?.createdBy?.firstName|
+                            <span>{{task?.createdBy?.firstName|
                                 titlecase}}&nbsp;{{task?.createdBy?.lastName| titlecase}}</span>
+                          </div>
                         </td>
 
                         <!-- Actions -->
-                        <td class="text-center pe-lg-1 pe-4">
+                        <td class="text-center">
                             <div ngbDropdown class="d-inline-block dropdown-center">
                                <button mat-icon-button [matMenuTriggerFor]="actionMenu" aria-label="More actions">
                                     <mat-icon>more_vert</mat-icon>
@@ -289,11 +291,13 @@
                         </td>
                     </tr>
                     <tr *ngIf="tasks != null && tasks.length === 0">
-                        <td colspan="9" class="text-center text-muted py-5">
-                            <i class="bi bi-inbox" style="font-size: 2rem;"></i>
-                            <p class="mb-0 mt-2">
+                        <td colspan="9">
+                          <div class="hrm-empty">
+                            <span class="hrm-empty-icon"><i class="bi bi-inbox"></i></span>
+                            <p class="hrm-empty-text">
                                 {{ (searchText || selectedStatusFilter) ? 'No tasks match your search/filters.' : 'No tasks yet — create your first task.' }}
                             </p>
+                          </div>
                         </td>
                     </tr>
                 </tbody>
@@ -303,40 +307,40 @@
 
     <!-- Board view Status -->
     <div *ngIf="!isListView">
-        <h1>Board View</h1>
+        <h1 class="tk-board-title">Board View</h1>
 
-        <div class="row row-eq-height">
-            <div class="col-12 col-lg-3 mt-3 ">
-                <div class="bg-light p-2 h-100">
-                    <div class="d-flex align-items-center p-2 border-bottom mb-2">
-                        <h4 class="mb-0">TODO</h4>
-                        <div class="bg-warning ms-2 px-1">
+        <div class="row g-3">
+            <div class="col-12 col-md-6 col-xl-3 mt-3">
+                <div class="tk-column tk-column--todo">
+                    <div class="tk-column-header">
+                        <h4 class="tk-column-title">TODO</h4>
+                        <div class="hrm-badge hrm-badge--neutral hrm-badge--plain">
                             <span>{{ calculateTasksLength('ToDo') }}</span>
                         </div>
                     </div>
 
                     <div class="taskBoard">
-                        <ul class="tasks chat-menu ui-sortable ps-0" id="task-list-1" type="none">
+                        <ul class="tasks ps-0" id="task-list-1" type="none">
                             <ng-container *ngFor="let task of tasks; let i = index">
-                                <li *ngIf="task.status == 'ToDo'" class="card mb-2">
+                                <li *ngIf="task.status == 'ToDo'" class="tk-card mb-2">
                                     <ng-container [ngTemplateOutlet]="taskCard"
                                         [ngTemplateOutletContext]="{task: task}"></ng-container>
                                 </li>
                             </ng-container>
 
-                            <div *ngIf="showToDoTask" class="add-task-container mt-4">
+                            <div *ngIf="showToDoTask" class="add-task-container">
                                 <form action="" [formGroup]="createTask_Board" (ngSubmit)="addTaskToDo()">
-                                    <div class="d-flex">
-                                        <span class="bi bi-x-lg me-2" (click)="toggleToDoTask()"></span>
-                                        <input type="text" class="w-100 newTaskBoard border-bottom"
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="bi bi-x-lg tk-add-close" (click)="toggleToDoTask()"></span>
+                                        <input type="text" class="w-100 newTaskBoard"
                                             placeholder="Please type task name..." formControlName="taskName">
                                     </div>
 
-                                    <div class="row mt-3">
-                                        <label for="project" class="text-start">Project</label>
+                                    <div>
+                                        <label for="project">Project</label>
                                     </div>
 
-                                    <select class="custom-select mb-3 p-2" (change)="getUsersByProject()"
+                                    <select class="custom-select" (change)="getUsersByProject()"
                                         formControlName="project">
                                         <option [value]="project.id" *ngFor="let project of projectList">
                                             {{project.projectName}}
@@ -344,10 +348,10 @@
                                     </select>
 
                                     <div>
-                                        <div class="row mt-3">
-                                            <label for="priority" class="text-start">Priority</label>
+                                        <div>
+                                            <label for="priority">Priority</label>
                                         </div>
-                                        <select class="custom-select mb-3 p-2" formControlName="priority">
+                                        <select class="custom-select" formControlName="priority">
                                             <option value="">Select Priority</option>
                                             <option value="Low">Urgent</option>
                                             <option value="Normal">Normal</option>
@@ -356,12 +360,12 @@
                                     </div>
 
                                     <div>
-                                        <div class="row mt-3">
-                                            <label for="project" class="text-start">Assignee<span
+                                        <div>
+                                            <label for="project">Assignee<span
                                                     class="text-danger">*</span></label>
                                         </div>
 
-                                        <select class="custom-select mb-3 p-2" formControlName="user">
+                                        <select class="custom-select" formControlName="user">
                                             <option [value]="user?.user?.id" *ngFor="let user of usersByProject">
 
                                                 {{user?.user?.firstName | titlecase}}
@@ -377,49 +381,49 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <button mat-flat-button class="addBtn" type="submit">Submit</button>
+                                    <button mat-flat-button color="primary" class="addBtn" type="submit">Submit</button>
                                 </form>
                             </div>
                         </ul>
 
-                        <button class="btn btn-outline-dark  mt-2" (click)="toggleToDoTask(); clearForm()">
+                        <button class="tk-add-task" (click)="toggleToDoTask(); clearForm()">
                             Add Task
                         </button>
                     </div>
                 </div>
             </div>
 
-            <div class="col-12 col-lg-3 mt-3 ">
-                <div class="bg-light p-2 h-100">
-                    <div class="d-flex align-items-center p-2 border-bottom mb-2">
-                        <h4 class="mb-0">IN PROGRESS</h4>
-                        <div class="bg-warning ms-2 px-1">
+            <div class="col-12 col-md-6 col-xl-3 mt-3">
+                <div class="tk-column tk-column--progress">
+                    <div class="tk-column-header">
+                        <h4 class="tk-column-title">IN PROGRESS</h4>
+                        <div class="hrm-badge hrm-badge--neutral hrm-badge--plain">
                             <span>{{ calculateTasksLength('In Progress') }}</span>
                         </div>
                     </div>
 
                     <div class="taskBoard">
-                        <ul class="tasks chat-menu ui-sortable  ps-0" id="task-list-2" type="none">
+                        <ul class="tasks ps-0" id="task-list-2" type="none">
                             <ng-container *ngFor="let task of tasks">
-                                <li *ngIf="task.status == 'In Progress'" class="card mb-2">
+                                <li *ngIf="task.status == 'In Progress'" class="tk-card mb-2">
                                     <ng-container [ngTemplateOutlet]="taskCard"
                                         [ngTemplateOutletContext]="{task: task}"></ng-container>
                                 </li>
                             </ng-container>
 
-                            <div *ngIf="showInProgressTask" class="add-task-container mt-4">
+                            <div *ngIf="showInProgressTask" class="add-task-container">
                                 <form action="" [formGroup]="createTask_Board" (ngSubmit)="addTaskInProgress()">
-                                    <div class="d-flex">
-                                        <span class="bi bi-x-lg me-2" (click)="toggleInProgressTask()"></span>
-                                        <input type="text" class="w-100 newTaskBoard border-bottom"
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="bi bi-x-lg tk-add-close" (click)="toggleInProgressTask()"></span>
+                                        <input type="text" class="w-100 newTaskBoard"
                                             placeholder="Please type task name..." formControlName="taskName">
                                     </div>
 
-                                    <div class="row mt-3">
-                                        <label for="project" class="text-start">Project</label>
+                                    <div>
+                                        <label for="project">Project</label>
                                     </div>
 
-                                    <select class="custom-select mb-3 p-2" (change)="getUsersByProject()"
+                                    <select class="custom-select" (change)="getUsersByProject()"
                                         formControlName="project">
                                         <option [value]="project.id" *ngFor="let project of projectList">
                                             {{project.projectName}}
@@ -427,10 +431,10 @@
                                     </select>
 
                                     <div>
-                                        <div class="row mt-3">
-                                            <label for="priority" class="text-start">Priority</label>
+                                        <div>
+                                            <label for="priority">Priority</label>
                                         </div>
-                                        <select class="custom-select mb-3 p-2" formControlName="priority">
+                                        <select class="custom-select" formControlName="priority">
                                             <option value="">Select Priority</option>
                                             <option value="Low">Urgent</option>
                                             <option value="Normal">Normal</option>
@@ -439,12 +443,12 @@
                                     </div>
 
                                     <div>
-                                        <div class="row mt-3">
-                                            <label for="project" class="text-start">Assignee<span
+                                        <div>
+                                            <label for="project">Assignee<span
                                                     class="text-danger">*</span></label>
                                         </div>
 
-                                        <select class="custom-select mb-3 p-2" formControlName="user">
+                                        <select class="custom-select" formControlName="user">
                                             <option [value]="user?.user?.id" *ngFor="let user of usersByProject">
                                                 {{user?.user?.firstName | titlecase}}
                                                 {{user?.user?.lastName |
@@ -459,47 +463,47 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <button mat-flat-button class="addBtn" type="submit">Submit</button>
+                                    <button mat-flat-button color="primary" class="addBtn" type="submit">Submit</button>
                                 </form>
                             </div>
                         </ul>
-                        <button class="btn btn-outline-dark  mt-2" (click)="toggleInProgressTask()">
+                        <button class="tk-add-task" (click)="toggleInProgressTask()">
                             Add Task
                         </button>
                     </div>
                 </div>
             </div>
 
-            <div class="col-12 col-lg-3 mt-3">
-                <div class="bg-light p-2 h-100">
-                    <div class="d-flex align-items-center p-2 border-bottom mb-2">
-                        <h4 class="card-title mb-0">DONE</h4>
-                        <div class="bg-warning ms-2 px-1">
+            <div class="col-12 col-md-6 col-xl-3 mt-3">
+                <div class="tk-column tk-column--done">
+                    <div class="tk-column-header">
+                        <h4 class="tk-column-title">DONE</h4>
+                        <div class="hrm-badge hrm-badge--neutral hrm-badge--plain">
                             <span>{{ calculateTasksLength('Done') }}</span>
                         </div>
                     </div>
 
-                    <div class="card-body  taskBoard">
-                        <ul class="tasks chat-menu ui-sortable  ps-0" id="task-list-3" type="none">
+                    <div class="taskBoard">
+                        <ul class="tasks ps-0" id="task-list-3" type="none">
                             <ng-container *ngFor="let task of tasks">
-                                <li *ngIf="task.status == 'Done'" class="card mb-2">
+                                <li *ngIf="task.status == 'Done'" class="tk-card mb-2">
                                     <ng-container [ngTemplateOutlet]="taskCard"
                                         [ngTemplateOutletContext]="{task: task}"></ng-container>
                                 </li>
                             </ng-container>
 
-                            <div *ngIf="showDoneTask" class="add-task-container mt-4">
+                            <div *ngIf="showDoneTask" class="add-task-container">
                                 <form action="" [formGroup]="createTask_Board" (ngSubmit)="addTaskDone()">
-                                    <div class="d-flex">
-                                        <span class="bi bi-x-lg me-2" (click)="toggleDoneTask()"></span>
-                                        <input type="text" class="w-100 newTaskBoard border-bottom"
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="bi bi-x-lg tk-add-close" (click)="toggleDoneTask()"></span>
+                                        <input type="text" class="w-100 newTaskBoard"
                                             placeholder="Please type task name..." formControlName="taskName">
                                     </div>
-                                    <div class="row mt-3">
-                                        <label for="project" class="text-start">Project</label>
+                                    <div>
+                                        <label for="project">Project</label>
                                     </div>
 
-                                    <select class="custom-select mb-3 p-2" (change)="getUsersByProject()"
+                                    <select class="custom-select" (change)="getUsersByProject()"
                                         formControlName="project">
                                         <option [value]="project.id" *ngFor="let project of projectList">
                                             {{project.projectName}}
@@ -507,10 +511,10 @@
                                     </select>
 
                                     <div>
-                                        <div class="row mt-3">
-                                            <label for="priority" class="text-start">Priority</label>
+                                        <div>
+                                            <label for="priority">Priority</label>
                                         </div>
-                                        <select class="custom-select mb-3 p-2" formControlName="priority">
+                                        <select class="custom-select" formControlName="priority">
                                             <option value="">Select Priority</option>
                                             <option value="Low">Urgent</option>
                                             <option value="Normal">Normal</option>
@@ -519,12 +523,12 @@
                                     </div>
 
                                     <div>
-                                        <div class="row mt-3">
-                                            <label for="project" class="text-start">Assignee<span
+                                        <div>
+                                            <label for="project">Assignee<span
                                                     class="text-danger">*</span></label>
                                         </div>
 
-                                        <select class="custom-select mb-3 p-2" formControlName="user">
+                                        <select class="custom-select" formControlName="user">
                                             <option [value]="user?.user?.id" *ngFor="let user of usersByProject">
 
                                                 {{user?.user?.firstName | titlecase}}
@@ -540,48 +544,48 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <button mat-flat-button class="addBtn" type="submit">Submit</button>
+                                    <button mat-flat-button color="primary" class="addBtn" type="submit">Submit</button>
                                 </form>
                             </div>
                         </ul>
 
-                        <button class="btn btn-outline-dark mt-2" (click)="toggleDoneTask()">Add
+                        <button class="tk-add-task" (click)="toggleDoneTask()">Add
                             Task</button>
                     </div>
                 </div>
             </div>
 
-            <div class="col-12 col-lg-3 mt-3">
-                <div class="bg-light p-2 h-100">
-                    <div class="d-flex align-items-center p-2 border-bottom mb-2">
-                        <h4 class="mb-0">CLOSED</h4>
-                        <div class="bg-warning ms-2 px-1">
+            <div class="col-12 col-md-6 col-xl-3 mt-3">
+                <div class="tk-column tk-column--closed">
+                    <div class="tk-column-header">
+                        <h4 class="tk-column-title">CLOSED</h4>
+                        <div class="hrm-badge hrm-badge--neutral hrm-badge--plain">
                             <span>{{ calculateTasksLength('Closed') }} </span>
                         </div>
                     </div>
 
-                    <div class="card-body  taskBoard">
-                        <ul class="tasks chat-menu ui-sortable  ps-0" id="task-list-4" type="none">
+                    <div class="taskBoard">
+                        <ul class="tasks ps-0" id="task-list-4" type="none">
                             <ng-container *ngFor="let task of tasks">
-                                <li *ngIf="task.status == 'Closed'" class="card mb-2">
+                                <li *ngIf="task.status == 'Closed'" class="tk-card mb-2">
                                     <ng-container [ngTemplateOutlet]="taskCard"
                                         [ngTemplateOutletContext]="{task: task}"></ng-container>
                                 </li>
                             </ng-container>
 
-                            <div *ngIf="showClosedTask" class="add-task-container mt-4">
+                            <div *ngIf="showClosedTask" class="add-task-container">
                                 <form action="" [formGroup]="createTask_Board" (ngSubmit)="addTaskClosed()">
-                                    <div class="d-flex">
-                                        <span class="bi bi-x-lg me-2" (click)="toggleClosedTask()"></span>
-                                        <input type="text" class="w-100 newTaskBoard border-bottom"
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="bi bi-x-lg tk-add-close" (click)="toggleClosedTask()"></span>
+                                        <input type="text" class="w-100 newTaskBoard"
                                             placeholder="Please type task name..." formControlName="taskName">
                                     </div>
 
-                                    <div class="row mt-3">
-                                        <label for="project" class="text-start">Project</label>
+                                    <div>
+                                        <label for="project">Project</label>
                                     </div>
 
-                                    <select class="custom-select mb-3 p-2" (change)="getUsersByProject()"
+                                    <select class="custom-select" (change)="getUsersByProject()"
                                         formControlName="project">
                                         <option [value]="project.id" *ngFor="let project of projectList">
                                             {{project.projectName}}
@@ -589,10 +593,10 @@
                                     </select>
 
                                     <div>
-                                        <div class="row mt-3">
-                                            <label for="priority" class="text-start">Priority</label>
+                                        <div>
+                                            <label for="priority">Priority</label>
                                         </div>
-                                        <select class="custom-select mb-3 p-2" formControlName="priority">
+                                        <select class="custom-select" formControlName="priority">
                                             <option value="">Select Priority</option>
                                             <option value="Low">Urgent</option>
                                             <option value="Normal">Normal</option>
@@ -601,12 +605,12 @@
                                     </div>
 
                                     <div>
-                                        <div class="row mt-3">
-                                            <label for="project" class="text-start">Assignee<span
+                                        <div>
+                                            <label for="project">Assignee<span
                                                     class="text-danger">*</span></label>
                                         </div>
 
-                                        <select class="custom-select mb-3 p-2" formControlName="user">
+                                        <select class="custom-select" formControlName="user">
                                             <option [value]="user?.user?.id" *ngFor="let user of usersByProject">
 
                                                 {{user?.user?.firstName | titlecase}}
@@ -623,12 +627,12 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <button mat-flat-button class="addBtn" type="submit">Submit</button>
+                                    <button mat-flat-button color="primary" class="addBtn" type="submit">Submit</button>
                                 </form>
                             </div>
                         </ul>
 
-                        <button class="btn btn-outline-dark  mt-2" (click)="toggleClosedTask()">Add
+                        <button class="tk-add-task" (click)="toggleClosedTask()">Add
                             Task</button>
                     </div>
                 </div>
@@ -637,36 +641,36 @@
     </div>
 
     <!-- pagination -->
-    <mat-paginator class="d-flex justify-content-start" [length]="totalRecords?.taskCount" [pageSize]="recordsPerPage"
+    <mat-paginator class="d-flex justify-content-end" [length]="totalRecords?.taskCount" [pageSize]="recordsPerPage"
         [pageSizeOptions]="recordsPerPageOptions" (page)="paginateTasks($event)">
     </mat-paginator>
 </div>
 
 <ng-template #taskCard let-task="task">
 
-    <div class="d-flex">
-        <span (click)="navigateToEditPage(task)" class="fs-6">{{task?.taskName}}</span>
-        <span class="ms-auto boardAction d-flex">
-            <button class="refresh-btn rounded-circle p-1" (click)="navigateToEditPage(task)">
+    <div class="tk-card-head">
+        <span (click)="navigateToEditPage(task)" class="tk-card-title">{{task?.taskName}}</span>
+        <span class="boardAction">
+            <button class="tk-icon-btn" aria-label="Edit task" (click)="navigateToEditPage(task)">
                 <mat-icon>edit_square</mat-icon>
             </button>
 
-            <button class="delete-btn rounded-circle p-1" data-bs-toggle="modal" data-bs-target="#deleteModal"
+            <button class="tk-icon-btn tk-icon-btn--danger" aria-label="Delete task" data-bs-toggle="modal" data-bs-target="#deleteModal"
                 (click)="selectedTask = task">
                 <mat-icon>delete</mat-icon>
             </button>
         </span>
     </div>
 
-    <div class="d-flex  align-items-center">
-        <span class="small">Created by: </span>
-        <span *ngFor="let users of task?.TaskUsers" class="small">
+    <div class="tk-card-meta">
+        <span>Created by: </span>
+        <span *ngFor="let users of task?.TaskUsers">
             {{users?.user?.firstName | titlecase}} {{users?.user?.lastName | titlecase}}
         </span>
     </div>
 
-    <div class="d-flex gap-2 mt-2">
-        <button mat-flat-button class="d-inline-block" [ngClass]="getPriorityClass(task?.priority)" style="height: 30px"
+    <div class="tk-card-pills">
+        <button mat-flat-button class="tk-pill-btn" [ngClass]="getPriorityClass(task?.priority)"
             [matMenuTriggerFor]="priorityMenu">
             {{task?.priority ? task?.priority : 'Priority'}}
         </button>
@@ -682,13 +686,13 @@
             </button>
         </mat-menu>
 
-        <button mat-flat-button class="d-inline-block  text-white" style="height: 30px" [matMenuTriggerFor]="statusMenu"
+        <button mat-flat-button class="tk-pill-btn" [matMenuTriggerFor]="statusMenu"
             [ngClass]="{
-                                                'bg-warning': (selectedStatus || task?.status) === 'In Progress',
-                                                'bg-success': (selectedStatus || task?.status) === 'Done',
-                                                'bg-danger': (selectedStatus || task?.status) === 'ToDo',
-                                                'bg-secondary': (selectedStatus || task?.status) === 'Closed',
-                                                'bg-primary': (selectedStatus || task?.status) === 'Active'}">
+                'tk-status--progress': (selectedStatus || task?.status) === 'In Progress',
+                'tk-status--done': (selectedStatus || task?.status) === 'Done',
+                'tk-status--todo': (selectedStatus || task?.status) === 'ToDo',
+                'tk-status--closed': (selectedStatus || task?.status) === 'Closed',
+                'tk-status--active': (selectedStatus || task?.status) === 'Active'}">
             {{ selectedStatus || task?.status }}
         </button>
         <mat-menu #statusMenu="matMenu">
@@ -708,16 +712,16 @@
 
 <!-- Add -->
 <ng-template #addModal let-modal>
-  <div class="d-flex align-items-center justify-content-between">
+  <div class="tk-dialog-head">
     <h1 mat-dialog-title>Create Task</h1>
-    <button mat-icon-button mat-dialog-close="" class="me-4" aria-label="Close dialog">
+    <button mat-icon-button mat-dialog-close="" class="me-3" aria-label="Close dialog">
       <mat-icon>close</mat-icon>
     </button>
   </div>
 
   <form [formGroup]="addForm" (ngSubmit)="onSubmit()">
     <div mat-dialog-content>
-      <div class="row m-0">
+      <div class="row gx-3 gy-1 m-0">
         <div class="form-group col-md-12">
           <mat-form-field class="w-100">
             <mat-label>Project</mat-label>
@@ -752,7 +756,7 @@
           </mat-form-field>
         </div>
 
-        <div class="form-group col-md-12 mt-2">
+        <div class="form-group col-md-12">
           <mat-form-field class="w-100">
             <mat-label>Title</mat-label>
             <input matInput type="text" formControlName="title" placeholder="Add a Title" required>
@@ -764,12 +768,12 @@
           </mat-form-field>
         </div>
 
-        <div class="form-group col-md-12 mt-2">
-          <mat-label>Description</mat-label>
+        <div class="form-group col-md-12">
+          <mat-label class="tk-field-label">Description</mat-label>
           <quill-editor [styles]="{ height: '300px' }" formControlName="description" [(ngModel)]="tasks?.data?.task.description"></quill-editor>
         </div>
 
-        <div class="form-group col-md-6 mt-2">
+        <div class="form-group col-md-6">
             <mat-form-field class="w-100">
                 <mat-label>Start Date</mat-label>
                 <!-- <input matInput placeholder="YYYY-MM-DD" class="form-control" #datepickerYMD="bsDatepicker" bsDatepicker [bsConfig]="{ dateInputFormat: 'YYYY-MM-DD' }" formControlName="startDate"> -->
@@ -783,7 +787,7 @@
                 </mat-error>
             </mat-form-field>
         </div>
-        <div class="form-group col-md-6 mt-2">
+        <div class="form-group col-md-6">
             <mat-form-field class="w-100">
                 <mat-label>End Date</mat-label>
                 <!-- <input matInput placeholder="YYYY-MM-DD" class="form-control" #datepickerYMD="bsDatepicker" bsDatepicker [bsConfig]="{ dateInputFormat: 'YYYY-MM-DD' }" formControlName="endDate"> -->
@@ -797,11 +801,11 @@
                     </mat-error>
             </mat-form-field>
         </div>
-        <div *ngIf="addForm.errors?.['dateRangeError']" class="text-danger mt-2">
+        <div *ngIf="addForm.errors?.['dateRangeError']" class="col-12 error mb-2">
         Start date should not be greater than end date.
         </div>
 
-        <div class="form-group col-md-6 mt-2">
+        <div class="form-group col-md-6">
             <mat-form-field class="w-100">
                 <mat-label>Due Date (optional)</mat-label>
                 <input matInput [matDatepicker]="dueDatePicker" formControlName="dueDate" placeholder="YYYY-MM-DD">
@@ -833,26 +837,26 @@
         </mat-form-field>
         </div>
         
-        <div class="form-group col-md-12 mt-2">
-          <mat-label>Attachment</mat-label>
-          <div class="attachment flex-wrap mt-1">
+        <div class="form-group col-md-12">
+          <mat-label class="tk-field-label">Attachment</mat-label>
+          <div class="attachment">
             <label class="attach">
               <input style="display: none;" formControlName="taskAttachments" accept=".jpeg,.mp4,.glb,.svg,.blend,.jpg,.png,.gif,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.odt,.fodt,.ods,.fods,.odp,.fodp,.odg,.fodg,.odf,.csv,.html,.css,.txt,.zip" type="file" multiple (change)="onFileSelect($event)">
-              <div class="details-attach-file p-2 d-flex align-items-center justify-content-center me-2 pointer">
-                <mat-icon class="text-secondary">attach_file</mat-icon>
+              <div class="details-attach-file d-flex align-items-center justify-content-center">
+                <mat-icon>attach_file</mat-icon>
                 <span class="ms-1">Add files to Attach</span>
               </div>
             </label>
           </div>
-          <ul type="none" class="d-flex flex-wrap ps-0">
-            <li class="contentHeading p-2 d-flex align-items-center" *ngFor="let files of selectedFiles; let i = index" (click)="removeFile(i)">
+          <ul type="none" class="tk-file-list mb-3">
+            <li *ngFor="let files of selectedFiles; let i = index" (click)="removeFile(i)">
               {{ files.name }}
-              <mat-icon class="text-danger ms-2">cancel</mat-icon>
+              <mat-icon class="text-danger">cancel</mat-icon>
             </li>
           </ul>
         </div>
 
-        <div class="form-group col-md-12 mt-2">
+        <div class="form-group col-md-12">
           <mat-form-field class="w-100">
             <mat-label>Comments</mat-label>
             <input matInput type="text" formControlName="comment" placeholder="Add comment...">
@@ -861,8 +865,8 @@
       </div>
     </div>
 
-    <div mat-dialog-actions class="d-flex align-items-center justify-content-between">
-      <button mat-flat-button (click)="clearForm()">Cancel</button>
+    <div mat-dialog-actions class="d-flex align-items-center justify-content-end gap-2">
+      <button mat-stroked-button (click)="clearForm()">Cancel</button>
       <button mat-flat-button color="primary" type="submit">Add</button>
     </div>
   </form>
@@ -1001,7 +1005,7 @@
                                         <label for="priority" class="text-start">Priority</label>
                                     </div>
 
-                                    <select class="custom-select mb-3 p-2" formControlName="priority" ngModel>
+                                    <select class="custom-select" formControlName="priority" ngModel>
                                         <option value="">Select Priority</option>
                                         <option value="Urgent">Urgent</option>
                                         <option value="High">High</option>
@@ -1081,7 +1085,7 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-body">
-                <div class="d-flex justify-content-between">
+                <div class="d-flex justify-content-between align-items-center">
                     <div class="">
                         <h4 class="modal-title text-start">Delete Task</h4>
                     </div>
@@ -1089,20 +1093,19 @@
                         <button type="button" class="btn-close text-end" data-bs-dismiss="modal"></button>
                     </div>
                 </div>
-                <hr class="mt-0">
                 <div class="row">
-                    <div class="col-md-12 text-center">
-                        <h3>Do you really want to Delete?</h3>
+                    <div class="col-md-12">
+                        <h3 class="tk-confirm-text">Do you really want to Delete?</h3>
                     </div>
 
                 </div>
-                <div class="d-flex justify-content-between m-3">
+                <div class="tk-modal-actions">
                     <div>
 
-                        <button mat-flat-button class="mx-2" data-bs-dismiss="modal" type="button">Cancel</button>
+                        <button mat-stroked-button data-bs-dismiss="modal" type="button">Cancel</button>
                     </div>
                     <div>
-                        <button mat-flat-button class="addBtn" class="" (click)="deleteTask()" data-bs-dismiss="modal"
+                        <button mat-flat-button color="warn" (click)="deleteTask()" data-bs-dismiss="modal"
                             type="submit">Delete</button>
                     </div>
                 </div>

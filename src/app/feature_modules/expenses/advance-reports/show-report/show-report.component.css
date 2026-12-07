@@ -1,9 +1,39 @@
-:host ::ng-deep .pagination .ngx-pagination .current {
-    background: #76bc21 !important;
-    border: transparent !important;
-    border-radius: 20px !important;
-  }
+/* Filter / action row above the table */
+:host {
+  display: block;
+  min-width: 0;
+}
 
-  :host ::ng-deep .mat-mdc-paginator-container {
+.toolbar-field {
+  flex: 0 1 280px;
+  min-width: 200px;
+}
+
+/* Toolbar fields carry no validation text, so the reserved hint row is removed. */
+.hrm-toolbar ::ng-deep .mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}
+
+.export-btn {
+  min-height: var(--hrm-control-height);
+  gap: 6px;
+  color: var(--hrm-text-secondary);
+  font-weight: var(--hrm-weight-medium);
+}
+
+.export-btn mat-icon {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+  line-height: 18px;
+}
+
+:host ::ng-deep .mat-mdc-paginator-container {
   justify-content: flex-start !important;
+}
+
+@media (max-width: 575.98px) {
+  .toolbar-field {
+    flex: 1 1 100%;
+  }
 }

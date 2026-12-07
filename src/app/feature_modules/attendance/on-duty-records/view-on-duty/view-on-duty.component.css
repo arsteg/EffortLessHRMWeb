@@ -1,3 +1,9 @@
-.user{
-    color: #76bc21;
+.user {
+  color: var(--hrm-action-text);
+}
+
+.vod-summary th {
+  color: var(--hrm-muted);
+  font-size: var(--hrm-text-sm);
+  font-weight: var(--hrm-weight-medium);
 }

@@ -1,56 +1,59 @@
-<div class="bg-white py-2 px-0 tableContainer">
-    <div class="d-flex justify-content-between align-items-center mb-2 px-3">
-        <p class="mb-0">{{ 'leave.recordsFound' | translate: { count: totalRecords } }}</p>
+<div class="hrm-toolbar">
+    <p class="mb-0 records-count">{{ 'leave.recordsFound' | translate: { count: totalRecords } }}</p>
 
-        <div class="d-flex align-items-center">
-            <span class="bi bi-search searchIcon" [attr.aria-label]="'leave.searchIcon' | translate"></span>
+    <div class="hrm-toolbar-spacer"></div>
 
-            <input class="form-control search" type="text" [placeholder]="'leave.searchPlaceholder' | translate"
-                [(ngModel)]="searchText" name="searchText" [attr.aria-label]="'leave.searchInput' | translate">
+    <div class="position-relative search-wrap">
+        <span class="bi bi-search searchIcon" [attr.aria-label]="'leave.searchIcon' | translate"></span>
 
-            <button mat-flat-button class="addBtn rounded-pill mx-3" (click)="open(addModal)">
-                {{ 'leave.addButton' | translate }}
-            </button>
-
-            <button class="submenuTab active rounded-pill" (click)="exportToCsv()">
-                <i class="bi bi-download downloadBtn pe-2"></i>
-                {{ 'leave.downloadButton' | translate }}
-            </button>
-        </div>
+        <input class="form-control search" type="text" [placeholder]="'leave.searchPlaceholder' | translate"
+            [(ngModel)]="searchText" name="searchText" [attr.aria-label]="'leave.searchInput' | translate">
     </div>
 
+    <button class="btn btn-light d-inline-flex align-items-center gap-2" (click)="exportToCsv()">
+        <i class="bi bi-download downloadBtn"></i>
+        {{ 'leave.downloadButton' | translate }}
+    </button>
+
+    <button mat-flat-button color="primary" (click)="open(addModal)">
+        {{ 'leave.addButton' | translate }}
+    </button>
+</div>
+
+<div class="tableContainer">
     <app-pagination [recordsPerPageOptions]="[5, 10, 25, 50, 100]" [totalRecords]="totalRecords"
         [recordsPerPage]="recordsPerPage" [currentPage]="currentPage" (pageChange)="onPageChange($event)"
         (recordsPerPageChange)="onRecordsPerPageChange($event)">
     </app-pagination>
 
     <div class="table-responsive">
-    <table class="mt-2">
+    <table class="table mb-0">
         <thead>
+            <tr>
             <th *ngIf="portalView === 'admin' || (portalView === 'user' && extractedUrl === 'team-short-leave')"
-                [appSort]="shortLeave" data-name="employee"
+                [appSort]="shortLeave" data-name="employee" class="sortable"
                 (click)="sortOrder = (sortOrder === 'asc' ? 'desc' : 'asc')">
                 {{ 'leave.employeeName' | translate }}
                 <i [class]="sortOrder === 'asc' ? 'bi bi-arrow-up sort-asc' : 'bi bi-arrow-down sort-desc'"
                     [attr.aria-label]="sortOrder === 'asc' ? ('leave.sortAscending' | translate) : ('leave.sortDescending' | translate)"></i>
             </th>
-            <th [appSort]="shortLeave" data-name="date" (click)="sortOrder = (sortOrder === 'asc' ? 'desc' : 'asc')">
+            <th [appSort]="shortLeave" data-name="date" class="sortable" (click)="sortOrder = (sortOrder === 'asc' ? 'desc' : 'asc')">
                 {{ 'leave.date' | translate }}
                 <i [class]="sortOrder === 'asc' ? 'bi bi-arrow-up sort-asc' : 'bi bi-arrow-down sort-desc'"
                     [attr.aria-label]="sortOrder === 'asc' ? ('leave.sortAscending' | translate) : ('leave.sortDescending' | translate)"></i>
             </th>
-            <th [appSort]="shortLeave" data-name="startTime"
+            <th [appSort]="shortLeave" data-name="startTime" class="sortable"
                 (click)="sortOrder = (sortOrder === 'asc' ? 'desc' : 'asc')">
                 {{ 'leave.startTime' | translate }}
                 <i [class]="sortOrder === 'asc' ? 'bi bi-arrow-up sort-asc' : 'bi bi-arrow-down sort-desc'"
                     [attr.aria-label]="sortOrder === 'asc' ? ('leave.sortAscending' | translate) : ('leave.sortDescending' | translate)"></i>
             </th>
-            <th [appSort]="shortLeave" data-name="endTime" (click)="sortOrder = (sortOrder === 'asc' ? 'desc' : 'asc')">
+            <th [appSort]="shortLeave" data-name="endTime" class="sortable" (click)="sortOrder = (sortOrder === 'asc' ? 'desc' : 'asc')">
                 {{ 'leave.endTime' | translate }}
                 <i [class]="sortOrder === 'asc' ? 'bi bi-arrow-up sort-asc' : 'bi bi-arrow-down sort-desc'"
                     [attr.aria-label]="sortOrder === 'asc' ? ('leave.sortAscending' | translate) : ('leave.sortDescending' | translate)"></i>
             </th>
-            <th [appSort]="shortLeave" data-name="durationInMinutes" class="text-center"
+            <th [appSort]="shortLeave" data-name="durationInMinutes" class="text-center sortable"
                 (click)="sortOrder = (sortOrder === 'asc' ? 'desc' : 'asc')">
                 {{ 'leave.totalDuration' | translate }}
                 <i [class]="sortOrder === 'asc' ? 'bi bi-arrow-up sort-asc' : 'bi bi-arrow-down sort-desc'"
@@ -59,6 +62,7 @@
             <th>{{ 'leave.reason' | translate }}</th>
             <th>{{ 'leave._status' | translate }}</th>
             <th>{{ 'leave.actions' | translate }}</th>
+            </tr>
         </thead>
         <tbody>
             <tr *ngFor="let leave of shortLeave | search: searchText">
@@ -69,7 +73,7 @@
                 <td>{{ leave?.startTime }}</td>
                 <td>{{ leave?.endTime }}</td>
                 <td class="text-center">{{ leave?.durationInMinutes }}</td>
-                <td>{{ leave?.comments }}</td>
+                <td class="reason-cell">{{ leave?.comments }}</td>
                 <td>
                     <mat-icon *ngIf="leave?.status === 'Approve'" [matTooltip]="'leave.status.approved' | translate"
                         matTooltipPosition="below" class="text-success">done_all</mat-icon>
@@ -80,31 +84,31 @@
                 </td>
                 <td>
                     <div ngbDropdown class="dropdown-center d-inline-block">
-                        <button class="actions ms-2" mat-mini-fab ngbDropdownToggle
+                        <button class="row-action" mat-icon-button ngbDropdownToggle
                             [attr.aria-label]="'leave.actionsMenu' | translate">
                             <i class="bi bi-send"></i>
                         </button>
 
-                        <ul ngbDropdownMenu class="dropdown-menu py-0">
-                            <li class="d-flex border-bottom action-list" *ngIf="actionOptions.approve"
+                        <ul ngbDropdownMenu class="dropdown-menu">
+                            <li class="dropdown-item action-list" *ngIf="actionOptions.approve"
                                 (click)="selectedShortLeave = leave; selectedStatus = 'Approve'; open(statusUpdate)">
-                                <i class="fas fa-check-circle dropdown-item w-25"></i>
-                                <span class="pt-1 text-muted">{{ 'leave.approve' | translate }}</span>
+                                <i class="fas fa-check-circle"></i>
+                                <span>{{ 'leave.approve' | translate }}</span>
                             </li>
-                            <li class="d-flex border-bottom action-list" *ngIf="actionOptions.reject"
+                            <li class="dropdown-item action-list" *ngIf="actionOptions.reject"
                                 (click)="selectedShortLeave = leave; selectedStatus = 'Reject'; open(statusUpdate)">
-                                <i class="bi bi-person-dash dropdown-item w-25"></i>
-                                <span class="pt-1 text-muted">{{ 'leave.reject' | translate }}</span>
+                                <i class="bi bi-person-dash"></i>
+                                <span>{{ 'leave.reject' | translate }}</span>
                             </li>
-                            <li class="d-flex border-bottom action-list" *ngIf="actionOptions.delete"
+                            <li class="dropdown-item action-list action-list--danger" *ngIf="actionOptions.delete"
                                 (click)="deleteDialog(leave?._id)">
-                                <i class="bi bi-person-dash dropdown-item w-25"></i>
-                                <span class="pt-1 text-muted">{{ 'leave.delete' | translate }}</span>
+                                <i class="bi bi-person-dash"></i>
+                                <span>{{ 'leave.delete' | translate }}</span>
                             </li>
-                            <li class="d-flex border-bottom action-list" *ngIf="actionOptions.view"
+                            <li class="dropdown-item action-list" *ngIf="actionOptions.view"
                                 (click)="openSecondModal(leave)">
-                                <i class="fas fa-eye dropdown-item w-25"></i>
-                                <span class="pt-1 text-muted">{{ 'leave.view' | translate }}</span>
+                                <i class="fas fa-eye"></i>
+                                <span>{{ 'leave.view' | translate }}</span>
                             </li>
                         </ul>
                     </div>
@@ -121,14 +125,10 @@
 </ng-template>
 
 <ng-template #statusUpdate let-modal>
-    <div class="modal-header border-bottom mb-2 pt-0 d-flex justify-content-between">
-        <div>
-            <h1 class="modal-title text-muted mb-0">{{ selectedStatus }} {{'leave.admin.shortLeave' | translate }}</h1>
-        </div>
-        <div>
-            <button type="button" data-bs-dismiss="modal" class="btn-close text-end"
-                (click)="modal.close('Escape clicked')"></button>
-        </div>
+    <div class="d-flex align-items-center justify-content-between status-header">
+        <h1 class="modal-title mb-0">{{ selectedStatus }} {{'leave.admin.shortLeave' | translate }}</h1>
+        <button type="button" data-bs-dismiss="modal" class="btn-close"
+            (click)="modal.close('Escape clicked')"></button>
     </div>
     <app-update-short-leave [modalInstance]="modal" [selectedStatus]="selectedStatus"
         (shortLeaveRefreshed)="refreshShortLeaveTable()" [selectedShortLeave]="selectedShortLeave">

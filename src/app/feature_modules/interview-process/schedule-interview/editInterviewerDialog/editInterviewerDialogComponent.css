@@ -1,24 +1,37 @@
-.interviewers-dialog {
-  background-color: #f5f5f5;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  padding: 1rem;
-}
-
-.contentHeading {
-  font-size: 1.2rem;
-  font-weight: bold;
-  color: #333;
-  margin-bottom: 1rem;
+.interviewers-title {
+  margin: 0;
+  color: var(--hrm-text);
+  font-size: var(--hrm-text-lg);
+  line-height: 24px;
+  font-weight: var(--hrm-weight-semibold);
 }
 
 .users {
   list-style: none;
   padding: 0;
   margin: 0;
+  max-height: 60vh;
+  overflow-y: auto;
+  border: 1px solid var(--hrm-border);
+  border-radius: var(--hrm-radius-md);
+  background: var(--hrm-surface);
 }
 
 .users li {
-  padding: 0.5rem 1rem;
-  border-bottom: 1px solid #eee;
+  padding: var(--hrm-space-1) var(--hrm-space-3);
+  border-bottom: 1px solid var(--hrm-border);
+  transition: background-color var(--hrm-motion) var(--hrm-ease);
+}
+
+.users li:last-child {
+  border-bottom: 0;
+}
+
+.users li:hover {
+  background: var(--hrm-surface-hover);
+}
+
+.users label {
+  display: block;
+  margin: 0;
 }

@@ -15,7 +15,7 @@
                     </mat-form-field>
                     @if(showDayWarning){
                     <div class="alert alert-warning mt-2 p-2 small">
-                        <mat-icon class="align-middle me-1" style="font-size: 18px;">warning</mat-icon>
+                        <mat-icon class="note-icon align-middle me-1">warning</mat-icon>
                         <strong>Note:</strong> For months with fewer than {{generalSettingForm.get('dayOfMonthToRunPayroll')?.value}} days (e.g., February),
                         the last available day will be used. This may result in varying period lengths.
                     </div>
@@ -39,7 +39,7 @@
                     }
                     @if(generalSettingForm.get('attendanceCutoffDay')?.value && generalSettingForm.get('attendanceCutoffDay')?.value !== 'all'){
                     <div class="alert alert-info mt-3 p-2 small">
-                        <mat-icon class="align-middle me-1" style="font-size: 18px;">info</mat-icon>
+                        <mat-icon class="note-icon align-middle me-1">info</mat-icon>
                         <strong>Case 1 Scenario:</strong> With cut-off on day {{generalSettingForm.get('attendanceCutoffDay')?.value}},
                         only attendance up to this day will be processed. Remanining Days from {{+generalSettingForm.get('attendanceCutoffDay')?.value + 1}} to end of the month will be included in next month's payroll.
                     </div>
@@ -61,7 +61,7 @@
                     </mat-form-field>
                 </div>
                 <div class="col-md-6 col-12">
-                    <div class="d-flex flex-wrap align-items-center mb-2">
+                    <div class="setting-row">
                         <label translate>payroll.is_password_for_salary_register</label>
                         <mat-radio-group formControlName="isPasswordForSalaryRegister">
                             <mat-radio-button [value]="true">{{'payroll.yes' | translate}}</mat-radio-button>
@@ -121,7 +121,7 @@
             <h4 class="section-title" translate>payroll.gratuity_settings</h4>
             <div class="row">
                 <div class="col-12">
-                    <div class="d-flex flex-wrap align-items-center mb-2">
+                    <div class="setting-row">
                         <label translate>payroll.is_gratuity_eligible</label>
                         <mat-radio-group formControlName="isGraduityEligible">
                             <mat-radio-button [value]="true">{{'payroll.yes' | translate}}</mat-radio-button>
@@ -153,14 +153,14 @@
         <section class="mt-4">
             <h4 class="section-title" translate>payroll.additional_settings</h4>
             <div class="row">
-                <div class="d-flex flex-wrap align-items-center mb-2">
+                <div class="setting-row">
                     <label translate>payroll.is_allow_to_calculate_overtime</label>
                     <mat-radio-group formControlName="isAllowToCalculateOvertime">
                         <mat-radio-button [value]="true">{{'payroll.yes' | translate}}</mat-radio-button>
                         <mat-radio-button [value]="false">{{'payroll.no' | translate}}</mat-radio-button>
                     </mat-radio-group>
                 </div>
-                <div class="d-flex flex-wrap align-items-center mb-2">
+                <div class="setting-row">
                     <label translate>payroll.is_allow_tds_from_effortless_hrm</label>
                     <mat-radio-group formControlName="isAllowTDSFromEffortlessHRM">
                         <mat-radio-button [value]="true">{{'payroll.yes' | translate}}</mat-radio-button>
@@ -171,12 +171,12 @@
         </section>
     </div>
 
-    <div class="d-flex justify-content-end m-2">
+    <div class="d-flex justify-content-end mt-3">
         <div>
-            <!-- <button mat-flat-button *ngIf="!isEdit" class="addBtn" type="button" (click)="toggleEdit()">
+            <!-- <button mat-flat-button color="primary" *ngIf="!isEdit" type="button" (click)="toggleEdit()">
                         {{'payroll.edit' | translate}}
                     </button>
-                    <button mat-flat-button *ngIf="isEdit" (click)="resetSettings()" type="button" class="me-3">
+                    <button mat-stroked-button *ngIf="isEdit" (click)="resetSettings()" type="button" class="me-3">
                         {{'payroll.cancel' | translate}}
                     </button> -->
             <button mat-flat-button color="primary" type="submit" [disabled]="generalSettingForm.untouched">

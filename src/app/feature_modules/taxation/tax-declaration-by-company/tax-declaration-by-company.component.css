@@ -9,3 +9,43 @@
 .hrm-table tr.error-verifiedAmount td {
   padding-bottom: 70px !important;
 }
+
+/* Expanded declaration detail */
+.expand-toggle {
+  color: var(--hrm-muted);
+  cursor: pointer;
+  transition: color var(--hrm-motion) var(--hrm-ease);
+}
+
+.expand-toggle:hover {
+  color: var(--hrm-text);
+}
+
+.detail-panel {
+  margin: var(--hrm-space-2) 0 var(--hrm-space-3);
+  padding: var(--hrm-space-4);
+  border: 1px solid var(--hrm-border);
+  border-radius: var(--hrm-radius-md);
+  background: var(--hrm-surface-subtle);
+  overflow-x: auto;
+}
+
+.section-content {
+  overflow-x: auto;
+}
+
+.attachment-link {
+  display: block;
+  color: var(--hrm-action-text);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.attachment-link:hover {
+  text-decoration: underline;
+}
+
+/* No pill while a status is still blank */
+.hrm-badge:empty {
+  display: none;
+}

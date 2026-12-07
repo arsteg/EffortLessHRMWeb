@@ -3,8 +3,8 @@
         <ng-template matStepLabel>{{'payroll.users_by_status' | translate}}</ng-template>
         <ng-template matStepContent>
             <app-step-1 [selectedPayroll]="selectedPayroll"></app-step-1>
-            <div>
-                <button mat-button color="primary" matStepperNext>{{'payroll.next' | translate}}</button>
+            <div class="d-flex gap-2 mt-3">
+                <button mat-flat-button color="primary" matStepperNext>{{'payroll.next' | translate}}</button>
             </div>
         </ng-template>
     </mat-step>
@@ -13,9 +13,9 @@
         <ng-template matStepContent>
             <app-step-2 [selectedPayroll]="selectedPayroll" ></app-step-2>
         
-        <div>
-            <button mat-button matStepperPrevious>{{'payroll.back' | translate}}</button>
-            <button mat-button  color="primary" matStepperNext>{{'payroll.next' | translate}}</button>
+        <div class="d-flex gap-2 mt-3">
+            <button mat-stroked-button matStepperPrevious>{{'payroll.back' | translate}}</button>
+            <button mat-flat-button color="primary" matStepperNext>{{'payroll.next' | translate}}</button>
         </div>
     </ng-template>
     </mat-step>
@@ -23,9 +23,9 @@
         <ng-template matStepLabel>{{'payroll.variable_pay' | translate}}</ng-template>
         <ng-template matStepContent>
             <app-step-3 [selectedPayroll]="selectedPayroll" ></app-step-3>
-            <div>
-                <button mat-button matStepperPrevious>{{'payroll.back' | translate}}</button>
-                <button mat-button  color="primary" matStepperNext>{{'payroll.next' | translate}}</button>
+            <div class="d-flex gap-2 mt-3">
+                <button mat-stroked-button matStepperPrevious>{{'payroll.back' | translate}}</button>
+                <button mat-flat-button color="primary" matStepperNext>{{'payroll.next' | translate}}</button>
             </div>
         </ng-template>
     </mat-step>
@@ -33,9 +33,9 @@
         <ng-template matStepLabel>{{'payroll.loan_advances' | translate}}</ng-template>
         <ng-template matStepContent>
             <app-step-4 [selectedPayroll]="selectedPayroll" ></app-step-4>
-            <div>
-                <button mat-button matStepperPrevious>{{'payroll.back' | translate}}</button>
-                <button mat-button  color="primary" matStepperNext>{{'payroll.next' | translate}}</button>
+            <div class="d-flex gap-2 mt-3">
+                <button mat-stroked-button matStepperPrevious>{{'payroll.back' | translate}}</button>
+                <button mat-flat-button color="primary" matStepperNext>{{'payroll.next' | translate}}</button>
             </div>
         </ng-template>
     </mat-step>
@@ -43,9 +43,9 @@
         <ng-template matStepLabel>{{'payroll.manual_Arrears' | translate}}</ng-template>
         <ng-template matStepContent>
             <app-step-5 [selectedPayroll]="selectedPayroll" ></app-step-5>
-            <div>
-                <button mat-button matStepperPrevious>{{'payroll.back' | translate}}</button>
-                <button mat-button  color="primary" matStepperNext>{{'payroll.next' | translate}}</button>
+            <div class="d-flex gap-2 mt-3">
+                <button mat-stroked-button matStepperPrevious>{{'payroll.back' | translate}}</button>
+                <button mat-flat-button color="primary" matStepperNext>{{'payroll.next' | translate}}</button>
             </div>
         </ng-template>
     </mat-step>
@@ -53,9 +53,9 @@
         <ng-template matStepLabel>{{'payroll._flexi_benefits' | translate}}</ng-template>
         <ng-template matStepContent>
             <app-step-6 [selectedPayroll]="selectedPayroll" ></app-step-6>
-            <button mat-button matStepperPrevious>{{'payroll.back' | translate}}</button>
-            <button mat-button  color="primary" matStepperNext>{{'payroll.next' | translate}}</button>
-            <div>
+            <div class="d-flex gap-2 mt-3">
+                <button mat-stroked-button matStepperPrevious>{{'payroll.back' | translate}}</button>
+                <button mat-flat-button color="primary" matStepperNext>{{'payroll.next' | translate}}</button>
             </div>
         </ng-template>
     </mat-step>
@@ -63,9 +63,9 @@
         <ng-template matStepLabel>{{'payroll.overtime' | translate}}</ng-template>
         <ng-template matStepContent>
             <app-step-7 [selectedPayroll]="selectedPayroll" ></app-step-7>
-            <div>
-                <button mat-button matStepperPrevious>{{'payroll.back' | translate}}</button>
-                <button mat-button  color="primary" matStepperNext>{{'payroll.next' | translate}}</button>
+            <div class="d-flex gap-2 mt-3">
+                <button mat-stroked-button matStepperPrevious>{{'payroll.back' | translate}}</button>
+                <button mat-flat-button color="primary" matStepperNext>{{'payroll.next' | translate}}</button>
             </div>
         </ng-template>
     </mat-step>
@@ -73,9 +73,9 @@
         <ng-template matStepLabel>{{'payroll.income_tax' | translate}}</ng-template>
         <ng-template matStepContent>
             <app-step-8 [selectedPayroll]="selectedPayroll" ></app-step-8>
-            <div>
-                <button mat-button matStepperPrevious>{{'payroll.back' | translate}}</button>
-                <button mat-button  color="primary" matStepperNext>{{'payroll.next' | translate}}</button>
+            <div class="d-flex gap-2 mt-3">
+                <button mat-stroked-button matStepperPrevious>{{'payroll.back' | translate}}</button>
+                <button mat-flat-button color="primary" matStepperNext>{{'payroll.next' | translate}}</button>
             </div>
         </ng-template>
     </mat-step>
@@ -83,8 +83,8 @@
         <ng-template matStepLabel>{{'payroll.generated_payroll' | translate}}</ng-template>
         <ng-template matStepContent>
             <app-step-9 [selectedPayroll]="selectedPayroll" ></app-step-9>
-            <div>
-                <button mat-button matStepperPrevious>{{'payroll.back' | translate}}</button>
+            <div class="d-flex gap-2 mt-3">
+                <button mat-stroked-button matStepperPrevious>{{'payroll.back' | translate}}</button>
             </div>
         </ng-template>
     </mat-step>

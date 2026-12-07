@@ -119,18 +119,18 @@
             </div>
 
             <div *ngIf="maxConsecutiveLeaveDays > 0 && tempLeaveCategory?.leaveCategory?.weeklyOffDaysIncluded"
-                class="text-muted small mt-1">
+                class="col-12 text-muted small mt-1">
                 Maximum consecutive days allowed: {{ maxConsecutiveLeaveDays }} days
             </div>
             <div *ngIf="minimumNumberOfDaysAllowed > 0 && tempLeaveCategory?.leaveCategory?.weeklyOffDaysIncluded"
-                class="text-muted small mt-1">
+                class="col-12 text-muted small mt-1">
                 Minimum consecutive days required: {{ minimumNumberOfDaysAllowed }} days
             </div>
 
             <div class="col-12 mt-3">
-                <label for="">{{'leave.attachments' | translate}}</label>
+                <label for="" class="form-label">{{'leave.attachments' | translate}}</label>
                 <div class="attachment flex-wrap mt-1">
-                    <label class="attach">
+                    <label class="attach mb-0">
                         <input style="display: none;" [attr.required]="documentMandatory ? true : null"
                             [required]="documentMandatory" 
                             accept=".jpeg,.mp4,.glb,.svg,.blend,.jpg,.png,.gif,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.odt,.fodt,.ods,.fods,.odp,.fodp,.odg,.fodg,.odf,.csv,.html,.css,.txt,.zip"
@@ -146,17 +146,17 @@
                     </small>
                 </div>
             </div>
-            <div>
-                <ul type="none" class="d-flex ps-0">
-                    <li class="contentHeading p-2" *ngFor="let files of selectedFiles; let i = index"
+            <div class="col-12">
+                <ul type="none" class="list-unstyled d-flex flex-wrap gap-2 ps-0 mt-2 mb-1">
+                    <li class="contentHeading attachment-chip" *ngFor="let files of selectedFiles; let i = index"
                         (click)="removeFile(i)">
                         {{files.name}} <i class="bi bi-x-circle-fill text-danger deleteTaskAttachment"></i>
                     </li>
                 </ul>
             </div>
-            <small>5MB size file is allowed.</small><br>
+            <small class="text-muted d-block">5MB size file is allowed.</small>
 
-            <small class="text-muted">Accepted attachments type:
+            <small class="text-muted d-block">Accepted attachments type:
                 jpeg, .glb, .svg, .blend, .jpg, .png, .gif, .pdf, .doc, .docx, .xls, .xlsx, .ppt, .pptx,
                 .odt, .fodt, .ods, .fods, .odp, .fodp, .odg, .fodg, .odf, .csv, .html, .css, .txt</small>
         </div>
@@ -167,7 +167,7 @@
 
         <div class="row m-0 mt-2">
             <ng-container *ngIf="leaveApplication.get('isHalfDayOption').value === true">
-                <button type="button" mat-raised-button color="primary" class="mt-2" (click)="addHalfDayEntry()"
+                <button type="button" mat-stroked-button color="primary" class="mt-2 ms-2 w-auto" (click)="addHalfDayEntry()"
                     [disabled]="halfDayLimitReached">
                     {{ 'leave.addHalfDayButton' | translate }}
                 </button>
@@ -237,11 +237,11 @@
         </div>
     </div>
 
-    <div mat-dialog-actions class="d-flex align-items-center justify-content-between">
-        <button mat-button type="reset" (click)="closeModal()">
+    <div mat-dialog-actions>
+        <button mat-stroked-button type="reset" (click)="closeModal()">
             {{ 'leave.cancelButton' | translate }}
         </button>
-        <button mat-raised-button color="primary" type="submit">
+        <button mat-flat-button color="primary" type="submit">
             {{ 'leave.submitButton' | translate }}
         </button>
     </div>

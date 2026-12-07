@@ -1,0 +1,34 @@
+.ip-form {
+  color: var(--hrm-text);
+  font-size: var(--hrm-text-base);
+}
+
+.ip-form .form-group {
+  margin-bottom: var(--hrm-space-3);
+}
+
+.ip-form label,
+.ip-form .ip-label {
+  display: block;
+  margin-bottom: var(--hrm-space-1);
+  color: var(--hrm-text-secondary);
+  font-size: var(--hrm-text-sm);
+  font-weight: var(--hrm-weight-medium);
+}
+
+.ip-form .checkbox-label-space {
+  display: inline-block;
+  margin-right: var(--hrm-space-2);
+}
+
+.ip-form-title {
+  margin: var(--hrm-space-4) 0 0;
+  font-size: var(--hrm-text-lg);
+  line-height: 24px;
+  font-weight: var(--hrm-weight-semibold);
+}
+
+.ip-refresh {
+  font-size: 20px;
+  color: var(--hrm-muted);
+}

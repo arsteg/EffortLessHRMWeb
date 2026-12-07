@@ -1,0 +1,24 @@
+.rt-stat-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hrm-space-2);
+}
+
+.rt-dot {
+  width: 12px;
+  height: 12px;
+  font-size: 12px;
+  line-height: 12px;
+}
+
+.rt-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin: var(--hrm-space-4) 0 var(--hrm-space-2);
+}
+
+.rt-actions:empty {
+  display: none;
+}

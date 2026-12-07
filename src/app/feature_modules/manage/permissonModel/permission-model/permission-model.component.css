@@ -1,5 +1,63 @@
-:host ::ng-deep .pagination .ngx-pagination .current {
-  background: #76bc21 !important;
-    border: transparent !important;
-    border-radius: 20px !important;
-  }
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.permission-search {
+  position: relative;
+  max-width: 320px;
+  margin-left: auto;
+}
+
+.permission-search .form-control {
+  padding-left: 36px;
+}
+
+.permission-search-icon {
+  position: absolute;
+  top: 9px;
+  left: 10px;
+  color: var(--hrm-muted);
+  font-size: 20px;
+  pointer-events: none;
+}
+
+.permission-sort {
+  color: var(--hrm-muted);
+  cursor: pointer;
+  transition: color var(--hrm-motion) var(--hrm-ease);
+}
+
+.permission-sort:hover {
+  color: var(--hrm-text);
+}
+
+.permission-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--hrm-radius-sm);
+  background: transparent;
+  color: var(--hrm-text-secondary);
+  transition: background-color var(--hrm-motion) var(--hrm-ease), color var(--hrm-motion) var(--hrm-ease);
+}
+
+.permission-icon-btn:hover {
+  background: var(--hrm-surface-hover);
+  color: var(--hrm-text);
+}
+
+.permission-icon-btn--danger,
+.permission-icon-btn--danger:hover {
+  color: var(--hrm-danger);
+}
+
+.permission-confirm {
+  margin: 0;
+  color: var(--hrm-text);
+  font-size: var(--hrm-text-base);
+  font-weight: var(--hrm-weight-regular);
+}

@@ -1,10 +1,12 @@
-<div class="main-content mt-2">
-  <div class="container-fluid">
+<div class="main-content">
+  <div class="container-fluid px-0">
     <div class="position-relative">
-      <button mat-flat-button class="position-absolute end-0" color="primary"
+      <div class="page-action">
+      <button mat-flat-button color="primary"
         (click)="isEdit = false; showApprovers= false; open(addModal)">
         {{ 'leave.addButton' | translate }}
       </button>
+      </div>
     </div>
 
     <hrm-table [data]="leaveApplication.data" [isServerSide]="true" [columns]="columns" [showSearch]="true"
@@ -78,8 +80,8 @@
       </div>
     </div>
 
-    <div mat-dialog-actions class="d-flex align-items-center justify-content-between">
-      <button mat-flat-button (click)="closeModal()">
+    <div mat-dialog-actions>
+      <button mat-stroked-button (click)="closeModal()">
         {{ 'leave.cancelButton' | translate }}
       </button>
       <button mat-flat-button color="primary" type="submit" [disabled]="isSubmitting">

@@ -1,5 +1,5 @@
 <div class="position-relative">
-  <div class="position-absolute end-0">
+  <div class="position-absolute end-0 z-1">
     <button mat-flat-button color="primary" (click)="clearselectedRequest(); isEdit=false; open(addModal)">
       {{ 'organization.designation.add_new' | translate }}
     </button>
@@ -19,18 +19,18 @@
 </hrm-table>
 
 <ng-template #addModal let-modal>
-  <div class="d-flex align-items-center justify-content-between">
+  <div class="d-flex align-items-start justify-content-between gap-2">
     <h1 mat-dialog-title>
       {{ (isEdit ? 'organization.designation.modal.update' : 'organization.designation.modal.add') | translate }}
     </h1>
-    <button mat-icon-button (click)="onClose()" class="me-4" aria-label="Close dialog">
+    <button mat-icon-button (click)="onClose()" class="mt-3 me-3 flex-shrink-0" aria-label="Close dialog">
       <mat-icon>close</mat-icon>
     </button>
   </div>
 
   <form [formGroup]="designationForm" (ngSubmit)="onSubmission()">
     <div mat-dialog-content>
-      <div class="row m-0">
+      <div class="row gx-3 gy-1">
         <div class="form-group col-md-12">
           <mat-form-field class="w-100">
             <mat-label>{{ 'organization.designation.form.designation_name' | translate }}</mat-label>
@@ -44,8 +44,8 @@
       </div>
     </div>
 
-    <div mat-dialog-actions class="d-flex align-items-center justify-content-between">
-      <button mat-flat-button (click)="onClose()">
+    <div mat-dialog-actions>
+      <button mat-stroked-button (click)="onClose()">
         {{ 'organization.designation.cancel' | translate }}
       </button>
       <button mat-flat-button color="primary" type="submit" [disabled]="isSubmitting">

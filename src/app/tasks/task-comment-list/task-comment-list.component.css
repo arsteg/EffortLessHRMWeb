@@ -1,44 +1,190 @@
-.attachment {
-    transform: translate(-10px, -40px);
+.tk-attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hrm-space-4);
+  margin-left: 36px;
 }
 
-.figure-caption {
-    position: relative;
-    margin-top: -30px;
-}
-
-.file {
-    font-size: 110px;
-}
-
-.card-img-top {
-    height: 150px;
+.tk-attachments:not(:empty) {
+  margin-bottom: var(--hrm-space-3);
 }
 
 .cardAttachment {
-    box-shadow: 0 1px 1px #bfbbbb;
-    width: 150px;
-    cursor: pointer;
+  position: relative;
+  width: 150px;
+  max-width: 100%;
+  border: 1px solid var(--hrm-border);
+  border-radius: var(--hrm-radius-md);
+  background: var(--hrm-surface);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color var(--hrm-motion) var(--hrm-ease), box-shadow var(--hrm-motion) var(--hrm-ease);
 }
 
-.btn-outline-primary:hover {
-    background: none;
+.cardAttachment:hover {
+  border-color: var(--hrm-border-strong);
+  box-shadow: var(--hrm-shadow-sm);
 }
 
-.modal-fixed-size {
-    max-width: 60vw !important;
+.cardAttachment img.card-img-top {
+  display: block;
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
 }
 
-.modal-image {
-    max-width: 80%;
-    max-height: 80vh;
-    margin: auto !important;
-    display: block !important;
+.cardAttachment a.card-img-top {
+  display: block;
+  color: var(--hrm-muted);
+  text-align: center;
+  text-decoration: none;
+}
+
+.cardAttachment .file {
+  display: block;
+  padding: var(--hrm-space-5) 0;
+  font-size: 44px;
+  line-height: 1;
+}
+
+.cardAttachment .card-body {
+  padding: 6px var(--hrm-space-2);
+  background: var(--hrm-surface-subtle);
+  text-align: center;
+}
+
+.cardAttachment .card-text {
+  display: block;
+  overflow: hidden;
+  color: var(--hrm-text-secondary);
+  font-size: var(--hrm-text-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .deleteAttachment {
-    position: absolute;
-    top: 5px;
-    right: 5px;
-    background: #ffbaba;
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--hrm-border);
+  border-radius: var(--hrm-radius-sm);
+  background: var(--hrm-surface);
+  font-size: var(--hrm-text-sm);
+}
+
+.deleteAttachment:hover {
+  border-color: var(--hrm-danger-border);
+  background: var(--hrm-danger-bg);
+}
+
+/* ---- New comment ---------------------------------------------------------------- */
+.comment-form {
+  margin-top: var(--hrm-space-4);
+  padding-top: var(--hrm-space-4);
+  border-top: 1px solid var(--hrm-border);
+}
+
+.comment-form .letter {
+  flex: 0 0 auto;
+  margin-left: 0;
+}
+
+.tk-comment-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.tk-attach-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hrm-space-2);
+  margin: var(--hrm-space-3) 0 0 36px;
+}
+
+.tk-upload {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 6px 14px;
+  border: 1px dashed var(--hrm-border-strong);
+  border-radius: var(--hrm-radius-md);
+  background: var(--hrm-surface-subtle);
+  color: var(--hrm-text-secondary);
+  font-size: var(--hrm-text-sm);
+  font-weight: var(--hrm-weight-medium);
+  cursor: pointer;
+  transition: border-color var(--hrm-motion) var(--hrm-ease), background-color var(--hrm-motion) var(--hrm-ease),
+    color var(--hrm-motion) var(--hrm-ease);
+}
+
+.tk-upload:hover {
+  border-color: var(--hrm-action);
+  background: var(--hrm-action-soft);
+  color: var(--hrm-action-text);
+}
+
+.tk-file-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hrm-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tk-file-list li {
+  max-width: 100%;
+  padding: 2px 10px;
+  border: 1px solid var(--hrm-border);
+  border-radius: var(--hrm-radius-pill);
+  background: var(--hrm-surface-subtle);
+  font-size: var(--hrm-text-sm);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.tk-comment-actions {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+  gap: var(--hrm-space-2);
+  margin-top: var(--hrm-space-4);
+}
+
+/* ---- Image preview modal ------------------------------------------------------- */
+.modal-fixed-size {
+  max-width: min(960px, 94vw) !important;
+}
+
+.modal-image {
+  display: block !important;
+  max-width: 100%;
+  max-height: 80vh;
+  margin: auto !important;
+}
+
+.tk-modal-caption {
+  display: flex;
+  align-items: center;
+  gap: var(--hrm-space-3);
+  padding: 0 var(--hrm-space-4);
+  color: var(--hrm-muted);
+}
+
+.tk-modal-caption .bi {
+  font-size: 28px;
+}
+
+@media (max-width: 575.98px) {
+  .tk-attachments,
+  .tk-attach-row {
+    margin-left: 0;
+  }
 }

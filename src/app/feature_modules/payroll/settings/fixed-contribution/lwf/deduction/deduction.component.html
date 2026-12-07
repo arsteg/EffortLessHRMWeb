@@ -1,9 +1,9 @@
 <div>
     <form [formGroup]="deductionForm" (ngSubmit)="onSubmit()">
-      <div class="row mt-2">
+      <div class="row g-3 mt-0 mb-3">
         <div class="col-lg-4 col-md-6 col-12" *ngFor="let month of monthsArray; let i = index">
-          <div class="card mb-2 d-flex flex-row flex-wrap align-items-center justify-content-between">
-            <label class="fs-6">{{ 'payroll._lwf.monthly_deduction.month.' + month.value.paymentMonth | translate }} </label>
+          <div class="card h-100 px-3 py-2 d-flex flex-row flex-wrap align-items-center justify-content-between gap-2">
+            <label class="mb-0 fw-medium">{{ 'payroll._lwf.monthly_deduction.month.' + month.value.paymentMonth | translate }} </label>
             <mat-radio-group (change)="onSelectionChange(month.value.paymentMonth, $event.value)" [value]="month.value.processMonth" color="primary">
               <mat-radio-button [value]="true"> {{ 'payroll.yes' | translate }}</mat-radio-button>
               <mat-radio-button [value]="false"> {{ 'payroll.no' | translate }}</mat-radio-button>
