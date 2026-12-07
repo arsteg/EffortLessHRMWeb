@@ -1,28 +1,27 @@
-<div class="main-content mt-2">
-    <div class="container-fluid">
-        <div class="bg-white p-3">
+<div class="main-content">
+    <div class="container-fluid px-0">
+        <div class="hrm-card">
             <form [ngClass]="{'editable-form': isEdit}" [formGroup]="leaveGeneralSettingForm">
                 <div class="d-flex pb-3">
-                    <div class="ms-auto">
-                        <button mat-flat-button *ngIf="!isEdit" class="addBtn" type="button"
+                    <div class="ms-auto d-flex flex-wrap gap-2">
+                        <button mat-flat-button *ngIf="!isEdit" color="primary" type="button"
                             (click)="toggleEdit()">Edit</button>
-                        <button mat-flat-button *ngIf="isEdit" (click)="resetSettings()" type="button"
-                            class="me-3">Cancel</button>
-                        <button mat-flat-button class="addBtn" type="submit" *ngIf="isEdit"
+                        <button mat-stroked-button *ngIf="isEdit" (click)="resetSettings()" type="button">Cancel</button>
+                        <button mat-flat-button color="primary" type="submit" *ngIf="isEdit"
                             (click)="onUpdate()">Save</button>
                     </div>
                 </div>
-                <div class="row">
+                <div class="row g-4 mt-0">
                     <div class="col-md-6">
-                        <div class="row">
-                            <div class="col-6">
-                                <label for="">
+                        <div class="row g-2 align-items-center setting-row">
+                            <div class="col-12 col-sm-7">
+                                <label for="" class="setting-label">
                                     What month of the year does your leave cycle start from?<span class="text-danger"
                                         *ngIf="isEdit">*</span>
                                 </label>
                             </div>
-                            <div class="col-6">
-                                <select id="" class="py-2 month" formControlName="leaveCycleStart">
+                            <div class="col-12 col-sm-5">
+                                <select id="" class="form-select month" formControlName="leaveCycleStart">
                                     <option [value]="month" *ngFor="let month of months">{{month}}</option>
                                 </select>
                                 <div *ngIf="leaveGeneralSettingForm.get('leaveCycleStart').invalid && (leaveGeneralSettingForm.get('leaveCycleStart').dirty || leaveGeneralSettingForm.get('leaveCycleStart').touched)">
@@ -33,15 +32,15 @@
                     </div>
 
                     <div class="col-md-6">
-                        <div class="row">
-                            <div class="col-6">
-                                <label for="">
+                        <div class="row g-2 align-items-center setting-row">
+                            <div class="col-12 col-sm-7">
+                                <label for="" class="setting-label">
                                     Are Admins Having Manage Access to Leave Module<br> Allowed To Approve/Reject Leave
                                     Applications?<span class="text-danger" *ngIf="isEdit"> *</span>
                                 </label>
                             </div>
-                            <div class="col-6">
-                                <select id="" class="py-2" formControlName="isAdminAccessLeaveApproveReject">
+                            <div class="col-12 col-sm-5">
+                                <select id="" class="form-select" formControlName="isAdminAccessLeaveApproveReject">
                                     <option [value]="true">Yes</option>
                                     <option [value]="false">No</option>
                                 </select>
@@ -54,17 +53,17 @@
                 </div>
 
 
-                <div class="row my-5">
+                <div class="row g-4 mt-0">
                     <div class="col-md-6">
-                        <div class="row">
-                            <div class="col-6">
-                                <label for="">
+                        <div class="row g-2 align-items-center setting-row">
+                            <div class="col-12 col-sm-7">
+                                <label for="" class="setting-label">
                                     Can Supervisors add Leave Adjustments for subordinates?<span class="text-danger"
                                         *ngIf="isEdit"> *</span>
                                 </label>
                             </div>
-                            <div class="col-6">
-                                <select id="" class="py-2" formControlName="canSupervisorAddLeaveAdjustment">
+                            <div class="col-12 col-sm-5">
+                                <select id="" class="form-select" formControlName="canSupervisorAddLeaveAdjustment">
                                     <option [value]="true">Yes</option>
                                     <option [value]="false">No</option>
                                 </select>
@@ -76,15 +75,15 @@
                     </div>
 
                     <div class="col-md-6">
-                        <div class="row">
-                            <div class="col-6">
-                                <label for="">
+                        <div class="row g-2 align-items-center setting-row">
+                            <div class="col-12 col-sm-7">
+                                <label for="" class="setting-label">
                                     Would you like to run daily leave accruals?<span class="text-danger"
                                         *ngIf="isEdit"> *</span>
                                 </label>
                             </div>
-                            <div class="col-6">
-                                <select id="" class="py-2" formControlName="isDailyLeaveAccrualsRun">
+                            <div class="col-12 col-sm-5">
+                                <select id="" class="form-select" formControlName="isDailyLeaveAccrualsRun">
                                     <option [value]="true">Yes</option>
                                     <option [value]="false">No</option>
                                 </select>
@@ -97,16 +96,16 @@
                 </div>
 
 
-                <div class="row">
+                <div class="row g-4 mt-0">
                     <div class="col-md-6">
-                        <div class="row">
-                            <div class="col-6">
-                                <label for="">
+                        <div class="row g-2 align-items-center setting-row">
+                            <div class="col-12 col-sm-7">
+                                <label for="" class="setting-label">
                                     What date were initial balances set ?<span class="text-danger"
                                         *ngIf="isEdit"> *</span>
                                 </label>
                             </div>
-                            <div class="form-group mb-3">
+                            <div class="form-group col-12 col-sm-5">
 
                                 <input type="text" formControlName="initialBalanceSetDate" class="form-control"
                                     #dp="bsDatepicker" bsDatepicker [bsValue]="bsValue"
@@ -121,15 +120,15 @@
                     </div>
 
                     <div class="col-md-6">
-                        <div class="row">
-                            <div class="col-6">
-                                <label for="">
+                        <div class="row g-2 align-items-center setting-row">
+                            <div class="col-12 col-sm-7">
+                                <label for="" class="setting-label">
                                     Would you like to freeze Initial balances once first accrual is run?<span
                                         class="text-danger" *ngIf="isEdit"> *</span>
                                 </label>
                             </div>
-                            <div class="col-6">
-                                <select id="" class="py-2" formControlName="isFreezeInitialBalancesOnceFirstAccrualRun">
+                            <div class="col-12 col-sm-5">
+                                <select id="" class="form-select" formControlName="isFreezeInitialBalancesOnceFirstAccrualRun">
                                     <option [value]="true">Yes</option>
                                     <option [value]="false">No</option>
                                 </select>
@@ -144,16 +143,16 @@
                 </div>
 
 
-                <div class="row my-5">
+                <div class="row g-4 mt-0">
                     <div class="col-md-6">
-                        <div class="row">
-                            <div class="col-6">
-                                <label for="">
+                        <div class="row g-2 align-items-center setting-row">
+                            <div class="col-12 col-sm-7">
+                                <label for="" class="setting-label">
                                     What should be the short leave application limit?<span class="text-danger"
                                         *ngIf="isEdit"> *</span>
                                 </label>
                             </div>
-                            <div class="col-6">
+                            <div class="col-12 col-sm-5">
                                 <input type="number" formControlName="shortLeaveApplicationLimit" class="form-control"
                                     placeholder="Enter the Limit">
                                     <div *ngIf="leaveGeneralSettingForm.get('shortLeaveApplicationLimit').invalid && (leaveGeneralSettingForm.get('shortLeaveApplicationLimit').dirty || leaveGeneralSettingForm.get('shortLeaveApplicationLimit').touched)">    
@@ -165,14 +164,14 @@
                     </div>
 
                     <div class="col-md-6">
-                        <div class="row">
-                            <div class="col-6">
-                                <label for="">
+                        <div class="row g-2 align-items-center setting-row">
+                            <div class="col-12 col-sm-7">
+                                <label for="" class="setting-label">
                                     What should be the max duration for short leave application (in minutes)?<span
                                         class="text-danger" *ngIf="isEdit"> *</span>
                                 </label>
                             </div>
-                            <div class="col-6">
+                            <div class="col-12 col-sm-5">
                                 <input type="text" formControlName="maxDurationForShortLeaveApplicationInMin"
                                     class="form-control" placeholder="Enter the Duration">
                                     <div *ngIf="leaveGeneralSettingForm.get('maxDurationForShortLeaveApplicationInMin').invalid && (leaveGeneralSettingForm.get('maxDurationForShortLeaveApplicationInMin').dirty || leaveGeneralSettingForm.get('maxDurationForShortLeaveApplicationInMin').touched)">    
@@ -183,16 +182,16 @@
                                             </div>
                 </div>
 
-                <div class="row">
+                <div class="row g-4 mt-0">
                     <div class="col-md-6">
-                        <div class="row">
-                            <div class="col-6">
-                                <label for="">
+                        <div class="row g-2 align-items-center setting-row">
+                            <div class="col-12 col-sm-7">
+                                <label for="" class="setting-label">
                                     Select Band for Short Leave
                                 </label>
                             </div>
-                            <div class="col-6">
-                                <select name="" formControlName="band" id="">
+                            <div class="col-12 col-sm-5">
+                                <select name="" class="form-select" formControlName="band" id="">
                                     <option [value]="band._id" *ngFor="let band of bands">{{band.band}}</option>
                                 </select>
                                 <div *ngIf="leaveGeneralSettingForm.get('band').invalid && (leaveGeneralSettingForm.get('band').dirty || leaveGeneralSettingForm.get('band').touched)">    
@@ -204,23 +203,23 @@
                     </div>
 
                     <div class="col-md-6">
-                        <div class="row">
-                            <div class="col-6">
-                                <label for="">
+                        <div class="row g-2 align-items-center setting-row">
+                            <div class="col-12 col-sm-7">
+                                <label for="" class="setting-label">
                                     What are the minimum hours per day that an employee should work to get credit for a
                                     Full Day Comp Off?<span class="text-danger" *ngIf="isEdit"> *</span>
                                 </label>
                             </div>
-                            <div class="col-6">
+                            <div class="col-12 col-sm-5">
 
-                                <div class="time-picker-input d-flex align-items-baseline" style="margin-top: -20px;">
-                                    <div style="display: grid;">
-                                        <input type="number" formControlName="fullDayMinHour" class="w-75" min="0"
+                                <div class="time-picker-input d-flex align-items-center gap-2">
+                                    <div class="time-part">
+                                        <input type="number" formControlName="fullDayMinHour" class="form-control" min="0"
                                             max="23" />
                                     </div>
-                                    <span class="mt-4 pt-3 me-4"> : </span>
-                                    <div style="display: grid;">
-                                        <input type="number" formControlName="fullDayMinMinutes" class="w-75" min="0"
+                                    <span class="time-sep"> : </span>
+                                    <div class="time-part">
+                                        <input type="number" formControlName="fullDayMinMinutes" class="form-control" min="0"
                                             max="59" />
                                     </div>
                                 </div>
@@ -234,25 +233,25 @@
                     </div>
                 </div>
 
-                <div class="row my-2">
+                <div class="row g-4 mt-0">
                     <div class="col-md-6">
-                        <div class="row">
-                            <div class="col-6">
-                                <label for="">
+                        <div class="row g-2 align-items-center setting-row">
+                            <div class="col-12 col-sm-7">
+                                <label for="" class="setting-label">
                                     What are the minimum hours per day that an employee should work to get credit for a
                                     Half Day Comp Off?<span class="text-danger" *ngIf="isEdit"> *</span>
                                 </label>
                             </div>
-                            <div class="col-6">
-                                <div class="time-picker-input d-flex align-items-baseline" style="margin-top: -20px;">
-                                    <div style="display: grid;">
-                                        <input type="number" formControlName="halfDayMinHour" class="w-75" min="0"
+                            <div class="col-12 col-sm-5">
+                                <div class="time-picker-input d-flex align-items-center gap-2">
+                                    <div class="time-part">
+                                        <input type="number" formControlName="halfDayMinHour" class="form-control" min="0"
                                             max="23" />
                                     </div>
-                                    <span class="mt-4 pt-3 me-4"> : </span>
-                                    <div style="display: grid;">
+                                    <span class="time-sep"> : </span>
+                                    <div class="time-part">
 
-                                        <input type="number" formControlName="halfDayMinMinutes" class="w-75" min="0"
+                                        <input type="number" formControlName="halfDayMinMinutes" class="form-control" min="0"
                                             max="59" />
                                     </div>
                                 </div>

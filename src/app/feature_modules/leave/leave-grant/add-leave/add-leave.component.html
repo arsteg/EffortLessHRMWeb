@@ -65,11 +65,11 @@
         </div>
         </div>
     </div>
-    <div mat-dialog-actions class="d-flex align-items-center justify-content-between">  
-        <button mat-button type="reset" (click)="closeModal()">
+    <div mat-dialog-actions>  
+        <button mat-stroked-button type="reset" (click)="closeModal()">
             {{ 'leave.cancel' | translate }}
         </button>
-        <button mat-raised-button color="primary" type="submit">
+        <button mat-flat-button color="primary" type="submit">
             {{ 'leave.submit' | translate }}
         </button>
     </div>

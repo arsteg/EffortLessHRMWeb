@@ -15,8 +15,8 @@
 <ng-template #updateStatus>
   <h1 mat-dialog-title>{{ 'payroll._history.change_status' | translate: { status: selectedStatus } }}</h1>
   <div mat-dialog-content>
-    <div class="d-flex justify-content-between">
-      <button mat-flat-button type="button" (click)="closeAddDialog()">{{ 'payroll.close' | translate }}</button>
+    <div class="d-flex justify-content-end gap-2">
+      <button mat-stroked-button type="button" (click)="closeAddDialog()">{{ 'payroll.close' | translate }}</button>
       <button mat-flat-button type="submit" color="primary" (click)="updatePayrollStatus()" [disabled]="isSubmittingStatusPayroll">
         {{ 'payroll._history.status.' + selectedStatus.toLowerCase() | translate }}
       </button>
@@ -62,8 +62,8 @@
       </div>
     </form>
   </div>
-  <div mat-dialog-actions class="d-flex align-items-center justify-content-between">
-    <button mat-flat-button (click)="closeAddDialog()">{{ 'payroll.close' | translate }}</button>
+  <div mat-dialog-actions class="d-flex justify-content-end gap-2">
+    <button mat-stroked-button (click)="closeAddDialog()">{{ 'payroll.close' | translate }}</button>
     <button mat-flat-button color="primary" [disabled]="isSubmittingPayroll" (click)="onSubmission()">
       {{ 'payroll.save' | translate }}
     </button>
@@ -106,8 +106,8 @@
           [placeholder]="'payroll._history.form.enter_gross_salary' | translate">
       </mat-form-field>
 
-      <div mat-dialog-actions class="d-flex align-items-center justify-content-between">
-        <button mat-flat-button (click)="closeAddUserDialog()" type="button">{{ 'payroll.close' | translate }}</button>
+      <div mat-dialog-actions class="d-flex justify-content-end gap-2">
+        <button mat-stroked-button (click)="closeAddUserDialog()" type="button">{{ 'payroll.close' | translate }}</button>
         <button mat-flat-button color="primary" (click)="updatePayrollUser()"  [disabled]="isSubmitting"
           type="submit">
           {{ 'payroll.save' | translate }}
@@ -118,7 +118,7 @@
 </ng-template>
 
 <div *ngIf="!isAllEmployees">
-  <button mat-flat-button (click)="goBack()">
+  <button mat-stroked-button class="mb-3" (click)="goBack()">
     <mat-icon>arrow_back</mat-icon>{{ 'payroll.back' | translate }}
   </button>
   <app-payroll-steps [selectedPayroll]="selectedPayroll"></app-payroll-steps>

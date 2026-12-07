@@ -1,9 +1,9 @@
 <div class="main-content">
-    <div class="container-fluid">
-        <div class="py-2 mx-2">
+    <div class="container-fluid px-0">
+        <div class="py-2">
             <div>
                 <div class="position-relative d-none d-md-block">
-                    <div class="d-flex justify-content-end position-absolute end-0">
+                    <div class="d-flex align-items-start justify-content-end gap-2 position-absolute end-0">
                         <ng-container *ngTemplateOutlet="header"></ng-container>
                     </div>
                 </div>
@@ -20,7 +20,7 @@
                             </mat-select>
                         </mat-form-field>
                     </div>
-                    <div class="ms-2 text-end">
+                    <div class="pt-1">
                         <button mat-icon-button id="btnRefresh" (click)="fetchManualTimeRequests()" matTooltip="Refresh">
                             <mat-icon>refresh</mat-icon>
                         </button>

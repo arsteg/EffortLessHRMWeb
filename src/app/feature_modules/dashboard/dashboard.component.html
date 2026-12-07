@@ -1,9 +1,9 @@
 <!--Greetings & Date Picker-->
-<div class="row align-items-center">
+<div class="row align-items-center g-3 dash-header">
   <div class="col-lg-6 col-md-4 col-12">
-    <h1 class="mb-0">{{'dashboard.greeting' | translate}} <span class="text-primary">{{currentProfile?.firstName}}
+    <h1 class="mb-0 dash-greeting">{{'dashboard.greeting' | translate}} <span class="text-primary">{{currentProfile?.firstName}}
         {{currentProfile?.lastName}}</span>!</h1>
-    <p translate>dashboard.welcome</p>
+    <p class="dash-subgreeting" translate>dashboard.welcome</p>
   </div>
   <div class="col-lg-3 col-md-4 col-12 ms-md-auto pe-3">
     <mat-form-field class="densed-field">
@@ -27,14 +27,14 @@
 </div>
 
 <!--Subscription Info-->
-<div class="card subscription-card mt-2" *ngIf="subscription">
+<div class="card subscription-card dash-card mt-2" *ngIf="subscription">
   <div class="row">
     <div class="col-12">
-      <h1 class="mb-2 mt-0">Subscription</h1>
+      <h1 class="mb-2 mt-0 dash-card-title">Subscription</h1>
     </div>
     <ng-container>
       <div class="col-12 col-sm-4">
-        <div class="card h-100">
+        <div class="card h-100 dash-subtile">
           <p class="text-muted">{{subscription?.currentPlanId.frequency | titlecase}} Subscription</p>
           <h3 class="m-0">{{subscription?.currentPlanId.name}}</h3>
           <h3 class="m-0">{{subscription?.razorpaySubscription.status | titlecase}}</h3>
@@ -43,7 +43,7 @@
     </ng-container>
     <ng-container>
       <div class="col-12 col-sm-4" *ngIf="upcomingPayment">
-        <div class="card h-100">
+        <div class="card h-100 dash-subtile">
           <p class="text-muted">Next payment</p>
           <h3 class="m-0">Due Date: {{(upcomingPayment?.due_date | date) || ''}}</h3>
           <h3 class="m-0">Amount: {{(upcomingPayment?.total_due_amount | currency: 'INR') || ''}}</h3>
@@ -52,7 +52,7 @@
     </ng-container>
     <ng-container>
       <div class="col-12 col-sm-4" *ngIf="lastInvoice">
-        <div class="card h-100">
+        <div class="card h-100 dash-subtile">
           <p class="text-muted">Last payment</p>
           <h3 class="m-0">Amount: {{(lastInvoice?.amount | currency: 'INR') || ''}}</h3>
           <h3 class="m-0">Method:
@@ -70,10 +70,10 @@
 <div class="row mt-4">
   <!--Work Hours Log-->
   <div class="col-xl-4 col-lg-6 mb-4">
-    <div class="card" #timeSpentCard style="min-height: 400px;">
-      <div class="d-flex align-items-center justify-content-between">
-        <h2>Time Spent</h2>
-        <mat-form-field class="densed-field w-50">
+    <div class="card dash-card dash-card--time" #timeSpentCard style="min-height: 400px;">
+      <div class="dash-card-header">
+        <h2 class="dash-card-title">Time Spent</h2>
+        <mat-form-field class="densed-field dash-period">
           <mat-select [(ngModel)]="selectedTimeSpent" (selectionChange)="onTimeSpentChange($event.value)">
             <mat-option value="Daily">Daily</mat-option>
             <mat-option value="Weekly">Weekly</mat-option>
@@ -84,7 +84,7 @@
 
       @if(selectedTimeSpent === 'Daily') {
         @if(hoursWorked?.today || hoursWorked?.previousDay) {
-        <p class="text-center mt-2">
+        <p class="text-center mt-2 dash-change">
           <span class="h5" [style.color]="hoursWorked?.changeColor">
             {{hoursWorked?.changeDisplay ? hoursWorked?.changeDisplay + '%' : ''}}
           </span>
@@ -101,7 +101,7 @@
             [tooltipDisabled]="true" [legendPosition]="legendPosition" [customColors]="hoursWorked?.chartColors">
           </ngx-charts-bar-vertical>
         </div>
-        <div class="w-100 d-flex justify-content-between align-items-center">
+        <div class="w-100 d-flex justify-content-between align-items-center dash-totals">
           <div class="col-5">
             <div class="text-end p-2">
               <h2>{{ formatMillisecondsToTime(hoursWorked?.today)}}</h2>
@@ -114,14 +114,14 @@
           </div>
         </div>
         } @else {
-        <div class="d-flex align-items-center justify-content-center flex-grow-1">
+        <div class="d-flex align-items-center justify-content-center flex-grow-1 dash-empty">
           <p class="text-muted">No time logged for this day</p>
         </div>
         }
       }
       @if(selectedTimeSpent === 'Weekly') {
         @if(weeklySummary?.currentWeek || weeklySummary?.previousWeek) {
-        <p class="text-center mt-2">
+        <p class="text-center mt-2 dash-change">
           <span class="h5" [style.color]="weeklySummary?.changeColor">
             {{weeklySummary?.changeDisplay ? weeklySummary?.changeDisplay + '%' : ''}}
           </span>
@@ -138,7 +138,7 @@
             [tooltipDisabled]="true" [legendPosition]="legendPosition" [customColors]="weeklySummary?.chartColors">
           </ngx-charts-bar-vertical>
         </div>
-        <div class="w-100 d-flex justify-content-between align-items-center">
+        <div class="w-100 d-flex justify-content-between align-items-center dash-totals">
           <div class="col-5">
             <div class="p-2 text-end">
               <h2>{{ formatHoursAndMinutes(weeklySummary?.currentWeek)}}</h2>
@@ -151,14 +151,14 @@
           </div>
         </div>
         } @else {
-        <div class="d-flex align-items-center justify-content-center flex-grow-1">
+        <div class="d-flex align-items-center justify-content-center flex-grow-1 dash-empty">
           <p class="text-muted">No time logged for this week</p>
         </div>
         }
       }
       @if(selectedTimeSpent === 'Monthly') {
         @if(monthlySummary?.currentMonth || monthlySummary?.previousMonth) {
-        <p class="text-center mt-2">
+        <p class="text-center mt-2 dash-change">
           <span class="h5" [style.color]="monthlySummary?.changeColor">
             {{monthlySummary?.changeDisplay ? monthlySummary?.changeDisplay + '%' : ''}}
           </span>
@@ -175,7 +175,7 @@
             [tooltipDisabled]="true" [legendPosition]="legendPosition" [customColors]="monthlySummary?.chartColors">
           </ngx-charts-bar-vertical>
         </div>
-        <div class="w-100 d-flex justify-content-between align-items-center">
+        <div class="w-100 d-flex justify-content-between align-items-center dash-totals">
           <div class="col-5">
             <div class="p-2 text-end">
               <h2>{{ convertMinutesToHoursAndMinutes(monthlySummary?.currentMonth)}}</h2>
@@ -188,7 +188,7 @@
           </div>
         </div>
         } @else {
-        <div class="d-flex align-items-center justify-content-center flex-grow-1">
+        <div class="d-flex align-items-center justify-content-center flex-grow-1 dash-empty">
           <p class="text-muted">No time logged for this month</p>
         </div>
         }
@@ -197,10 +197,10 @@
   </div>
 
   <!--Project-wise Time Spent on All Tasks-->
-  <div class="col-md-8 mb-4">
-    <div class="card">
-      <div class="d-flex justify-content-between align-items-center flex-wrap">
-        <h2 class="d-flex align-items-center">Project-wise Time Spent on All Tasks</h2>
+  <div class="col-xl-8 col-lg-6 mb-4">
+    <div class="card dash-card h-100">
+      <div class="dash-card-header">
+        <h2 class="dash-card-title">Project-wise Time Spent on All Tasks</h2>
       </div>
       <div style="overflow-y: auto;" [style.max-height.px]="timeSpentCardHeight" [style.min-height.px]="timeSpentCardHeight">
         @if(projectTasks?.length > 0) {
@@ -230,7 +230,7 @@
         </table>
         </div>
         } @else {
-        <div class="d-flex align-items-center justify-content-center h-100">
+        <div class="d-flex align-items-center justify-content-center h-100 dash-empty">
           <p class="text-muted">No project-wise time data available</p>
         </div>
         }
@@ -240,9 +240,9 @@
 
   <!--Project-wise Time Spent on Each Task-->
   <div class="col-md-6 mb-4">
-    <div class="card h-100 p-2" style="min-height: 290px">
-      <div class="d-flex justify-content-between align-items-center flex-wrap">
-        <h2 class="d-flex align-items-center">Project-wise Time on Each Task</h2>
+    <div class="card h-100 dash-card" style="min-height: 290px">
+      <div class="dash-card-header">
+        <h2 class="dash-card-title">Project-wise Time on Each Task</h2>
       </div>
       @if(dayWorkStatusByUser?.length > 0) {
         @for(projectTask of dayWorkStatusByUser; track projectTask; let i = $index) {
@@ -263,7 +263,7 @@
         }
         }
       } @else {
-      <div class="d-flex align-items-center justify-content-center h-100">
+      <div class="d-flex align-items-center justify-content-center h-100 dash-empty">
         <p class="text-muted">No task data available for this date</p>
       </div>
       }
@@ -272,9 +272,9 @@
 
   <!--Productivity-->
   <div class="col-md-3 mb-4">
-    <div class="card h-100 p-2">
-      <div class="d-flex justify-content-between align-items-center flex-wrap">
-        <h2 class="d-flex align-items-center">Productivity</h2>
+    <div class="card h-100 dash-card">
+      <div class="dash-card-header">
+        <h2 class="dash-card-title">Productivity</h2>
       </div>
       @if(hasChartData(productivityData)) {
       <div class="w-100 mx-auto">
@@ -292,7 +292,7 @@
         </div>
       </div>
       } @else {
-      <div class="d-flex align-items-center justify-content-center h-100">
+      <div class="d-flex align-items-center justify-content-center h-100 dash-empty">
         <p class="text-muted">No productivity data available for this date</p>
       </div>
       }
@@ -301,9 +301,9 @@
 
   <!--Task Summary-->
   <div class="col-md-3 mb-4">
-    <div class="card h-100 p-2">
-      <div class="d-flex justify-content-between align-items-center flex-wrap">
-        <h2 class="d-flex align-items-center">Task Summary</h2>
+    <div class="card h-100 dash-card">
+      <div class="dash-card-header">
+        <h2 class="dash-card-title">Task Summary</h2>
       </div>
       @if(hasChartData(taskSummary)) {
       <div class="w-100">
@@ -322,7 +322,7 @@
         </div>
       </div>
       } @else {
-      <div class="d-flex align-items-center justify-content-center h-100">
+      <div class="d-flex align-items-center justify-content-center h-100 dash-empty">
         <p class="text-muted">No task data available</p>
       </div>
       }

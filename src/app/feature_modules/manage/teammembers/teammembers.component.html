@@ -1,17 +1,20 @@
-<div class="row mt-4">
-  <div class="col-md-4">
-    <p id="example-radio-group-label" class="contentHeading">Select Manager</p>
+<div class="row g-3 mt-1">
+  <div class="col-md-6 col-xl-4">
+    <div class="hrm-card h-100">
+    <p id="example-radio-group-label" class="hrm-card-title team-title">Select Manager</p>
     <mat-radio-group color="primary" id="member" name="member"
       class="managers" [ngModel]="selectedManager ">
       <mat-radio-button color="primary" class="manager"
         *ngFor="let user of teamOfUsers" (click)="Selectmanager(user)" [value]="user">
         {{ user.firstName | titlecase }} {{ user.lastName | titlecase}}
       </mat-radio-button>
-    </mat-radio-group><br>
+    </mat-radio-group>
+    </div>
   </div>
-  <div class="col-md-4">
+  <div class="col-md-6 col-xl-4">
+    <div class="hrm-card h-100">
     <ul class="users" type="none">
-      <p class="contentHeading">Select Members</p>
+      <p class="hrm-card-title team-title">Select Members</p>
       <div class="members">
         <li *ngFor="let user of teamOfUsers">
           <label [class.selected]="user === selectedUser">
@@ -23,5 +26,6 @@
         </li>
       </div>
     </ul>
+    </div>
   </div>
 </div>

@@ -3,7 +3,7 @@
         {{ "leave.addButton" | translate }}
     </button>
 </div>
-<div class="d-block d-md-none mt-2">
+<div class="d-flex justify-content-end d-md-none mb-2">
     <button mat-flat-button class="end-0" color="primary" (click)="isEdit = false; open(addModal)">
         {{ "leave.addButton" | translate }}
     </button>
@@ -90,7 +90,7 @@
                     </mat-form-field>
                 </div>
                 <div class="form-group col-12 my-2">
-                    <label>{{ "leave.canEmployeeApply" | translate }}
+                    <label class="form-label">{{ "leave.canEmployeeApply" | translate }}
                         <span class="text-danger">*</span></label>
                     <div class="d-flex">
                         <mat-radio-group formControlName="canEmployeeApply">
@@ -112,7 +112,7 @@
                     </div>
                 </div>
                 <div class="form-group col-12 my-2">
-                    <label>{{ "leave.halfDayOption" | translate }}
+                    <label class="form-label">{{ "leave.halfDayOption" | translate }}
                         <span class="text-danger">*</span></label>
                     <div class="d-flex">
                         <mat-radio-group formControlName="isHalfDayTypeOfLeave">
@@ -147,7 +147,7 @@
 
                 </div>
                 <div class="form-group col-12 my-2">
-                    <label>{{ "leave.displayInPayslips" | translate }}
+                    <label class="form-label">{{ "leave.displayInPayslips" | translate }}
                         <span class="text-danger">*</span></label>
                     <div class="d-flex">
                         <mat-radio-group formControlName="displayLeaveBalanceInPayslip">
@@ -199,7 +199,7 @@
                 </div>
 
                 <div class="form-group col-12 my-2">
-                    <label>{{ "leave.weeklyOffInclusion" | translate }}</label>
+                    <label class="form-label">{{ "leave.weeklyOffInclusion" | translate }}</label>
                     <div class="d-flex">
                         <mat-radio-group formControlName="isWeeklyOffLeavePartOfNumberOfDaysTaken">
                             <mat-radio-button color="primary" [value]="true">{{
@@ -212,7 +212,7 @@
                     </div>
                 </div>
                 <div class="form-group col-12 my-2">
-                    <label>{{ "leave.annualHolidayInclusion" | translate }}</label>
+                    <label class="form-label">{{ "leave.annualHolidayInclusion" | translate }}</label>
                     <div class="d-flex">
                         <mat-radio-group formControlName="isAnnualHolidayLeavePartOfNumberOfDaysTaken">
                             <mat-radio-button color="primary" [value]="true">{{
@@ -225,7 +225,7 @@
                     </div>
                 </div>
                 <div class="form-group col-12 my-2">
-                    <label>{{ "leave.leaveEncashmentRollover" | translate }}</label>
+                    <label class="form-label">{{ "leave.leaveEncashmentRollover" | translate }}</label>
                     <div class="d-flex">
                         <mat-radio-group formControlName="isEligibleForLeaveEncashmentDuringRollover">
                             <mat-radio-button color="primary" [value]="true">{{
@@ -245,7 +245,7 @@
                     </mat-form-field>
                 </div>
                 <div class="form-group col-12 my-2">
-                    <label>{{ "leave.documentRequired" | translate }}</label>
+                    <label class="form-label">{{ "leave.documentRequired" | translate }}</label>
                     <div class="d-flex">
                         <mat-radio-group formControlName="isDocumentRequired">
                             <mat-radio-button color="primary" [value]="true">{{
@@ -258,7 +258,7 @@
                     </div>
                 </div>
                 <div class="form-group col-12 my-2">
-                    <label>{{ "leave.encashmentRecoveryFNF" | translate }}</label>
+                    <label class="form-label">{{ "leave.encashmentRecoveryFNF" | translate }}</label>
                     <div class="d-flex">
                         <mat-radio-group formControlName="isEligibleForEncashmentRecoveryDuringFNF">
                             <mat-radio-button color="primary" [value]="true">{{
@@ -320,7 +320,7 @@
                     </mat-form-field>
                 </div>
                 <div class="form-group col-12 my-2" *ngIf="false">
-                    <label>{{ "leave.roundOffAccrual" | translate }}</label>
+                    <label class="form-label">{{ "leave.roundOffAccrual" | translate }}</label>
                     <div class="d-flex">
                         <mat-radio-group formControlName="isRoundOffLeaveAccrualNearestPointFiveUnit">
                             <mat-radio-button color="primary" [value]="true">{{
@@ -333,7 +333,7 @@
                     </div>
                 </div>
                 <div class="form-group col-12 my-2" *ngIf="false">
-                    <label>{{ "leave.intraCycleLapse" | translate }}</label>
+                    <label class="form-label">{{ "leave.intraCycleLapse" | translate }}</label>
                     <div class="d-flex">
                         <mat-radio-group formControlName="isIntraCycleLapseApplicableForThisCategory">
                             <mat-radio-button color="primary" [value]="true">{{
@@ -393,7 +393,7 @@
                     </mat-form-field>
                 </div>
                 <div class="form-group col-12 my-2">
-                    <label>{{ "leave.isPaidLeave" | translate }}</label>
+                    <label class="form-label">{{ "leave.isPaidLeave" | translate }}</label>
                     <div class="d-flex">
                         <mat-radio-group formControlName="isPaidLeave">
                             <mat-radio-button color="primary" [value]="true">{{
@@ -407,7 +407,7 @@
                 </div>
                 } @if (categoryForm.value.leaveType === 'annual-non-accrual-leave') {
                 <div class="form-group col-12 my-2">
-                    <label>{{ "leave.annualHolidayInclusion" | translate }}</label>
+                    <label class="form-label">{{ "leave.annualHolidayInclusion" | translate }}</label>
                     <div class="d-flex">
                         <mat-radio-group formControlName="isAnnualHolidayLeavePartOfNumberOfDaysTaken">
                             <mat-radio-button color="primary" [value]="true">{{
@@ -420,7 +420,7 @@
                     </div>
                 </div>
                 <div class="form-group col-12 my-2">
-                    <label>{{ "leave.weeklyOffInclusion" | translate }}</label>
+                    <label class="form-label">{{ "leave.weeklyOffInclusion" | translate }}</label>
                     <div class="d-flex">
                         <mat-radio-group formControlName="isWeeklyOffLeavePartOfNumberOfDaysTaken">
                             <mat-radio-button color="primary" [value]="true">{{
@@ -433,7 +433,7 @@
                     </div>
                 </div>
                 <div class="form-group col-12 my-2">
-                    <label>{{ "leave.leaveEncashmentRollover" | translate }}</label>
+                    <label class="form-label">{{ "leave.leaveEncashmentRollover" | translate }}</label>
                     <div class="d-flex">
                         <mat-radio-group formControlName="isEligibleForLeaveEncashmentDuringRollover">
                             <mat-radio-button color="primary" [value]="true">{{
@@ -453,7 +453,7 @@
                     </mat-form-field>
                 </div>
                 <div class="form-group col-12 my-2">
-                    <label>{{ "leave.documentRequired" | translate }}</label>
+                    <label class="form-label">{{ "leave.documentRequired" | translate }}</label>
                     <div class="d-flex">
                         <mat-radio-group formControlName="isDocumentRequired">
                             <mat-radio-button color="primary" [value]="true">{{
@@ -466,7 +466,7 @@
                     </div>
                 </div>
                 <div class="form-group col-12 my-2">
-                    <label>{{ "leave.encashmentRecoveryFNF" | translate }}</label>
+                    <label class="form-label">{{ "leave.encashmentRecoveryFNF" | translate }}</label>
                     <div class="d-flex">
                         <mat-radio-group formControlName="isEligibleForEncashmentRecoveryDuringFNF">
                             <mat-radio-button color="primary" [value]="true">{{
@@ -485,7 +485,7 @@
                     </mat-form-field>
                 </div>
                 <div class="form-group col-12 my-2" *ngIf="false">
-                    <label>{{ "leave.dateRestriction" | translate }}</label>
+                    <label class="form-label">{{ "leave.dateRestriction" | translate }}</label>
                     <div class="d-flex">
                         <mat-radio-group formControlName="isEmployeesAllowedToNegativeLeaveBalance">
                             <mat-radio-button color="primary" [value]="true">{{
@@ -498,7 +498,7 @@
                     </div>
                 </div>
                 <div class="form-group col-12 my-2">
-                    <label>{{ "leave.isPaidLeave" | translate }}</label>
+                    <label class="form-label">{{ "leave.isPaidLeave" | translate }}</label>
                     <div class="d-flex">
                         <mat-radio-group formControlName="isPaidLeave">
                             <mat-radio-button color="primary" [value]="true">{{
@@ -513,8 +513,8 @@
                 }
             </div>
         </div>
-        <div mat-dialog-actions class="d-flex align-items-center justify-content-between">
-            <button mat-flat-button (click)="close();">
+        <div mat-dialog-actions>
+            <button mat-stroked-button (click)="close();">
                 {{ "leave.cancelButton" | translate }}
             </button>
             <button mat-flat-button color="primary" [disabled]="isSubmitting || categoryForm.invalid" type="submit">

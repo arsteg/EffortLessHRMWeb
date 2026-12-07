@@ -1,23 +1,358 @@
-// Shared visual vocabulary. Brand artwork retains the original orange and green.
-:root {
-  --hrm-brand: #e47112;
-  --hrm-action: #ad4c08;
-  --hrm-action-hover: #873b06;
-  --hrm-accent: #487c17;
-  --hrm-canvas: #f6f7f9;
+// =============================================================================
+// EffortlessHRM design tokens
+// -----------------------------------------------------------------------------
+// Single source of truth for colour, type, spacing, shape, elevation and motion.
+// Every component style must read from the semantic tokens below (--hrm-*).
+// Never hard-code a colour in a component stylesheet: pick the semantic token
+// that describes the role (surface, text, border, action, status ...). Both the
+// light and the dark theme are defined here, so a token-only stylesheet is
+// automatically theme-aware.
+//
+// Identity: "Ember & Ink" — a warm ember orange (from the EffortlessHRM mark)
+// used sparingly for actions and wayfinding, on calm, slightly cool ink neutrals.
+// =============================================================================
+
+// ---- Theme-independent primitives -------------------------------------------
+@mixin primitives {
+  // Ember (brand) scale
+  --hrm-ember-50: #fff5ee;
+  --hrm-ember-100: #ffe8d9;
+  --hrm-ember-200: #ffd0b0;
+  --hrm-ember-300: #ffb07c;
+  --hrm-ember-400: #fb8c46;
+  --hrm-ember-500: #f26f1d;
+  --hrm-ember-600: #d9560e;
+  --hrm-ember-700: #c24a0c;
+  --hrm-ember-800: #a53e0a;
+  --hrm-ember-900: #7a2f0a;
+
+  // Ink (neutral) scale
+  --hrm-ink-0: #ffffff;
+  --hrm-ink-25: #fafbfc;
+  --hrm-ink-50: #f5f6f8;
+  --hrm-ink-100: #eceef2;
+  --hrm-ink-200: #e1e4ea;
+  --hrm-ink-300: #c9cfd8;
+  --hrm-ink-400: #9aa3b1;
+  --hrm-ink-500: #6c7686;
+  --hrm-ink-600: #4e5868;
+  --hrm-ink-700: #39424f;
+  --hrm-ink-800: #252c37;
+  --hrm-ink-900: #161b23;
+  --hrm-ink-950: #0e1218;
+
+  // Typography
+  --hrm-font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --hrm-font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --hrm-font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace;
+
+  --hrm-text-2xs: 11px;
+  --hrm-text-xs: 12px;
+  --hrm-text-sm: 13px;
+  --hrm-text-base: 14px;
+  --hrm-text-md: 15px;
+  --hrm-text-lg: 17px;
+  --hrm-text-xl: 20px;
+  --hrm-text-2xl: 24px;
+  --hrm-text-3xl: 30px;
+
+  --hrm-weight-regular: 400;
+  --hrm-weight-medium: 500;
+  --hrm-weight-semibold: 600;
+  --hrm-weight-bold: 700;
+
+  // Spacing (4px base)
+  --hrm-space-1: 4px;
+  --hrm-space-2: 8px;
+  --hrm-space-3: 12px;
+  --hrm-space-4: 16px;
+  --hrm-space-5: 20px;
+  --hrm-space-6: 24px;
+  --hrm-space-8: 32px;
+  --hrm-space-10: 40px;
+  --hrm-space-12: 48px;
+  --hrm-space-16: 64px;
+
+  // Shape
+  --hrm-radius-xs: 4px;
+  --hrm-radius-sm: 6px;
+  --hrm-radius-md: 8px;
+  --hrm-radius-lg: 12px;
+  --hrm-radius-xl: 16px;
+  --hrm-radius-pill: 999px;
+  --hrm-radius: var(--hrm-radius-lg);
+  --hrm-control-radius: var(--hrm-radius-md);
+
+  // Sizing
+  --hrm-control-height: 40px;
+  --hrm-control-height-sm: 32px;
+  --hrm-header-height: 60px;
+  --hrm-sidebar-width: 256px;
+  --hrm-sidebar-rail: 68px;
+  --hrm-content-max: 1680px;
+
+  // Motion
+  --hrm-motion-fast: 100ms;
+  --hrm-motion: 150ms;
+  --hrm-motion-slow: 240ms;
+  --hrm-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  // Legacy size scale (kept: referenced by existing component styles)
+  --size-2: 2px;
+  --size-4: 4px;
+  --size-6: 6px;
+  --size-8: 8px;
+  --size-10: 10px;
+  --size-12: 12px;
+  --size-14: 14px;
+  --size-16: 16px;
+  --size-18: 18px;
+  --size-20: 20px;
+  --size-22: 22px;
+  --size-24: 24px;
+  --size-28: 28px;
+  --size-32: 32px;
+  --size-36: 36px;
+  --size-40: 40px;
+  --size-42: 42px;
+  --size-48: 48px;
+  --size-56: 56px;
+  --size-64: 64px;
+}
+
+// ---- Light theme ------------------------------------------------------------
+@mixin light-tokens {
+  // Surfaces
+  --hrm-canvas: #f5f6f8;
   --hrm-surface: #ffffff;
-  --hrm-text: #253343;
-  --hrm-muted: #596778;
-  --hrm-border: #dce2e8;
-  --hrm-control-border: #8995a3;
-  --hrm-success: #176b4b;
-  --hrm-warning: #855309;
-  --hrm-danger: #b42332;
-  --hrm-info: #245c91;
-  --hrm-radius: 10px;
-  --hrm-control-radius: 6px;
-  --hrm-shadow: 0 2px 6px rgb(25 42 60 / 4%);
-  --hrm-overlay-shadow: 0 12px 40px rgb(25 42 60 / 14%);
-  --hrm-focus: #245c91;
-  --hrm-motion: 140ms;
+  --hrm-surface-subtle: #fafbfc;
+  --hrm-surface-sunken: #f1f3f6;
+  --hrm-surface-raised: #ffffff;
+  --hrm-surface-hover: #f3f5f8;
+  --hrm-surface-selected: #fff5ee;
+  --hrm-surface-inverse: #161b23;
+  --hrm-backdrop: rgb(14 18 24 / 48%);
+
+  // Text
+  --hrm-text: #1b222c;
+  --hrm-text-secondary: #4e5868;
+  --hrm-muted: #667080;
+  --hrm-text-disabled: #9aa3b1;
+  --hrm-text-inverse: #ffffff;
+  --hrm-link: #b8450b;
+
+  // Lines
+  --hrm-border: #e3e6eb;
+  --hrm-border-strong: #cdd2da;
+  --hrm-control-border: #8e98a6;
+  --hrm-divider: #eceef2;
+
+  // Brand and action
+  --hrm-brand: #f26f1d;
+  --hrm-action: #c24a0c;
+  --hrm-action-hover: #a53e0a;
+  --hrm-action-active: #8c3408;
+  --hrm-on-action: #ffffff;
+  --hrm-action-soft: #fff1e7;
+  --hrm-action-soft-hover: #ffe4d1;
+  --hrm-action-border: #ffcba6;
+  --hrm-action-text: #b8450b;
+
+  // Secondary accent (teal) for supporting highlights and data
+  --hrm-secondary: #0e7c76;
+  --hrm-secondary-soft: #e6f7f5;
+  --hrm-secondary-border: #a9e3dd;
+
+  // Status
+  --hrm-success: #177245;
+  --hrm-success-solid: #1f9d55;
+  --hrm-success-bg: #ecfdf3;
+  --hrm-success-border: #b4ecca;
+  --hrm-warning: #a15c07;
+  --hrm-warning-solid: #e08a00;
+  --hrm-warning-bg: #fff8e6;
+  --hrm-warning-border: #fbdf9c;
+  --hrm-danger: #b42318;
+  --hrm-danger-solid: #d92d20;
+  --hrm-danger-bg: #fef3f2;
+  --hrm-danger-border: #fecdca;
+  --hrm-info: #1b5fc9;
+  --hrm-info-solid: #2e7de9;
+  --hrm-info-bg: #eff6ff;
+  --hrm-info-border: #bcd9fb;
+  --hrm-pending: #5b3fc4;
+  --hrm-pending-solid: #7556e0;
+  --hrm-pending-bg: #f4f2ff;
+  --hrm-pending-border: #d8d2fb;
+  --hrm-neutral: #4e5868;
+  --hrm-neutral-bg: #f1f3f6;
+  --hrm-neutral-border: #dde1e7;
+
+  // Focus
+  --hrm-focus: #c24a0c;
+  --hrm-focus-ring: 0 0 0 3px rgb(242 111 29 / 28%);
+
+  // Elevation
+  --hrm-shadow-xs: 0 1px 2px rgb(22 27 35 / 5%);
+  --hrm-shadow-sm: 0 1px 2px rgb(22 27 35 / 4%), 0 1px 3px rgb(22 27 35 / 6%);
+  --hrm-shadow: var(--hrm-shadow-xs);
+  --hrm-shadow-md: 0 2px 4px -1px rgb(22 27 35 / 5%), 0 6px 14px -2px rgb(22 27 35 / 8%);
+  --hrm-shadow-lg: 0 8px 16px -4px rgb(22 27 35 / 8%), 0 20px 40px -8px rgb(22 27 35 / 12%);
+  --hrm-overlay-shadow: 0 4px 10px -2px rgb(22 27 35 / 8%), 0 18px 44px -8px rgb(22 27 35 / 18%);
+
+  // Data visualisation (categorical, colour-blind considerate ordering)
+  --hrm-chart-1: #e8651a;
+  --hrm-chart-2: #0e8f88;
+  --hrm-chart-3: #4c6ef5;
+  --hrm-chart-4: #b5489c;
+  --hrm-chart-5: #d4a017;
+  --hrm-chart-6: #5d8a2c;
+  --hrm-chart-7: #7d5fd6;
+  --hrm-chart-8: #6c7686;
+  --hrm-chart-grid: #e3e6eb;
+
+  // Shell
+  --hrm-sidebar-bg: #ffffff;
+  --hrm-header-bg: rgb(255 255 255 / 86%);
+  --hrm-scrollbar-thumb: #cdd2da;
+  --hrm-scrollbar-thumb-hover: #9aa3b1;
+  --hrm-skeleton-base: #eceef2;
+  --hrm-skeleton-shine: #f7f8fa;
+}
+
+// ---- Dark theme -------------------------------------------------------------
+@mixin dark-tokens {
+  --hrm-canvas: #0f1217;
+  --hrm-surface: #171b22;
+  --hrm-surface-subtle: #1b2028;
+  --hrm-surface-sunken: #12161c;
+  --hrm-surface-raised: #1f242d;
+  --hrm-surface-hover: #212731;
+  --hrm-surface-selected: #2c2019;
+  --hrm-surface-inverse: #eceef2;
+  --hrm-backdrop: rgb(4 6 9 / 66%);
+
+  --hrm-text: #e8ebef;
+  --hrm-text-secondary: #b6bdc8;
+  --hrm-muted: #929ba9;
+  --hrm-text-disabled: #5f6876;
+  --hrm-text-inverse: #161b23;
+  --hrm-link: #ff9d5c;
+
+  --hrm-border: #29303a;
+  --hrm-border-strong: #3a4350;
+  --hrm-control-border: #5d6776;
+  --hrm-divider: #232932;
+
+  --hrm-brand: #f97b2c;
+  --hrm-action: #f58436;
+  --hrm-action-hover: #ff9a52;
+  --hrm-action-active: #ffad70;
+  --hrm-on-action: #1f1005;
+  --hrm-action-soft: #2e2118;
+  --hrm-action-soft-hover: #3a281b;
+  --hrm-action-border: #6b3d1c;
+  --hrm-action-text: #ff9d5c;
+
+  --hrm-secondary: #4fd1c5;
+  --hrm-secondary-soft: #12302e;
+  --hrm-secondary-border: #1f514d;
+
+  --hrm-success: #5fd394;
+  --hrm-success-solid: #2fb26a;
+  --hrm-success-bg: #12291d;
+  --hrm-success-border: #1f4a33;
+  --hrm-warning: #f2b84b;
+  --hrm-warning-solid: #e39a17;
+  --hrm-warning-bg: #2c230f;
+  --hrm-warning-border: #55431a;
+  --hrm-danger: #ff8a7d;
+  --hrm-danger-solid: #ef5545;
+  --hrm-danger-bg: #311917;
+  --hrm-danger-border: #5c2a25;
+  --hrm-info: #7fb4ff;
+  --hrm-info-solid: #4a90f0;
+  --hrm-info-bg: #14233a;
+  --hrm-info-border: #254269;
+  --hrm-pending: #b3a2ff;
+  --hrm-pending-solid: #8a72ec;
+  --hrm-pending-bg: #211d3a;
+  --hrm-pending-border: #3b3368;
+  --hrm-neutral: #b6bdc8;
+  --hrm-neutral-bg: #222832;
+  --hrm-neutral-border: #343c48;
+
+  --hrm-focus: #ff9d5c;
+  --hrm-focus-ring: 0 0 0 3px rgb(249 123 44 / 38%);
+
+  --hrm-shadow-xs: 0 1px 2px rgb(0 0 0 / 30%);
+  --hrm-shadow-sm: 0 1px 2px rgb(0 0 0 / 30%), 0 1px 3px rgb(0 0 0 / 28%);
+  --hrm-shadow: var(--hrm-shadow-xs);
+  --hrm-shadow-md: 0 2px 4px -1px rgb(0 0 0 / 34%), 0 6px 14px -2px rgb(0 0 0 / 40%);
+  --hrm-shadow-lg: 0 8px 16px -4px rgb(0 0 0 / 40%), 0 20px 40px -8px rgb(0 0 0 / 50%);
+  --hrm-overlay-shadow: 0 0 0 1px rgb(255 255 255 / 4%), 0 18px 44px -8px rgb(0 0 0 / 66%);
+
+  --hrm-chart-1: #f58436;
+  --hrm-chart-2: #3fc5ba;
+  --hrm-chart-3: #7c95ff;
+  --hrm-chart-4: #d977c2;
+  --hrm-chart-5: #e6bd45;
+  --hrm-chart-6: #8fbf55;
+  --hrm-chart-7: #a48cf0;
+  --hrm-chart-8: #929ba9;
+  --hrm-chart-grid: #29303a;
+
+  --hrm-sidebar-bg: #13171d;
+  --hrm-header-bg: rgb(19 23 29 / 84%);
+  --hrm-scrollbar-thumb: #3a4350;
+  --hrm-scrollbar-thumb-hover: #5d6776;
+  --hrm-skeleton-base: #212731;
+  --hrm-skeleton-shine: #2a313c;
+}
+
+// ---- Legacy aliases ---------------------------------------------------------
+// Older component styles reference these names. They resolve to the semantic
+// tokens above so that existing screens follow the design system and the
+// active theme without each one being rewritten.
+@mixin legacy-aliases {
+  --white: #ffffff;
+  --black: #000000;
+  --orange-10: var(--hrm-action-soft);
+  --orange-20: var(--hrm-action-border);
+  --orange-30: var(--hrm-ember-300);
+  --orange-40: var(--hrm-ember-400);
+  --orange-50: var(--hrm-ember-500);
+  --orange-60: var(--hrm-action);
+  --orange-70: var(--hrm-action-hover);
+  --grey: var(--hrm-text);
+  --light-grey: var(--hrm-muted);
+  --neutral-grey: var(--hrm-surface-sunken);
+  --bg-grey: var(--hrm-surface-subtle);
+  --red: var(--hrm-danger-solid);
+  --light-red: var(--hrm-danger-bg);
+  --green: var(--hrm-success-solid);
+  --light-green: var(--hrm-success-bg);
+  --primary: var(--hrm-action);
+  --card-border: var(--hrm-border);
+  --hrm-accent: var(--hrm-action);
+}
+
+:root {
+  @include primitives;
+  @include light-tokens;
+  @include legacy-aliases;
+  color-scheme: light;
+}
+
+html[data-theme='dark'] {
+  @include dark-tokens;
+  color-scheme: dark;
+}
+
+// Surfaces that must always render in the light theme: printable or exported
+// documents (payslips, letters) and anything captured to PDF or image.
+.hrm-force-light {
+  @include light-tokens;
+  color-scheme: light;
+  color: var(--hrm-text);
 }

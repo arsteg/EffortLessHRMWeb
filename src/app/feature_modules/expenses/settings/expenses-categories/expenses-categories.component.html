@@ -55,7 +55,7 @@
             </mat-form-field>
 
             <div class="w-100 mt-2">
-                <div class="d-flex align-items-center">
+                <div class="field-header">
                     <label>{{'expenses.add_fields_label' | translate}}</label>
                     <button mat-stroked-button color="primary" type="button" (click)="addField()">{{'expenses.add' |
                         translate}}</button>
@@ -65,7 +65,7 @@
                     <div class="categoryField"
                         *ngFor="let fieldGroup of addCategoryForm.get('fields')['controls']; let i = index">
                         <ng-container [formGroupName]="i">
-                            <div class="d-flex gap-2">
+                            <div class="field-row">
                                 <mat-form-field class="compact-density">
                                     <mat-label>{{'expenses.field_name' | translate}}</mat-label>
                                     <input matInput formControlName="fieldName" required placeholder="Enter Field Name">
@@ -105,7 +105,7 @@
                             }
                             }
 
-                            <div
+                            <div class="field-options"
                                 *ngIf="getFieldType(i) === 'Dropdown' || fieldGroup.get('fieldType').value === 'Dropdown'">
                                 <div>
                                     <div class="mb-2">
@@ -158,7 +158,7 @@
                 </div>
             </div>
 
-            <div class="mt-2">
+            <div class="choice-row">
                 <mat-label>
                     {{'expenses.is_mandatory' | translate}}
                     <span class="text-danger">*</span>
@@ -170,9 +170,9 @@
             </div>
         </div>
 
-        <div mat-dialog-actions class="d-flex align-items-center justify-content-between">
+        <div mat-dialog-actions>
             <div>
-                <button mat-flat-button type="button" (click)="onCancel()">{{'expenses.cancel' | translate}}</button>
+                <button mat-stroked-button type="button" (click)="onCancel()">{{'expenses.cancel' | translate}}</button>
                 <!-- <button mat-stroked-button type="button" (click)="onCancel()">{{'expenses.reset' | translate}}</button> -->
             </div>
             <button mat-flat-button color="primary" type="submit" [disabled]="isSubmitted">

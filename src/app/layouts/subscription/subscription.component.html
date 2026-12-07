@@ -1,19 +1,19 @@
-<header id="header" class="header container-fluid">
-    <div class="d-flex justify-content-between align-items-center">
-        <div class="">
-            <img src="assets/logo/expanded-logo.svg" alt="effortlessHRM" height="70">
+<header id="header" class="header sub-header">
+    <div class="sub-header-inner">
+        <div class="sub-header-brand">
+            <img class="sub-header-logo" src="assets/logo/expanded-logo.svg" alt="effortlessHRM" height="70">
         </div>
-        <div>
+        <div class="sub-header-actions">
             <button
                 *ngIf="isTrialMode"
                 mat-stroked-button
                 color="primary"
                 (click)="skipToHome()">
                 Skip to Home
-                <mat-icon>arrow_forward</mat-icon>
+                <mat-icon iconPositionEnd>arrow_forward</mat-icon>
             </button>
-            <button mat-flat-button (click)="logout()">
-                Logout <mat-icon>logout</mat-icon>
+            <button mat-button (click)="logout()">
+                Logout <mat-icon iconPositionEnd>logout</mat-icon>
             </button>
         </div>
     </div>

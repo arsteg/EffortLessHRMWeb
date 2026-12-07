@@ -1,8 +1,8 @@
 <div class="d-flex align-items-center justify-content-between">
-  <h1 mat-dialog-title>
+  <h1 mat-dialog-title class="mb-0">
     {{ 'helpdesk.update_ticket' | translate }}
   </h1>
-  <button mat-icon-button mat-dialog-close="" class="me-4" aria-label="Close dialog">
+  <button mat-icon-button mat-dialog-close="" class="me-3" aria-label="Close dialog">
     <mat-icon>close</mat-icon>
   </button>
 </div>
@@ -10,8 +10,8 @@
   <mat-dialog-content>
     <form #updateForm="ngForm" (ngSubmit)="onSubmit(updateForm)">
       <div class="row m-0">
-        <div class="form-group col-12 mb-3">
-          <mat-form-field class="w-100">
+        <div class="form-group col-12 pt-2">
+          <mat-form-field appearance="outline" class="w-100">
             <mat-label>{{ 'helpdesk.status_label' | translate }}</mat-label>
             <mat-select [(ngModel)]="status" #statusModel="ngModel" name="status" required>
               <mat-option value="" disabled>{{ 'helpdesk.status_placeholder' | translate }}</mat-option>
@@ -25,7 +25,7 @@
             </mat-error>
           </mat-form-field>
 
-          <mat-form-field style="width: 100%;">
+          <mat-form-field appearance="outline" class="w-100">
             <mat-label>{{ 'helpdesk.remark_label' | translate }}</mat-label>
             <textarea matInput [(ngModel)]="remark" #remarkModel="ngModel" maxlength="2000" minlength="1" name="remark" required></textarea>
              <mat-error *ngIf="remarkModel.invalid && (remarkModel.touched || updateForm.submitted)">
@@ -42,8 +42,8 @@
     </form>
   </mat-dialog-content>
 
-  <div mat-dialog-actions class="d-flex align-items-center justify-content-between">
-    <button mat-flat-button (click)="onCancel()">{{ 'helpdesk.cancel' | translate }}</button>
+  <div mat-dialog-actions class="d-flex align-items-center justify-content-end gap-2">
+    <button mat-stroked-button (click)="onCancel()">{{ 'helpdesk.cancel' | translate }}</button>
     <button type="submit" color="primary" mat-flat-button (click)="updateForm.ngSubmit.emit()">{{ 'helpdesk.submit_request' | translate }}</button>
   </div>
 </div>

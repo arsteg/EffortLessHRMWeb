@@ -1,10 +1,5 @@
-:host ::ng-deep .pagination .ngx-pagination .current {
-  background: #76bc21 !important;
-  border: transparent !important;
-  border-radius: 20px !important;
-}
-
 .formTable {
-  min-height: 0px !important;
-  padding: 2px !important;
+  min-width: 110px;
+  min-height: 32px !important;
+  padding: 4px 8px !important;
 }

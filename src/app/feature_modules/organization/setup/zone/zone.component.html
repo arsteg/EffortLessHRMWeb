@@ -1,5 +1,5 @@
 <div class="position-relative">
-    <div class="position-absolute end-0">
+    <div class="position-absolute end-0 z-1">
         <button mat-flat-button color="primary" (click)="isEdit=false; open(addModal)">Add New</button>
     </div>
 </div>
@@ -18,19 +18,19 @@
 
 
 <ng-template #addModal let-modal>
-  <div class="d-flex align-items-center justify-content-between">
+  <div class="d-flex align-items-start justify-content-between gap-2">
     <h1 mat-dialog-title>
       {{ (isEdit ? 'organization.zone.update' : 'organization.zone.add') | translate }}
       {{ 'organization.zone.zonetitle' | translate }}
     </h1>
-    <button mat-icon-button mat-dialog-close="onClose();" class="me-4" aria-label="Close dialog">
+    <button mat-icon-button mat-dialog-close="onClose();" class="mt-3 me-3 flex-shrink-0" aria-label="Close dialog">
       <mat-icon>close</mat-icon>
     </button>
   </div>
 
   <form [formGroup]="zoneForm" (ngSubmit)="onSubmission()">
     <div mat-dialog-content>
-      <div class="row m-0">
+      <div class="row gx-3 gy-1">
         <div class="form-group col-md-6">
           <mat-form-field class="w-100">
             <mat-label>{{ 'organization.zone.form.start_date' | translate }}</mat-label>
@@ -95,8 +95,8 @@
       </div>
     </div>
 
-    <div mat-dialog-actions class="d-flex align-items-center justify-content-between">
-      <button mat-flat-button mat-dialog-close="onClose();">
+    <div mat-dialog-actions>
+      <button mat-stroked-button mat-dialog-close="onClose();">
         {{ 'organization.zone.cancel' | translate }}
       </button>
       <button mat-flat-button color="primary" type="submit" [disabled]="isSubmitting || zoneForm.invalid">

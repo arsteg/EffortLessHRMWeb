@@ -1,20 +1,21 @@
 <div class="mainContent pt-2">
-    <div class="container">
-        <div class="py-2 px-0 bg-white tableContainer">
+    <div class="container-fluid px-0">
+        <div class="tableContainer">
 
-            <div class="d-flex justify-content-between align-items-center mb-2 px-3">
-                <div class="d-flex align-items-center">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 p-3 border-bottom">
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <div class="position-relative">
                     <span class="bi bi-search searchIcon"></span>
 
                     <input class="form-control search" type="text" placeholder="Search..." [(ngModel)]="searchText"
-                        name="searchText" aria-label="default input example">
+                        name="searchText" aria-label="Search">
+                    </div>
 
                     <button mat-flat-button (click)="changeMode = 'Add'; isEdit= false; open(addModal); "
-                        class="addBtn rounded-pill mx-3">Add
+                        color="primary">Add
                         Template</button>
 
-                    <button class="submenuTab active  rounded-pill" (click)="exportToCsv()"> <i
-                            class="bi bi-download downloadBtn pe-2"></i>
+                    <button mat-stroked-button (click)="exportToCsv()"><mat-icon>download</mat-icon>
                         Download</button>
 
                 </div>
@@ -25,39 +26,39 @@
                 </app-pagination>
             </div>
             <div class="table-responsive">
-            <table class="px-4">
+            <table class="table table-hover align-middle">
                 <thead>
                     <tr>
-                        <th class="ps-2" [appSort]="onDutyTemplate" data-name="name"
+                        <th class="od-sortable" [appSort]="onDutyTemplate" data-name="name"
                             (click)="sortOrder = (sortOrder === 'asc' ? 'desc' : 'asc')">Template Name
                             <i
                                 [class]="sortOrder === 'asc' ? 'bi bi-arrow-up sort-asc' : 'bi bi-arrow-down sort-desc'"></i>
                         </th>
-                        <th [appSort]="onDutyTemplate" data-name="_id"
+                        <th class="od-sortable" [appSort]="onDutyTemplate" data-name="_id"
                             (click)="sortOrder = (sortOrder === 'asc' ? 'desc' : 'asc')">Number of Employees Covered
                             <i
                                 [class]="sortOrder === 'asc' ? 'bi bi-arrow-up sort-asc' : 'bi bi-arrow-down sort-desc'"></i>
                         </th>
-                        <th scope="col" class="text-center">Actions</th>
+                        <th scope="col" class="text-end">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr *ngFor="let template of onDutyTemplate| search: searchText">
                         <td>{{template?.name}}</td>
                         <td>{{ templateAssignmentCount[template._id] || 0 }}</td>
-                        <td class="text-center">
-                            <button class="actions" mat-mini-fab matTooltip="Edit" matTooltipPosition="before" (click)="changeMode=='Update';
+                        <td class="text-end text-nowrap">
+                            <button mat-icon-button matTooltip="Edit" matTooltipPosition="before" (click)="changeMode=='Update';
                                 open(addModal);
                                 isEdit= true;
                                 changeMode = 'Update';
                                 selectedTemplate=template;
-                                setFormValues()" aria-label="Example icon button with a menu icon">
-                                <i class="bi bi-pencil-fill"></i>
+                                setFormValues()" aria-label="Edit">
+                                <mat-icon>edit</mat-icon>
                             </button>
 
-                            <button class="actions ms-2" mat-mini-fab title="Delete"
-                                aria-label="Example icon button with a menu icon" (click)="deleteDialog(template._id)">
-                                <i class="bi bi-trash"></i>
+                            <button mat-icon-button color="warn" title="Delete"
+                                aria-label="Delete" (click)="deleteDialog(template._id)">
+                                <mat-icon>delete</mat-icon>
                             </button>
                         </td>
 
@@ -70,31 +71,28 @@
 </div>
 
 <ng-template #addModal let-modal>
-    <div class="modal-header border-bottom mb-2 pt-0 d-flex justify-content-between">
-        <div>
-            <h1 class="modal-title text-muted mb-0">{{isEdit == true ? 'Update': 'Add'}} OnDuty Template
-            </h1>
-        </div>
-        <div class=""><button type="button" data-bs-dismiss="modal" class="btn-close text-end"
+    <div class="modal-header">
+        <h1 class="modal-title">{{isEdit == true ? 'Update': 'Add'}} OnDuty Template
+        </h1>
+        <button type="button" data-bs-dismiss="modal" class="btn-close" aria-label="Close"
                 (click)="closeModal()"></button>
-        </div>
     </div>
 
-    <form action="" [formGroup]="onDutyTempForm" (ngSubmit)="onSubmission()">
+    <form class="modal-body" action="" [formGroup]="onDutyTempForm" (ngSubmit)="onSubmission()">
 
         <div class="form-group">
-            <label for="">Template Name <span class="text-danger">*</span></label>
+            <label class="form-label" for="">Template Name <span class="text-danger small">*</span></label>
             <input type="text" formControlName="name" class="form-control">
             <div *ngIf="onDutyTempForm.get('name').touched && onDutyTempForm.get('name').hasError('required')"
-                class="text-danger">
+                class="text-danger small">
                 Template Name is required.
             </div>
         </div>
 
-        <div class="form-group my-2">
-            <label for="">Is comment mandatory for submission of an On duty request? <span
-                    class="text-danger">*</span></label>
-            <div class="d-flex">
+        <div class="form-group mt-3">
+            <label class="form-label" for="">Is comment mandatory for submission of an On duty request? <span
+                    class="text-danger small">*</span></label>
+            <div class="d-flex flex-wrap">
                 <div class="form-check">
                     <input class="form-check-input" type="radio" formControlName="isCommentMandatory"
                         id="isCommentMandatory-Yes" required [value]="true">
@@ -111,16 +109,16 @@
                 </div>
             </div>
             <div *ngIf="onDutyTempForm.get('isCommentMandatory').touched && onDutyTempForm.get('isCommentMandatory').hasError('required')"
-                class="text-danger">
+                class="text-danger small">
                 Please select any one Option!
             </div>
 
         </div>
 
-        <div class="form-group my-2">
-            <label for="">Can Employee submit On duty request for multiple days? <span
-                    class="text-danger">*</span></label>
-            <div class="d-flex">
+        <div class="form-group mt-3">
+            <label class="form-label" for="">Can Employee submit On duty request for multiple days? <span
+                    class="text-danger small">*</span></label>
+            <div class="d-flex flex-wrap">
                 <div class="form-check">
                     <input class="form-check-input" type="radio" formControlName="canSubmitForMultipleDays"
                         id="canSubmitForMultipleDays-Yes" required [value]="true">
@@ -137,14 +135,14 @@
                 </div>
             </div>
             <div *ngIf="onDutyTempForm.get('canSubmitForMultipleDays').touched && onDutyTempForm.get('canSubmitForMultipleDays').hasError('required')"
-                class="text-danger">
+                class="text-danger small">
                 Please select any one Option!
             </div>
         </div>
 
-        <div class="form-group my-2">
-            <label for="">Level of Approvals? <span class="text-danger">*</span></label>
-            <div class="d-flex">
+        <div class="form-group mt-3">
+            <label class="form-label" for="">Level of Approvals? <span class="text-danger small">*</span></label>
+            <div class="d-flex flex-wrap">
                 <div class="form-check">
                     <input class="form-check-input" type="radio" formControlName="ApprovalLevel" id="ApprovalLevel-Yes"
                         required value="1">
@@ -161,16 +159,16 @@
                 </div>
             </div>
             <div *ngIf="onDutyTempForm.get('ApprovalLevel').touched && onDutyTempForm.get('ApprovalLevel').hasError('required')"
-                class="text-danger">
+                class="text-danger small">
                 Selection of Approval level is Required!
             </div>
         </div>
 
         <div
             *ngIf="onDutyTempForm.get('ApprovalLevel').value == '1' || onDutyTempForm.get('ApprovalLevel').value == '2'">
-            <div class="form-group my-2">
-                <label for="">Are first level approver comments mandatory for approval?</label>
-                <div class="d-flex">
+            <div class="form-group mt-3">
+                <label class="form-label" for="">Are first level approver comments mandatory for approval?</label>
+                <div class="d-flex flex-wrap">
                     <div class="form-check">
                         <input class="form-check-input" type="radio"
                             formControlName="FirstApproverCommentsMandatoryforApproval"
@@ -191,9 +189,9 @@
                 </div>
             </div>
 
-            <div class="form-group">
-                <label for="">Are first level approver comments mandatory for rejection?</label>
-                <div class="d-flex">
+            <div class="form-group mt-3">
+                <label class="form-label" for="">Are first level approver comments mandatory for rejection?</label>
+                <div class="d-flex flex-wrap">
                     <div class="form-check">
                         <input class="form-check-input" type="radio"
                             formControlName="FirstApproverCommentsMandatoryforRejection"
@@ -217,9 +215,9 @@
         </div>
 
         <div *ngIf="onDutyTempForm.get('ApprovalLevel').value == '2'">
-            <div class="form-group my-2">
-                <label for="">Are second level approver comments mandatory for approval?</label>
-                <div class="d-flex">
+            <div class="form-group mt-3">
+                <label class="form-label" for="">Are second level approver comments mandatory for approval?</label>
+                <div class="d-flex flex-wrap">
                     <div class="form-check">
                         <input class="form-check-input" type="radio"
                             formControlName="SecondApproverCommentsMandatoryforApproval"
@@ -242,9 +240,9 @@
 
             </div>
 
-            <div class="form-group my-2">
-                <label for="">Are second level approver comments mandatory for rejection?</label>
-                <div class="d-flex">
+            <div class="form-group mt-3">
+                <label class="form-label" for="">Are second level approver comments mandatory for rejection?</label>
+                <div class="d-flex flex-wrap">
                     <div class="form-check">
                         <input class="form-check-input" type="radio"
                             formControlName="SecondApproverCommentsMandatoryforRejection"
@@ -269,18 +267,18 @@
 
 
 
-        <div class="form-group my-2">
-            <label for="">Who all can initiate an On duty request?</label>
-            <select name="" id="" formControlName="IntitiateDutyRequestBy">
+        <div class="form-group mt-3">
+            <label class="form-label" for="">Who all can initiate an On duty request?</label>
+            <select name="" id="" class="form-select" formControlName="IntitiateDutyRequestBy">
                 <option value="admin">Admin</option>
                 <option value="employee">Employee</option>
                 <option value="team-supervisor">Team Supervisor</option>
             </select>
         </div>
 
-        <div class="form-group my-2">
-            <label for="">How do you want to select approvers? <span class="text-danger">*</span></label>
-            <div class="d-flex">
+        <div class="form-group mt-3">
+            <label class="form-label" for="">How do you want to select approvers? <span class="text-danger small">*</span></label>
+            <div class="d-flex flex-wrap">
                 <div class="form-check">
                     <input class="form-check-input" formControlName="ApprovarType" type="radio" id="ApprovarType-Yes"
                         required value="template-wise">
@@ -298,17 +296,17 @@
                 </div>
             </div>
             <div *ngIf="onDutyTempForm.get('ApprovarType').touched && onDutyTempForm.get('ApprovarType').hasError('required')"
-                class="text-danger">
+                class="text-danger small">
                 Selection of Approver Type is Required!
             </div>
         </div>
 
-        <div class="row mt-2" *ngIf="onDutyTempForm.get('ApprovarType').value === 'template-wise'">
+        <div class="row g-3 mt-0" *ngIf="onDutyTempForm.get('ApprovarType').value === 'template-wise'">
             <div class="col-md-6">
-                <label for="firstApprovalEmployee">Please select the primary approver for this template <span
-                        class="text-danger">*</span></label>
+                <label class="form-label" for="firstApprovalEmployee">Please select the primary approver for this template <span
+                        class="text-danger small">*</span></label>
                 <select name="" id="firstApprovalEmployee" formControlName="FirstLevelApprovar" required
-                    class="ms-2 form-control">
+                    class="form-select">
                     <option [disabled] value="">Select Primary Approver</option>
                     <option [value]="user?.id" *ngFor="let user of users; let i = index">{{user?.firstName |
                         titlecase}} {{user.lastName | titlecase}}</option>
@@ -316,10 +314,10 @@
                 </select>
             </div>
             <div class="col-md-6" *ngIf="onDutyTempForm.get('ApprovalLevel').value === '2'">
-                <label for="secondApprovalEmployee">Please select the Secondary approver for this template&nbsp;<span
-                        class="text-danger">*</span></label>
+                <label class="form-label" for="secondApprovalEmployee">Please select the Secondary approver for this template&nbsp;<span
+                        class="text-danger small">*</span></label>
                 <select name="" id="secondApprovalEmployee" formControlName="SecondLevelApprovar" required
-                    class="ms-2 form-control">
+                    class="form-select">
                     <option [disabled] value="">Select Secondary Approver</option>
                     <option [value]="user?.id" *ngFor="let user of users; let i = index">{{user?.firstName |
                         titlecase}} {{user.lastName | titlecase}}</option>
@@ -328,9 +326,9 @@
         </div>
 
 
-        <div class="d-flex justify-content-between mt-2">
-            <button type="button" (click)="setFormValues()" mat-flat-button>Cancel</button>
-            <button type="submit" mat-flat-button class="addBtn">{{isEdit == true ? 'Update': 'Add'}}</button>
+        <div class="d-flex flex-wrap justify-content-end gap-2 border-top mt-4 pt-3">
+            <button type="button" (click)="setFormValues()" mat-stroked-button>Cancel</button>
+            <button type="submit" mat-flat-button color="primary">{{isEdit == true ? 'Update': 'Add'}}</button>
         </div>
     </form>
 

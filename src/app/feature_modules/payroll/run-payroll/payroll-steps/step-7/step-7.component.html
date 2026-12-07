@@ -1,6 +1,6 @@
 <div class="">
     <div class="d-flex align-items-center justify-content-between">
-        <div><label>{{selectedPayroll?.month}}-{{selectedPayroll?.year}} | {{'payroll.overtime' | translate}}</label></div>
+        <div class="pb-2"><label class="hrm-card-title">{{selectedPayroll?.month}}-{{selectedPayroll?.year}} | {{'payroll.overtime' | translate}}</label></div>
     </div>
 
     <hrm-table [data]="overtime" [columns]="columns" [showSearch]="true"></hrm-table>

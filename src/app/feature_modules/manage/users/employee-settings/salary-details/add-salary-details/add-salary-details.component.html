@@ -1,17 +1,17 @@
-<div class="p-2">
+<div class="salary-form">
     <form [formGroup]="salaryDetailsForm" (ngSubmit)="onSubmissionSalaryDetails()">
-        <div class="d-flex justify-content-between">
-            <button class="btn rounded-pill submenuTab active mb-2" type="button" (click)="backToSalaryDetails.emit()">
-                <i class="bi bi-arrow-left"></i> Salary Details
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+            <button mat-stroked-button type="button" (click)="backToSalaryDetails.emit()">
+                <mat-icon>arrow_back</mat-icon> Salary Details
             </button>
-            <button *ngIf="!edit && !isProfileView" color="primary" class="mb-2 ms-auto" mat-flat-button type="submit">Save</button>
+            <button *ngIf="!edit && !isProfileView" color="primary" class="ms-auto" mat-flat-button type="submit">Save</button>
         </div>
         <!-- Display validation error -->
         <div *ngIf="salaryDetailsForm.errors?.['exceedsGrossSalary']" class="alert alert-danger">
             The total yearly amount of salary components exceeds the yearly gross salary ({{ salaryDetailsForm.get('Amount').value | number }}).
         </div>
-        <div class="row">
-            <mat-form-field appearance="outline" class="col-md-6 my-2 border-bottom">
+        <div class="row salary-basics">
+            <mat-form-field appearance="outline" class="col-md-6">
                 <mat-label>Select Payroll Effective Date</mat-label>
                 <input matInput [matDatepicker]="joiningDatePicker1" (focus)="joiningDatePicker1.open()" formControlName="payrollEffectiveFrom" [disabled]="edit">
                 <mat-datepicker #joiningDatePicker1></mat-datepicker>
@@ -19,12 +19,12 @@
                     Payroll Effective Date is required.
                   </mat-error>
             </mat-form-field>
-            <mat-form-field appearance="outline" class="col-md-6 my-2 border-bottom">
+            <mat-form-field appearance="outline" class="col-md-6">
                 <mat-label>For what frequency would you like to enter the CTC amount?</mat-label>
                 <input matInput type="text" value="Yearly" formControlName="frequencyToEnterCTC" readonly>
             </mat-form-field>
-            <div *ngIf="!edit" class="col-md-6 my-2 border-bottom">
-                <mat-form-field appearance="outline">
+            <div *ngIf="!edit" class="col-md-6">
+                <mat-form-field appearance="outline" class="w-100">
                     <mat-label>Select CTC Template</mat-label>
                     <mat-select formControlName="CTCTemplate" (selectionChange)="onCTCTemplateChange($event.value)">
                         <mat-option value="manual">Enter Manually</mat-option>
@@ -34,20 +34,20 @@
                     </mat-select>
                 </mat-form-field>
             </div>
-            <div *ngIf="edit" class="col-md-6 my-2 border-bottom">
-                <mat-form-field appearance="outline">
+            <div *ngIf="edit" class="col-md-6">
+                <mat-form-field appearance="outline" class="w-100">
                     <mat-label>CTC Template</mat-label>
                     <input matInput type="text" [value]="getCTCTemplateName(salaryDetailsForm.get('CTCTemplate')?.value)" readonly [disabled]="edit">
                 </mat-form-field>
             </div>
-            <mat-form-field appearance="outline" class="col-md-6 my-2 border-bottom">
+            <mat-form-field appearance="outline" class="col-md-6">
                 <mat-label>Enter Yearly Gross Amount</mat-label>
                 <input matInput type="number" formControlName="Amount" min="0" [disabled]="edit"
                     *ngIf="!edit" (input)="restrictToDigits($event)" (paste)="handlePaste($event)" (keydown)="preventNegative($event)">
                 <input matInput type="number" formControlName="Amount" readonly [disabled]="edit" *ngIf="edit">
                
             </mat-form-field>
-            <div class="col-md-6 my-2 border-bottom">
+            <div class="col-md-6 salary-toggle">
                 <mat-label>Is employer part inclusive in salary structure</mat-label>
                 <mat-radio-group formControlName="isEmployerPartInclusiveInSalaryStructure" [disabled]="edit">
                     <mat-radio-button color="primary" class="example-margin" [value]="true">Yes</mat-radio-button>
@@ -63,37 +63,37 @@
                 </mat-expansion-panel-header>
                 <div formGroupName="employeeSalaryTaxAndStatutorySetting">
                     <div class="row">                       
-                        <div class="col-md-6 my-2 border-bottom">
+                        <div class="col-md-6 salary-toggle">
                             <mat-label>PF Deduction</mat-label>
                             <mat-radio-group formControlName="isPFDeduction" [disabled]="edit">
                                 <mat-radio-button color="primary" class="example-margin" [value]="true">Yes</mat-radio-button>
                                 <mat-radio-button color="primary" class="example-margin" [value]="false">No</mat-radio-button>
                             </mat-radio-group>
                         </div>                        
-                        <div class="col-md-6 my-2 border-bottom">
+                        <div class="col-md-6 salary-toggle">
                             <mat-label>Employee Provident Fund Capped At PF Ceiling</mat-label>
                             <mat-radio-group formControlName="isEmployeePFCappedAtPFCeiling" [disabled]="edit">
                                 <mat-radio-button color="primary" class="example-margin" [value]="true">Yes</mat-radio-button>
                                 <mat-radio-button color="primary" class="example-margin" [value]="false">No</mat-radio-button>
                             </mat-radio-group>
                         </div>
-                        <div class="col-md-6 my-2 border-bottom">
+                        <div class="col-md-6 salary-toggle">
                             <mat-label>Employer Provident Fund Capped At PF Ceiling</mat-label>
                             <mat-radio-group formControlName="isEmployerPFCappedAtPFCeiling" [disabled]="edit">
                                 <mat-radio-button color="primary" class="example-margin" [value]="true">Yes</mat-radio-button>
                                 <mat-radio-button color="primary" class="example-margin" [value]="false">No</mat-radio-button>
                             </mat-radio-group>
                         </div>
-                        <div class="col-md-6 my-2 border-bottom" *ngIf="false">
-                            <mat-form-field appearance="outline">
+                        <div class="col-md-6" *ngIf="false">
+                            <mat-form-field appearance="outline" class="w-100">
                                 <mat-label>Fixed Amount For Provident Fund Wage</mat-label>
                                 <input matInput type="number" formControlName="fixedAmountForProvidentFundWage" min="0" [disabled]="edit"
                                     *ngIf="!edit" (input)="restrictToDigits($event)" (paste)="handlePaste($event)" (keydown)="preventNegative($event)">
                                 <input matInput type="number" formControlName="fixedAmountForProvidentFundWage" readonly [disabled]="edit" *ngIf="edit">                              
                             </mat-form-field>
                         </div>
-                        <div class="col-md-6 my-2 border-bottom" *ngIf="false">
-                            <mat-form-field appearance="outline">
+                        <div class="col-md-6" *ngIf="false">
+                            <mat-form-field appearance="outline" class="w-100">
                                 <mat-label>PF Template</mat-label>
                                 <mat-select formControlName="pfTemplate" [disabled]="edit">
                                     <mat-option value="Template 1">Template 1</mat-option>
@@ -101,42 +101,42 @@
                                 </mat-select>
                             </mat-form-field>
                         </div>
-                        <div class="col-md-6 my-2 border-bottom">
+                        <div class="col-md-6 salary-toggle">
                             <mat-label>ESIC Deduction</mat-label>
                             <mat-radio-group formControlName="isESICDeduction" [disabled]="edit">
                                 <mat-radio-button color="primary" class="example-margin" [value]="true">Yes</mat-radio-button>
                                 <mat-radio-button color="primary" class="example-margin" [value]="false">No</mat-radio-button>
                             </mat-radio-group>
                         </div>
-                        <div class="col-md-6 my-2 border-bottom">
+                        <div class="col-md-6 salary-toggle">
                             <mat-label>PT Deduction</mat-label>
                             <mat-radio-group formControlName="isPTDeduction" [disabled]="edit">
                                 <mat-radio-button color="primary" class="example-margin" [value]="true">Yes</mat-radio-button>
                                 <mat-radio-button color="primary" class="example-margin" [value]="false">No</mat-radio-button>
                             </mat-radio-group>
                         </div>
-                        <div class="col-md-6 my-2 border-bottom">
+                        <div class="col-md-6 salary-toggle">
                             <mat-label>LWF Deduction</mat-label>
                             <mat-radio-group formControlName="isLWFDeduction" [disabled]="edit">
                                 <mat-radio-button color="primary" class="example-margin" [value]="true">Yes</mat-radio-button>
                                 <mat-radio-button color="primary" class="example-margin" [value]="false">No</mat-radio-button>
                             </mat-radio-group>
                         </div>
-                        <div class="col-md-6 my-2 border-bottom">
+                        <div class="col-md-6 salary-toggle">
                             <mat-label>Gratuity Applicable</mat-label>
                             <mat-radio-group formControlName="isGratuityApplicable" [disabled]="edit">
                                 <mat-radio-button color="primary" class="example-margin" [value]="true">Yes</mat-radio-button>
                                 <mat-radio-button color="primary" class="example-margin" [value]="false">No</mat-radio-button>
                             </mat-radio-group>
                         </div>
-                        <div class="col-md-6 my-2 border-bottom">
+                        <div class="col-md-6 salary-toggle">
                             <mat-label>Income Tax Deduction</mat-label>
                             <mat-radio-group formControlName="isIncomeTaxDeduction" [disabled]="edit">
                                 <mat-radio-button color="primary" class="example-margin" [value]="true">Yes</mat-radio-button>
                                 <mat-radio-button color="primary" class="example-margin" [value]="false">No</mat-radio-button>
                             </mat-radio-group>
                         </div>
-                        <div class="col-md-6 my-2 border-bottom" *ngIf="false">
+                        <div class="col-md-6 salary-toggle" *ngIf="false">
                             <mat-label>Round Off Applicable</mat-label>
                             <mat-radio-group formControlName="isRoundOffApplicable" [disabled]="edit">
                                 <mat-radio-button color="primary" class="example-margin" [value]="true">Yes</mat-radio-button>
@@ -154,10 +154,10 @@
                 </mat-expansion-panel-header>
                 <div formArrayName="salaryComponentFixedAllowance">
                     <div *ngFor="let allowance of salaryDetailsForm.get('salaryComponentFixedAllowance')['controls']; let i = index"
-                        [formGroupName]="i" class="row align-items-center">
+                        [formGroupName]="i" class="row align-items-start salary-row">
                         <ng-container
                             *ngIf="salaryDetailsForm.get('CTCTemplate').value === 'manual' || allowance.get('isNew')?.value">
-                            <mat-form-field appearance="outline" class="col-md-3 my-2">
+                            <mat-form-field appearance="outline" class="col-sm-6 col-md-3">
                                 <mat-label>Fixed Allowance</mat-label>
                                 <mat-select formControlName="fixedAllowance" [disabled]="edit"
                                     (selectionChange)="updateLabel(i, $event.value, 'fixedAllowance')">
@@ -170,12 +170,12 @@
                         </ng-container>
                         <ng-container
                             *ngIf="salaryDetailsForm.get('CTCTemplate').value !== 'manual' && !allowance.get('isNew')?.value">
-                            <mat-form-field appearance="outline" class="col-md-3 my-2">
+                            <mat-form-field appearance="outline" class="col-sm-6 col-md-3">
                                 <mat-label>Fixed Allowance</mat-label>
                                 <input matInput type="text" formControlName="fixedAllowanceLabel" readonly [disabled]="edit">
                             </mat-form-field>
                         </ng-container>
-                        <mat-form-field appearance="outline" class="col-md-3 my-2">
+                        <mat-form-field appearance="outline" class="col-sm-6 col-md-3">
                             <mat-label>Monthly Amount</mat-label>
                             <input matInput type="number" formControlName="monthlyAmount" min="0" [disabled]="edit"
                                 *ngIf="!edit" (input)="restrictToDigits($event); updateYearlyAmount(i, 'salaryComponentFixedAllowance')"
@@ -183,18 +183,18 @@
                             <input matInput type="number" formControlName="monthlyAmount" readonly [disabled]="edit" *ngIf="edit">
                            
                         </mat-form-field>
-                        <mat-form-field appearance="outline" class="col-md-3 my-2">
+                        <mat-form-field appearance="outline" class="col-sm-6 col-md-3">
                             <mat-label>Yearly Amount</mat-label>
                             <input matInput type="number" formControlName="yearlyAmount" readonly [disabled]="edit">                           
                         </mat-form-field>
-                        <div class="col-md-1 my-2">
+                        <div class="col-auto salary-row-action">
                             <button mat-icon-button color="warn" (click)="removeFixedAllowance(i)" type="button"
                                 *ngIf="!edit" aria-label="Delete">
                                 <mat-icon>delete</mat-icon>
                             </button>
                         </div>
                     </div>
-                    <button mat-flat-button color="primary" (click)="addFixedAllowance()" type="button"
+                    <button mat-stroked-button color="primary" (click)="addFixedAllowance()" type="button"
                         *ngIf="!edit && addButtons">Add Fixed Allowance</button>
                 </div>
             </mat-expansion-panel>
@@ -204,10 +204,10 @@
                     <mat-panel-title>Salary Component Fixed Deduction</mat-panel-title>
                 </mat-expansion-panel-header>
                 <div formArrayName="salaryComponentFixedDeduction">
-                    <h3>Fixed Deductions</h3>
+                    <h3 class="salary-subtitle">Fixed Deductions</h3>
                     <div *ngFor="let deduction of salaryDetailsForm.get('salaryComponentFixedDeduction')['controls']; let i = index"
-                        [formGroupName]="i" class="row align-items-center">
-                        <mat-form-field appearance="outline" class="col-md-3 my-2">
+                        [formGroupName]="i" class="row align-items-start salary-row">
+                        <mat-form-field appearance="outline" class="col-sm-6 col-md-3">
                             <mat-label>Fixed Deduction</mat-label>
                             <mat-select formControlName="fixedDeduction" [disabled]="edit"
                                 (selectionChange)="updateLabel(i, $event.value, 'fixedDeduction')">
@@ -217,25 +217,25 @@
                                 </mat-option>
                             </mat-select>
                         </mat-form-field>
-                        <mat-form-field appearance="outline" class="col-md-3 my-2">
+                        <mat-form-field appearance="outline" class="col-sm-6 col-md-3">
                             <mat-label>Monthly Amount</mat-label>
                             <input matInput type="number" formControlName="monthlyAmount" min="0" [disabled]="edit"
                                 *ngIf="!edit" (input)="restrictToDigits($event); updateYearlyAmount(i, 'salaryComponentFixedDeduction')"
                                 (paste)="handlePaste($event)" (keydown)="preventNegative($event)">
                             <input matInput type="number" formControlName="monthlyAmount" readonly [disabled]="edit" *ngIf="edit">
                        </mat-form-field>
-                        <mat-form-field appearance="outline" class="col-md-3 my-2">
+                        <mat-form-field appearance="outline" class="col-sm-6 col-md-3">
                             <mat-label>Yearly Amount</mat-label>
                             <input matInput type="number" formControlName="yearlyAmount" readonly [disabled]="edit">                           
                         </mat-form-field>
-                        <div class="col-md-1 my-2">
+                        <div class="col-auto salary-row-action">
                             <button mat-icon-button color="warn" (click)="removeFixedDeduction(i)" type="button"
                                 *ngIf="!edit" aria-label="Delete">
                                 <mat-icon>delete</mat-icon>
                             </button>
                         </div>
                     </div>
-                    <button mat-flat-button color="primary" (click)="addFixedDeduction()" type="button"
+                    <button mat-stroked-button color="primary" (click)="addFixedDeduction()" type="button"
                         *ngIf="!edit && addButtons">Add Fixed Deduction</button>
                 </div>
             </mat-expansion-panel>
@@ -246,10 +246,10 @@
                     <mat-panel-title>Salary Component Variable Allowance</mat-panel-title>
                 </mat-expansion-panel-header>
                 <div formArrayName="salaryComponentVariableAllowance">
-                    <h3>Variable Allowances</h3>
+                    <h3 class="salary-subtitle">Variable Allowances</h3>
                     <div *ngFor="let allowance of salaryDetailsForm.get('salaryComponentVariableAllowance')['controls']; let i = index"
-                        [formGroupName]="i" class="row align-items-center">
-                        <mat-form-field appearance="outline" class="col-md-3 my-2">
+                        [formGroupName]="i" class="row align-items-start salary-row">
+                        <mat-form-field appearance="outline" class="col-sm-6 col-md-3">
                             <mat-label>Variable Allowance</mat-label>
                             <mat-select formControlName="variableAllowance" [disabled]="edit"
                                 (selectionChange)="updateLabel(i, $event.value, 'variableAllowance')">
@@ -259,7 +259,7 @@
                                 </mat-option>
                             </mat-select>
                         </mat-form-field>
-                        <mat-form-field appearance="outline" class="col-md-3 my-2">
+                        <mat-form-field appearance="outline" class="col-sm-6 col-md-3">
                             <mat-label>Monthly Amount</mat-label>
                             <input matInput type="number" formControlName="monthlyAmount" min="0" [disabled]="edit"
                                 *ngIf="!edit" (input)="restrictToDigits($event); updateYearlyAmount(i, 'salaryComponentVariableAllowance')"
@@ -267,19 +267,19 @@
                             <input matInput type="number" formControlName="monthlyAmount" readonly [disabled]="edit" *ngIf="edit">
                            
                         </mat-form-field>
-                        <mat-form-field appearance="outline" class="col-md-3 my-2">
+                        <mat-form-field appearance="outline" class="col-sm-6 col-md-3">
                             <mat-label>Yearly Amount</mat-label>
                             <input matInput type="number" formControlName="yearlyAmount" readonly [disabled]="edit">
                            
                         </mat-form-field>
-                        <div class="col-md-1 my-2">
+                        <div class="col-auto salary-row-action">
                             <button mat-icon-button color="warn" (click)="removeVariableAllowance(i)" type="button"
                                 *ngIf="!edit" aria-label="Delete">
                                 <mat-icon>delete</mat-icon>
                             </button>
                         </div>
                     </div>
-                    <button mat-flat-button color="primary" (click)="addVariableAllowance()" type="button"
+                    <button mat-stroked-button color="primary" (click)="addVariableAllowance()" type="button"
                         *ngIf="!edit && addButtons">Add Variable Allowance</button>
                 </div>
             </mat-expansion-panel>
@@ -290,10 +290,10 @@
                     <mat-panel-title>Salary Component Variable Deduction</mat-panel-title>
                 </mat-expansion-panel-header>
                 <div formArrayName="salaryComponentVariableDeduction">
-                    <h3>Variable Deductions</h3>
+                    <h3 class="salary-subtitle">Variable Deductions</h3>
                     <div *ngFor="let deduction of salaryDetailsForm.get('salaryComponentVariableDeduction')['controls']; let i = index"
-                        [formGroupName]="i" class="row align-items-center">
-                        <mat-form-field appearance="outline" class="col-md-3 my-2">
+                        [formGroupName]="i" class="row align-items-start salary-row">
+                        <mat-form-field appearance="outline" class="col-sm-6 col-md-3">
                             <mat-label>Variable Deduction</mat-label>
                             <mat-select formControlName="variableDeduction" [disabled]="edit"
                                 (selectionChange)="updateLabel(i, $event.value, 'variableDeduction')">
@@ -303,7 +303,7 @@
                                 </mat-option>
                             </mat-select>
                         </mat-form-field>
-                        <mat-form-field appearance="outline" class="col-md-3 my-2">
+                        <mat-form-field appearance="outline" class="col-sm-6 col-md-3">
                             <mat-label>Monthly Amount</mat-label>
                             <input matInput type="number" formControlName="monthlyAmount" min="0" [disabled]="edit"
                                 *ngIf="!edit" (input)="restrictToDigits($event); updateYearlyAmount(i, 'salaryComponentVariableDeduction')"
@@ -311,19 +311,19 @@
                             <input matInput type="number" formControlName="monthlyAmount" readonly [disabled]="edit" *ngIf="edit">
                            
                         </mat-form-field>
-                        <mat-form-field appearance="outline" class="col-md-3 my-2">
+                        <mat-form-field appearance="outline" class="col-sm-6 col-md-3">
                             <mat-label>Yearly Amount</mat-label>
                             <input matInput type="number" formControlName="yearlyAmount" readonly [disabled]="edit">
                           
                         </mat-form-field>
-                        <div class="col-md-1 my-2">
+                        <div class="col-auto salary-row-action">
                             <button mat-icon-button color="warn" (click)="removeVariableDeduction(i)" type="button"
                                 *ngIf="!edit" aria-label="Delete">
                                 <mat-icon>delete</mat-icon>
                             </button>
                         </div>
                     </div>
-                    <button mat-flat-button color="primary" (click)="addVariableDeduction()" type="button"
+                    <button mat-stroked-button color="primary" (click)="addVariableDeduction()" type="button"
                         *ngIf="!edit && addButtons">Add Variable Deduction</button>
                 </div>
             </mat-expansion-panel>

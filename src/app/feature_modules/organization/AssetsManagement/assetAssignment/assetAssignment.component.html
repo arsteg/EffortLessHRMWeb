@@ -1,13 +1,13 @@
-<div class="col-12 col-md-4 mt-4">
+<div class="col-12 col-md-4 mt-3 mb-4">
   <subordinateSelection (selectedUsersChange)="selectedUsersChanged($event)"></subordinateSelection>
 </div>
 
-<h3>Unassigned Assets</h3>
+<div class="hrm-card-header mb-2"><h3 class="hrm-card-title">Unassigned Assets</h3></div>
 <hrm-table [data]="unAssignedAssets" [columns]="columns" [showExport]="'none'" [showSearch]="false"
   (actionClicked)="onActionClick($event)"></hrm-table>
 
-<hr>
+<hr class="hrm-divider my-4">
 
-<h3>Assigned Assets</h3>
+<div class="hrm-card-header mb-2"><h3 class="hrm-card-title">Assigned Assets</h3></div>
 <hrm-table [data]="assignedAssets" [columns]="assignedAssetsColumn" [showExport]="'none'" [showSearch]="false"
   (actionClicked)="onActionClick($event)"></hrm-table>

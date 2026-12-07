@@ -2,9 +2,8 @@
   max-width: 900px;
   margin: 0 auto;
   padding: 40px;
-  background-color: #ffffff;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  color: #333;
+  background-color: var(--hrm-surface);
+  color: var(--hrm-text);
   line-height: 1.6;
 }
 
@@ -41,12 +40,12 @@
   font-size: 28px;
   font-weight: 700;
   margin: 0;
-  color: #2c3e50;
+  color: var(--hrm-text);
 }
 
 .company-location {
   margin: 5px 0 0 0;
-  color: #666;
+  color: var(--hrm-muted);
   font-size: 14px;
 }
 
@@ -56,7 +55,7 @@
 
 .title-label {
   margin: 0;
-  color: #666;
+  color: var(--hrm-muted);
   font-size: 14px;
 }
 
@@ -64,12 +63,12 @@
   margin: 5px 0 0 0;
   font-size: 24px;
   font-weight: 700;
-  color: #2c3e50;
+  color: var(--hrm-text);
 }
 
 .header-divider {
   border: none;
-  border-top: 2px solid #e0e0e0;
+  border-top: 1px solid var(--hrm-border);
   margin: 20px 0;
 }
 
@@ -88,7 +87,7 @@
 .section-title {
   font-size: 16px;
   font-weight: 600;
-  color: #555;
+  color: var(--hrm-text-secondary);
   margin-bottom: 15px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -98,11 +97,11 @@
   display: flex;
   justify-content: space-between;
   padding: 8px 0;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid var(--hrm-border);
 }
 
 .detail-label {
-  color: #666;
+  color: var(--hrm-muted);
   font-size: 14px;
   font-weight: 400;
 }
@@ -113,7 +112,7 @@
 }
 
 .detail-value {
-  color: #333;
+  color: var(--hrm-text);
   font-size: 14px;
   font-weight: 500;
 }
@@ -121,9 +120,9 @@
 /* Net Pay Box */
 .net-pay-box {
   min-width: 300px;
-  background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
-  border: 2px solid #b8dcc4;
-  border-radius: 8px;
+  background: var(--hrm-success-bg);
+  border: 1px solid var(--hrm-success-border);
+  border-radius: var(--hrm-radius-md);
   padding: 20px;
   text-align: center;
 }
@@ -131,19 +130,19 @@
 .net-pay-amount {
   font-size: 36px;
   font-weight: 700;
-  color: #155724;
+  color: var(--hrm-success);
   margin: 0 0 10px 0;
 }
 
 .net-pay-label {
   font-size: 14px;
-  color: #155724;
+  color: var(--hrm-success);
   margin: 0 0 20px 0;
   font-weight: 500;
 }
 
 .attendance-summary {
-  border-top: 1px dashed #b8dcc4;
+  border-top: 1px dashed var(--hrm-success-border);
   padding-top: 15px;
 }
 
@@ -154,7 +153,7 @@
 }
 
 .attendance-label {
-  color: #155724;
+  color: var(--hrm-success);
   font-size: 13px;
 }
 
@@ -164,14 +163,14 @@
 }
 
 .attendance-value {
-  color: #155724;
+  color: var(--hrm-success);
   font-size: 13px;
   font-weight: 600;
 }
 
 .section-divider {
   border: none;
-  border-top: 1px dashed #d0d0d0;
+  border-top: 1px dashed var(--hrm-border-strong);
   margin: 20px 0;
 }
 
@@ -189,7 +188,7 @@
 }
 
 .pf-label {
-  color: #666;
+  color: var(--hrm-muted);
   font-size: 14px;
   font-weight: 400;
 }
@@ -200,7 +199,7 @@
 }
 
 .pf-value {
-  color: #333;
+  color: var(--hrm-text);
   font-size: 14px;
   font-weight: 500;
 }
@@ -208,19 +207,19 @@
 /* Earnings and Deductions Table */
 .earnings-deductions-table {
   margin-bottom: 25px;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
+  border: 1px solid var(--hrm-border);
+  border-radius: var(--hrm-radius-md);
   overflow: hidden;
 }
 
 .payslip-table {
   width: 100%;
   border-collapse: collapse;
-  background-color: #fafafa;
+  background-color: var(--hrm-surface);
 }
 
 .payslip-table thead {
-  background-color: #f5f5f5;
+  background-color: var(--hrm-surface-subtle);
 }
 
 .payslip-table th {
@@ -228,14 +227,14 @@
   text-align: left;
   font-size: 13px;
   font-weight: 600;
-  color: #555;
-  border-bottom: 2px solid #e0e0e0;
+  color: var(--hrm-text-secondary);
+  border-bottom: 1px solid var(--hrm-border);
   text-transform: uppercase;
   letter-spacing: 0.3px;
 }
 
 .payslip-table tbody tr {
-  border-bottom: 1px solid #e8e8e8;
+  border-bottom: 1px solid var(--hrm-border);
 }
 
 .payslip-table tbody tr:last-child {
@@ -245,7 +244,7 @@
 .payslip-table td {
   padding: 10px;
   font-size: 14px;
-  color: #333;
+  color: var(--hrm-text);
 }
 
 .payslip-table .col-earnings,
@@ -261,32 +260,32 @@
 .payslip-table .col-ytd {
   width: 13%;
   text-align: right;
-  color: #666;
+  color: var(--hrm-muted);
 }
 
 .payslip-table .total-row {
-  background-color: #f0f0f0;
+  background-color: var(--hrm-surface-sunken);
   font-weight: 600;
 }
 
 .payslip-table .total-row td {
   padding: 12px 10px;
-  border-top: 2px solid #d0d0d0;
+  border-top: 1px solid var(--hrm-border-strong);
 }
 
 /* Employer Contributions Section */
 .employer-contributions-section {
   margin-bottom: 25px;
   padding: 20px;
-  background-color: #f9f9f9;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
+  background-color: var(--hrm-surface-subtle);
+  border: 1px solid var(--hrm-border);
+  border-radius: var(--hrm-radius-md);
 }
 
 .subsection-title {
   font-size: 15px;
   font-weight: 600;
-  color: #555;
+  color: var(--hrm-text-secondary);
   margin-bottom: 15px;
   text-transform: uppercase;
   letter-spacing: 0.3px;
@@ -298,7 +297,7 @@
 }
 
 .employer-table thead {
-  background-color: #f0f0f0;
+  background-color: var(--hrm-surface-sunken);
 }
 
 .employer-table th {
@@ -306,28 +305,28 @@
   text-align: left;
   font-size: 13px;
   font-weight: 600;
-  color: #555;
-  border-bottom: 2px solid #d0d0d0;
+  color: var(--hrm-text-secondary);
+  border-bottom: 1px solid var(--hrm-border-strong);
 }
 
 .employer-table tbody tr {
-  border-bottom: 1px solid #e8e8e8;
+  border-bottom: 1px solid var(--hrm-border);
 }
 
 .employer-table td {
   padding: 10px;
   font-size: 14px;
-  color: #333;
+  color: var(--hrm-text);
 }
 
 .employer-table .total-row {
-  background-color: #e8e8e8;
+  background-color: var(--hrm-surface-sunken);
   font-weight: 600;
 }
 
 .employer-table .total-row td {
   padding: 12px 10px;
-  border-top: 2px solid #d0d0d0;
+  border-top: 1px solid var(--hrm-border-strong);
 }
 
 /* Total Net Payable */
@@ -336,9 +335,9 @@
 }
 
 .net-payable-box {
-  background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
-  border: 2px solid #b8dcc4;
-  border-radius: 8px;
+  background: var(--hrm-success-bg);
+  border: 1px solid var(--hrm-success-border);
+  border-radius: var(--hrm-radius-md);
   padding: 20px;
 }
 
@@ -353,7 +352,7 @@
 .net-payable-label {
   font-size: 16px;
   font-weight: 600;
-  color: #155724;
+  color: var(--hrm-success);
   margin: 0 0 5px 0;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -361,14 +360,14 @@
 
 .net-payable-formula {
   font-size: 13px;
-  color: #155724;
+  color: var(--hrm-success);
   margin: 0;
 }
 
 .net-payable-amount {
   font-size: 32px;
   font-weight: 700;
-  color: #155724;
+  color: var(--hrm-success);
   margin: 0;
 }
 
@@ -380,13 +379,13 @@
 
 .amount-in-words p {
   font-size: 14px;
-  color: #555;
+  color: var(--hrm-text-secondary);
   margin: 10px 0;
 }
 
 .footer-divider {
   border: none;
-  border-top: 1px solid #d0d0d0;
+  border-top: 1px solid var(--hrm-border-strong);
   margin: 20px 0;
 }
 
@@ -394,7 +393,7 @@
 .payslip-footer {
   text-align: center;
   padding: 15px 0;
-  color: #888;
+  color: var(--hrm-muted);
   font-size: 12px;
   font-style: italic;
 }
@@ -415,7 +414,7 @@
 
   .net-pay-box,
   .net-payable-box {
-    background: #e8f5e9 !important;
+    background: var(--hrm-success-bg) !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }

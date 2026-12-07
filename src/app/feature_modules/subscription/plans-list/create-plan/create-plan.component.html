@@ -1,9 +1,9 @@
 <h1 mat-dialog-title>Create Plan</h1>
 <mat-dialog-content>
   <form [formGroup]="planForm">
-    <div class="row g-3 pt-3">
-      <div class="col-6">
-        <mat-form-field appearance="outline">
+    <div class="row g-3 pt-2">
+      <div class="col-12 col-sm-6">
+        <mat-form-field appearance="outline" class="w-100">
           <mat-label>Plan Name</mat-label>
           <input matInput formControlName="name" required>
           @if ((planForm.get('name').dirty || planForm.get('name').touched) &&
@@ -13,8 +13,8 @@
         </mat-form-field>
       </div>
 
-      <div class="col-6">
-          <mat-form-field appearance="outline">
+      <div class="col-12 col-sm-6">
+          <mat-form-field appearance="outline" class="w-100">
             <mat-label>Amount</mat-label>
             <input matInput formControlName="currentprice" required>
             @if((planForm.get('currentprice').dirty || planForm.get('currentprice').touched) && planForm.get('currentprice').errors){
@@ -30,8 +30,8 @@
           </mat-form-field>
       </div>
 
-      <div class="col-6">
-        <mat-form-field appearance="outline">
+      <div class="col-12 col-sm-6">
+        <mat-form-field appearance="outline" class="w-100">
           <mat-select formControlName="frequency">
             <mat-option value="weekly">Weekly</mat-option>
             <mat-option value="monthly">Monthly</mat-option>
@@ -40,8 +40,8 @@
         </mat-form-field>
       </div>
 
-      <div class="col-6">
-        <mat-form-field appearance="outline">
+      <div class="col-12 col-sm-6">
+        <mat-form-field appearance="outline" class="w-100">
           <mat-label>Interval</mat-label>
           <input matInput formControlName="interval" type="number">
           @if((planForm.get('interval').dirty || planForm.get('interval').touched)){
@@ -112,8 +112,8 @@
         </mat-form-field>
       </div>
 
-      <div class="col-6">
-        <mat-form-field appearance="outline">
+      <div class="col-12 col-sm-6">
+        <mat-form-field appearance="outline" class="w-100">
           <mat-label>Note 1</mat-label>
           <textarea
             matInput
@@ -122,8 +122,8 @@
         </mat-form-field>
       </div>
 
-      <div class="col-6">
-        <mat-form-field appearance="outline">
+      <div class="col-12 col-sm-6">
+        <mat-form-field appearance="outline" class="w-100">
           <mat-label>Note 2</mat-label>
           <textarea
             matInput
@@ -135,11 +135,11 @@
   </form>
 </mat-dialog-content>
 <mat-dialog-actions align="end">
-  <button mat-flat-button class="addBtn" (click)="createPlan()" [disabled]="loading()">
+  <button mat-stroked-button mat-dialog-close>Cancel</button>
+  <button mat-flat-button color="primary" (click)="createPlan()" [disabled]="loading()">
     @if(loading()){
-    <span class="spinner-border spinner-border-sm mr-1"></span>
+    <span class="spinner-border spinner-border-sm me-1"></span>
     }
     Create Plan
   </button>
-  <button mat-flat-button mat-dialog-close>Cancel</button>
 </mat-dialog-actions>

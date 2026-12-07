@@ -1,84 +1,44 @@
-
 .contentHeading {
-  font-weight: 400;
-  font-size: large;
-  margin-bottom: 10px;
-}
-
-.members {
-  padding: 10px;
-  border: 1px solid #ddd;
-  border-radius: 5px;
-}
-
-.common {
-  margin-bottom: 20px;
-}
-
-.overflow-auto {
-  max-height: 200px;
-  overflow-y: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--hrm-space-1) var(--hrm-space-2);
+  margin-bottom: var(--hrm-space-3);
+  font-size: var(--hrm-text-lg);
+  line-height: 24px;
+  font-weight: var(--hrm-weight-semibold);
 }
 
 .example-radio-group {
   display: flex;
   flex-direction: column;
+  gap: var(--hrm-space-1);
+  max-height: calc(82vh - 100px);
+  overflow-y: auto;
 }
 
-.example-radio-button {
-  margin-bottom: 5px;
+.members {
+  max-height: calc(82vh - 100px);
+  overflow-y: auto;
+}
+
+.members li {
+  padding: 2px 0;
 }
 
 .selected {
-  font-weight: bold;
-  background-color: #f0f0f0;
-}
-
-.members-list {
-  columns: 1; /* Default to 1 column for narrow screens */
-  column-gap: 20px;
-}
-
-@media (min-width: 576px) {
-  .members-list {
-    columns: 2; /* 2 columns for small screens and up */
-  }
-}
-
-@media (min-width: 992px) {
-  .members-list {
-    columns: 3; /* 3 columns for large screens and up */
-  }
-}
-
-.members-list li {
-  break-inside: avoid;
-  padding: 5px 0;
-}
-
-.mat-checkbox {
-  display: block;
-  margin-bottom: 10px;
-}
-
-.checkbox-container {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr); /* Two columns */
-  gap: 10px; /* Adjust the gap between checkboxes as needed */
-}
-
-.checkbox-item {
-  display: flex;
-  align-items: center;
+  font-weight: var(--hrm-weight-semibold);
 }
 
 .add-notification-link {
-  font-size: 0.875rem; /* Small size, ~14px */
-  color: #0d6efd;       /* Bootstrap primary blue */
+  color: var(--hrm-link);
+  font-size: var(--hrm-text-sm);
+  font-weight: var(--hrm-weight-medium);
   text-decoration: underline;
   cursor: pointer;
+  transition: color var(--hrm-motion) var(--hrm-ease);
 }
 
 .add-notification-link:hover {
-  color: #0a58ca; /* Darker on hover */
+  color: var(--hrm-action-hover);
 }

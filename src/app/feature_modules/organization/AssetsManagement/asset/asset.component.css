@@ -1,8 +1,11 @@
 .checkbox-label-space {
-  margin-right: 10px;
+  margin-right: var(--hrm-space-2);
+  margin-bottom: 0;
 }
-:host ::ng-deep .pagination .ngx-pagination .current {
-  background: #76bc21 !important;
-    border: transparent !important;
-    border-radius: 20px !important;
-  }
+
+.asset-thumb {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--hrm-radius-sm);
+  border: 1px solid var(--hrm-border);
+}

@@ -5,24 +5,28 @@ export const SideBarAdminMenu = [
   {
     id: '1',
     title: 'Dashboard',
+    symbol: 'space_dashboard',
     url: 'dashboard',
     svgIcon: 'dashboard',
   },
   {
     id: '2',
     title: 'Screenshots',
+    symbol: 'screenshot_monitor',
     url: 'screenshots',
     svgIcon: 'screenshot',
   },
   {
     id: '3',
     title: 'RealTime',
+    symbol: 'monitoring',
     url: 'realtime',
     svgIcon: 'realtime'
   },
   {
     id: '4',
     title: 'Organization',
+    symbol: 'domain',
     url: 'organization/organization-setup/organization-profile',
     //url: 'organization',
     svgIcon: 'organization',
@@ -30,18 +34,21 @@ export const SideBarAdminMenu = [
   {
     id: '5',
     title: 'Manage',
+    symbol: 'group',
     url: 'manage/employees',
     svgIcon: 'manage',
   },
   {
     id: '6',
     title: 'Calendar',
+    symbol: 'calendar_month',
     url: 'calendar/admin',
     svgIcon: 'calendar',
   },
   {
     id: '7',
     title: 'Attendance',
+    symbol: 'how_to_reg',
     url: 'attendance/settings/attendance-templates',
     //url: 'attendance',
     svgIcon: 'attendance',
@@ -49,12 +56,14 @@ export const SideBarAdminMenu = [
   // {
   //   id: '8',
   //   title: 'Timesheets',
+  //   symbol: 'timer',
   //   url: 'timesheets/admin',
   //   svgIcon: 'timesheet',
   // },
   {
     id: '9',
     title: 'Leave',
+    symbol: 'beach_access',
     url: 'leave/settings/leave-category',
     //url: 'leave',
     svgIcon: 'leave',
@@ -62,6 +71,7 @@ export const SideBarAdminMenu = [
   {
     id: '10',
     title: 'Expenses',
+    symbol: 'receipt_long',
     url: 'expense/settings/expense-category',
     //url: 'expense',
     svgIcon: 'expenses',
@@ -69,12 +79,14 @@ export const SideBarAdminMenu = [
   {
     id: '11',
     title: 'Alerts',
+    symbol: 'campaign',
     url: 'alerts',
     svgIcon: 'alert',
   },
   {
     id: '12',
     title: 'Payroll',
+    symbol: 'payments',
     url: 'payroll/settings/general-settings',
     //url: 'payroll',
     svgIcon: 'payroll',
@@ -82,6 +94,7 @@ export const SideBarAdminMenu = [
   {
     id: '13',
     title: 'Taxation',
+    symbol: 'account_balance',
     url: 'taxation/sections',
     //url: 'taxation',
     svgIcon: 'taxation',
@@ -89,48 +102,56 @@ export const SideBarAdminMenu = [
   {
     id: '14',
     title: 'Reports',
+    symbol: 'bar_chart',
     url: 'reports',
     svgIcon: 'reports',
   },
   {
     id: '15',
     title: 'Separation',
+    symbol: 'person_remove',
     url: 'separation',
     svgIcon: 'separation',
   },
   {
     id: '16',
     title: 'Settings',
+    symbol: 'settings',
     url: 'settings',
     svgIcon: 'settings',
   },
   {
     id: '17',
     title: 'Permissions',
+    symbol: 'admin_panel_settings',
     url: 'permissions',
     svgIcon: 'permission',
   },
   {
     id: '19',
     title: 'Approvals',
+    symbol: 'task_alt',
     url: 'approvals',
     svgIcon: 'approval',
   },
   {
     id: '20',
     title: 'Interview Process',
+    symbol: 'record_voice_over',
     url: 'interview-process',
     svgIcon: 'interview-process',
   },
   {
     id: '22',
-    title: 'Feedback',   
+    title: 'Feedback',
+    symbol: 'rate_review',
     url: 'feedback',
     svgIcon: 'feedback',
   },
   {
     id: '23',
-    title: 'Helpdesk',  
+    title: 'Helpdesk',
+    symbol: 'support_agent',
     url: 'helpdesk',
     svgIcon: 'helpdesk',
   }  
@@ -143,18 +164,21 @@ export const SideBarUserMenu = [
   {
     id: '1',
     title: 'Dashboard',
+    symbol: 'space_dashboard',
     url: 'dashboard/user',
     svgIcon: 'dashboard',
   },
   {
     id: '2',
     title: 'Screenshots',
+    symbol: 'screenshot_monitor',
     url: 'screenshots',
     svgIcon: 'screenshot',
   },
   {
     id: '3',
     title: 'RealTime',
+    symbol: 'monitoring',
     url: 'realtime',
     svgIcon: 'realtime',
   },
@@ -162,6 +186,7 @@ export const SideBarUserMenu = [
   {
     id: '17',
     title: 'Tasks',
+    symbol: 'checklist',
     icon: 'assets/Sidenav-Icons/tasks.png',
     lightIcon: 'assets/Sidenav-Icons/light-Icons/tasks.png',
     url: 'tasks',
@@ -171,12 +196,14 @@ export const SideBarUserMenu = [
   {
     id: '4',
     title: 'Alerts',
+    symbol: 'campaign',
     url: 'alerts',
     svgIcon: 'alert',
   },
   {
     id: '5',
     title: 'Organization',
+    symbol: 'domain',
     url: 'organization/company-policies',
     //url: 'organization',
     svgIcon: 'organization',
@@ -184,12 +211,14 @@ export const SideBarUserMenu = [
   {
     id: '6',
     title: 'Calendar',
+    symbol: 'calendar_month',
     url: 'calendar/user',
     svgIcon: 'calendar',
   },
   {
     id: '7',
     title: 'Leave',
+    symbol: 'beach_access',
     url: 'leave/my-application',
     //url: 'leave',
     svgIcon: 'leave',
@@ -197,6 +226,7 @@ export const SideBarUserMenu = [
   {
     id: '8',
     title: 'Attendance',
+    symbol: 'how_to_reg',
     url: 'attendance/my-attendance-records',
     //url: 'attendance',
     svgIcon: 'attendance',
@@ -204,12 +234,14 @@ export const SideBarUserMenu = [
   // {
   //   id: '9',
   //   title: 'Timesheets',
+  //   symbol: 'timer',
   //   url: 'timesheets/user',
   //   svgIcon: 'timesheet',
   // },
   {
     id: '10',
     title: 'Taxation',
+    symbol: 'account_balance',
     url: 'taxation/tax-declaration',
     //url: 'taxation',
     svgIcon: 'taxation',
@@ -217,6 +249,7 @@ export const SideBarUserMenu = [
   {
     id: '11',
     title: 'Expenses',
+    symbol: 'receipt_long',
     url: 'expense/my-expense',
     //url: 'expense',
     svgIcon: 'expenses',
@@ -224,6 +257,7 @@ export const SideBarUserMenu = [
   {
     id: '12',
     title: 'PaySlips',
+    symbol: 'request_quote',
     url:'payroll/my-payslips',
     //url:'payroll',
     svgIcon: 'payslip',
@@ -231,30 +265,35 @@ export const SideBarUserMenu = [
   {
     id: '13',
     title: 'Separation',
+    symbol: 'person_remove',
     url: 'separation',
     svgIcon: 'separation',
   },
   {
     id: '14',
     title: 'Reports',
+    symbol: 'bar_chart',
     url: 'reports',
     svgIcon: 'reports',
   },
   {
     id: '15',
     title: 'Manual Time',
+    symbol: 'more_time',
     url: 'manual-time',
     svgIcon: 'manual-time',
   },
   {
     id: '16',
     title: 'Settings',
+    symbol: 'settings',
     url: 'settings',
     svgIcon: 'settings',
   },
   {
     id: '17',
-    title: 'Helpdesk', 
+    title: 'Helpdesk',
+    symbol: 'support_agent',
     url: 'helpdesk',
     svgIcon: 'helpdesk',
   }

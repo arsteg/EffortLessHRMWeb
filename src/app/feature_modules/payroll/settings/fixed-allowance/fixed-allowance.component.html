@@ -35,7 +35,7 @@
                     </mat-form-field>
                 </div>
                 <div class="form-group my-1">
-                    <div class="d-flex align-items-center justify-content-between">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
                         <label translate>payroll.is_tds_affected</label>
                         <mat-radio-group formControlName="isTDSAffected">
                             <mat-radio-button [value]=true>{{'payroll.yes' | translate}}</mat-radio-button>
@@ -44,7 +44,7 @@
                     </div>
                 </div>
                 <div class="form-group my-1">
-                    <div class="d-flex align-items-center justify-content-between">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
                         <label translate>payroll.is_provident_fund_affected</label>
                         <mat-radio-group formControlName="isProvidentFundAffected">
                             <mat-radio-button [value]=true>{{'payroll.yes' | translate}}</mat-radio-button>
@@ -53,7 +53,7 @@
                     </div>
                 </div>
                 <div class="form-group my-1">
-                    <div class="d-flex align-items-center justify-content-between">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
                         <label translate>payroll.is_professional_tax_affected</label>
                         <mat-radio-group formControlName="isProfessionalTaxAffected">
                             <mat-radio-button [value]=true>{{'payroll.yes' | translate}}</mat-radio-button>
@@ -62,7 +62,7 @@
                     </div>
                 </div>
                 <div class="form-group my-1">
-                    <div class="d-flex align-items-center justify-content-between">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
                         <label translate>payroll.is_esic_affected</label>
                         <mat-radio-group formControlName="isESICAffected">
                             <mat-radio-button [value]=true>{{'payroll.yes' | translate}}</mat-radio-button>
@@ -71,7 +71,7 @@
                     </div>
                 </div>
                 <div class="form-group my-1">
-                    <div class="d-flex align-items-center justify-content-between">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
                         <label translate>payroll.is_gratuity_fund_affected</label>
                         <mat-radio-group formControlName="isGratuityFundAffected">
                             <mat-radio-button [value]=true>{{'payroll.yes' | translate}}</mat-radio-button>
@@ -80,7 +80,7 @@
                     </div>
                 </div>
                 <div class="form-group my-1">
-                    <div class="d-flex align-items-center justify-content-between">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
                         <label translate>payroll.is_lwf_affected</label>
                         <mat-radio-group formControlName="isLWFAffected">
                             <mat-radio-button [value]=true>{{'payroll.yes' | translate}}</mat-radio-button>
@@ -89,8 +89,8 @@
                     </div>
                 </div>
             </div>
-            <div class="d-flex border-top mt-2 py-2 justify-content-between" mat-dialog-actions>
-                <button mat-flat-button type="button" (click)="closeModal()">{{'payroll.close' | translate}}</button>
+            <div class="d-flex justify-content-end gap-2" mat-dialog-actions>
+                <button mat-stroked-button type="button" (click)="closeModal()">{{'payroll.close' | translate}}</button>
                 <button mat-flat-button type="submit" color="primary" [disabled]="isSubmitting">
                     {{ (isEdit ? 'payroll.update' : 'payroll.add') | translate }}
                 </button>

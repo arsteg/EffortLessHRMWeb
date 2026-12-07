@@ -1,5 +1,64 @@
-:host ::ng-deep .pagination .ngx-pagination .current {
-  background: #76bc21 !important;
-    border: transparent !important;
-    border-radius: 20px !important;
+.rp-filters {
+  align-items: flex-start;
+  margin-bottom: 0;
+}
+
+.rp-filters mat-form-field {
+  flex: 1 1 180px;
+  max-width: 240px;
+}
+
+.rp-filters .form-control {
+  flex: 1 1 150px;
+  width: auto;
+  max-width: 200px;
+  height: 44px;
+}
+
+.rp-date-icon {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  color: var(--hrm-muted);
+}
+
+.rp-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.rp-search .searchIcon {
+  margin: 0 0 0 12px;
+}
+
+@media (max-width: 575.98px) {
+  .rp-filters mat-form-field,
+  .rp-filters .form-control {
+    max-width: none;
   }
+}
+
+.rp-table-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--hrm-space-3);
+  padding: var(--hrm-space-4);
+  border-bottom: 1px solid var(--hrm-border);
+}
+
+.rp-count {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  margin: 0;
+  color: var(--hrm-muted);
+  font-size: var(--hrm-text-sm);
+  white-space: nowrap;
+}
+
+.export-button {
+  cursor: pointer;
+}

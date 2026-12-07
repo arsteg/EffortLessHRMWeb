@@ -1,0 +1,36 @@
+.pg-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--hrm-space-2);
+  margin-top: var(--hrm-space-3);
+  padding: 0 var(--hrm-space-2);
+  color: var(--hrm-text-secondary);
+  font-size: var(--hrm-text-sm);
+}
+
+.pg-size {
+  width: 80px;
+}
+
+.pg-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--hrm-radius-sm);
+  color: var(--hrm-muted);
+  cursor: pointer;
+  transition: background-color var(--hrm-motion) var(--hrm-ease), color var(--hrm-motion) var(--hrm-ease);
+}
+
+.pg-btn:hover {
+  background: var(--hrm-surface-hover);
+  color: var(--hrm-text);
+}
+
+.pg-btn.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}

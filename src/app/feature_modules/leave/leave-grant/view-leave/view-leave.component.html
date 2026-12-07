@@ -8,32 +8,36 @@
 </div>
 
 <div mat-dialog-content>
-<div class="row m-0">
-    <mat-card>
+    <mat-card class="shadow-none">
     <mat-card-content>
-        <div class="row">
-            <div class="col-6 font-weight-bold">{{ 'leave._status' | translate }}</div>
-            <div class="col-6">{{ leaveService?.leave?.getValue()?.status || 'N/A' }}</div>
+        <div class="row g-2 align-items-center">
+            <div class="col-5 hrm-detail-label">{{ 'leave._status' | translate }}</div>
+            <div class="col-7 hrm-detail-value">
+                <span class="hrm-badge" [ngClass]="{
+                    'hrm-badge--success': leaveService?.leave?.getValue()?.status === 'Approved',
+                    'hrm-badge--danger': leaveService?.leave?.getValue()?.status === 'Rejected',
+                    'hrm-badge--pending': leaveService?.leave?.getValue()?.status === 'Pending'
+                }">{{ leaveService?.leave?.getValue()?.status || 'N/A' }}</span>
+            </div>
         </div>
-        <div class="row mt-2">
-            <div class="col-6 font-weight-bold">{{ 'leave.appliedOn' | translate }}</div>
-            <div class="col-6">{{ leaveService?.leave?.getValue()?.appliedOn || 'N/A' }}</div>
+        <div class="row g-2 mt-2 align-items-center">
+            <div class="col-5 hrm-detail-label">{{ 'leave.appliedOn' | translate }}</div>
+            <div class="col-7 hrm-detail-value">{{ leaveService?.leave?.getValue()?.appliedOn || 'N/A' }}</div>
         </div>
-        <div class="row mt-2">
-            <div class="col-6 font-weight-bold">{{ 'leave.appliedFor' | translate }}</div>
-            <div class="col-6">{{ leaveService?.leave?.getValue()?.usedOn || 'N/A' }}</div>
+        <div class="row g-2 mt-2 align-items-center">
+            <div class="col-5 hrm-detail-label">{{ 'leave.appliedFor' | translate }}</div>
+            <div class="col-7 hrm-detail-value">{{ leaveService?.leave?.getValue()?.usedOn || 'N/A' }}</div>
         </div>
-        <div class="row mt-2">
-            <div class="col-6 font-weight-bold">{{ 'leave.comment' | translate }}</div>
-            <div class="col-6">{{ leaveService?.leave?.getValue()?.comment || 'N/A' }}</div>
+        <div class="row g-2 mt-2">
+            <div class="col-5 hrm-detail-label">{{ 'leave.comment' | translate }}</div>
+            <div class="col-7 hrm-detail-value">{{ leaveService?.leave?.getValue()?.comment || 'N/A' }}</div>
         </div>
     </mat-card-content>
     </mat-card>
 </div>
-</div>
 
-<div mat-dialog-actions class="d-flex align-items-center justify-content-end">
-    <button mat-flat-button mat-dialog-close>
+<div mat-dialog-actions>
+    <button mat-stroked-button mat-dialog-close>
         {{ 'leave.close' | translate }}
     </button>
 </div>

@@ -1,0 +1,16 @@
+.plan-details {
+  display: grid;
+  gap: var(--hrm-space-2);
+}
+
+.plan-details-row {
+  color: var(--hrm-text);
+  font-size: var(--hrm-text-base);
+  overflow-wrap: anywhere;
+}
+
+.plan-details-notes {
+  margin: var(--hrm-space-1) 0 0;
+  padding-left: var(--hrm-space-5);
+  color: var(--hrm-text-secondary);
+}

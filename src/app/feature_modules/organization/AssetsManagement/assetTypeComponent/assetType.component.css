@@ -1,34 +1,37 @@
-.disabled-div {
-  pointer-events: none;  /* Prevents all click events */
-  opacity: 0.6;          /* Makes the div look faded */
-}
-.action-button{
-  font-size: 18px;
-}
-.mat-icon-button{
-  width: 25px !important
-}
-.offcanvas-end{
-  width: auto !important;
-}
-:host ::ng-deep .pagination .ngx-pagination .current {
-  background: #76bc21 !important;
-    border: transparent !important;
-    border-radius: 20px !important;
-  }
-  /* Reduce padding inside table header cells */
-thead th {
-  padding: 5px 10px; /* Adjust these values to your preference */
-  font-size: 14px; /* You can also decrease the font size if needed */
+.asset-fields {
+  min-width: 0;
+  margin: var(--hrm-space-5) 0 0;
+  padding: var(--hrm-space-4);
+  border: 1px solid var(--hrm-border);
+  border-radius: var(--hrm-radius-md);
+  background: var(--hrm-surface-subtle);
 }
 
-/* Optional: Reduce height of the entire table header row */
-thead tr {
-  height: 30px; /* Adjust height as needed */
+.asset-fields-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hrm-space-2);
+  margin-bottom: var(--hrm-space-2);
 }
 
-/* Optional: Style for the button to reduce its size */
-button.mat-mini-fab {
-  padding: 4px; /* Adjust button padding to reduce its size */
-  font-size: 16px; /* Adjust the font size inside the button */
+.asset-fields-legend {
+  float: none;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  color: var(--hrm-text);
+  font-size: var(--hrm-text-md);
+  font-weight: var(--hrm-weight-semibold);
+  line-height: 22px;
+}
+
+.asset-fields-table th,
+.asset-fields-table td {
+  padding: var(--hrm-space-2);
+}
+
+.asset-fields-table .form-control,
+.asset-fields-table .form-select {
+  min-width: 120px;
 }

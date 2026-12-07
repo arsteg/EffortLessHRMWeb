@@ -1,4 +1,4 @@
-<div class=" d-flex justify-content-between">
+<div class="d-flex justify-content-between align-items-center">
     <h1 mat-dialog-title>{{'expenses.expense_report' | translate}} {{'expenses.expense_details' | translate}}</h1>
     <div mat-dialog-actions>
         <button mat-icon-button mat-dialog-close aria-label="Close dialog">
@@ -7,40 +7,40 @@
     </div>
 </div>
 <div mat-dialog-content>
-    <div class="table-responsive">
-        <table class="table table-bordered table-sm">
-            <tr>
-                <td class="fw-bold">{{'expenses.expense_name' | translate}}</td>
-                <td>{{category?.label}}</td>
-            </tr>
-            <tr>
-                <td class="fw-bold">{{'expenses.incurred_date' | translate}}</td>
-                <td>{{expenseReportExpense?.incurredDate | date: 'mediumDate'}}</td>
-            </tr>
-            <tr>
-                <td class="fw-bold">{{'expenses.reimbursable' | translate}}</td>
-                <td>
+    <div>
+        <div class="hrm-detail-list">
+            <div>
+                <div class="hrm-detail-label">{{'expenses.expense_name' | translate}}</div>
+                <div class="hrm-detail-value">{{category?.label}}</div>
+            </div>
+            <div>
+                <div class="hrm-detail-label">{{'expenses.incurred_date' | translate}}</div>
+                <div class="hrm-detail-value">{{expenseReportExpense?.incurredDate | date: 'mediumDate'}}</div>
+            </div>
+            <div>
+                <div class="hrm-detail-label">{{'expenses.reimbursable' | translate}}</div>
+                <div class="hrm-detail-value">
                     @if(expenseReportExpense?.isReimbursable){
-                        <span><mat-icon color="accent">check</mat-icon></span>
+                        <span><mat-icon class="text-success">check</mat-icon></span>
                     } @else {
-                        <span><mat-icon color="warn">close</mat-icon></span>
+                        <span><mat-icon class="text-danger">close</mat-icon></span>
                     }
-                </td>
-            </tr>
-            <tr>
-                <td class="fw-bold">{{'expenses.billable' | translate}}</td>
-                <td>
+                </div>
+            </div>
+            <div>
+                <div class="hrm-detail-label">{{'expenses.billable' | translate}}</div>
+                <div class="hrm-detail-value">
                     @if(expenseReportExpense?.isBillable){
-                        <span><mat-icon color="accent">check</mat-icon></span>
+                        <span><mat-icon class="text-success">check</mat-icon></span>
                     } @else {
-                        <span><mat-icon color="warn">close</mat-icon></span>
+                        <span><mat-icon class="text-danger">close</mat-icon></span>
                     }
-                </td>
-            </tr>
+                </div>
+            </div>
            
-            <tr *ngFor="let field of expenseReportExpense?.expenseReportExpenseFields; let i = index">
-                <td class="fw-bold">{{ field.type }}</td>
-                <td>
+            <div *ngFor="let field of expenseReportExpense?.expenseReportExpenseFields; let i = index">
+                <div class="hrm-detail-label">{{ field.type }}</div>
+                <div class="hrm-detail-value">
                     @if(field.type === 'DateRange'){
                         {{ field.fromDate | date: 'mediumDate' }} - {{ field.toDate | date: 'mediumDate' }}
                     }
@@ -50,17 +50,17 @@
                     @else{
                         {{ field.value }}
                     }
-                </td>
-            </tr>
+                </div>
+            </div>
 
-            <tr>
-                <td class="fw-bold">{{'expenses.amount' | translate}}</td>
-                <td>{{expenseReportExpense?.amount}}</td>
-            </tr>
-            <tr>
-                <td class="fw-bold">{{'reason' | translate}}</td>
-                <td>{{expenseReportExpense?.reason}}</td>
-            </tr>
-        </table>
+            <div>
+                <div class="hrm-detail-label">{{'expenses.amount' | translate}}</div>
+                <div class="hrm-detail-value">{{expenseReportExpense?.amount}}</div>
+            </div>
+            <div>
+                <div class="hrm-detail-label">{{'reason' | translate}}</div>
+                <div class="hrm-detail-value">{{expenseReportExpense?.reason}}</div>
+            </div>
+        </div>
     </div>
 </div>

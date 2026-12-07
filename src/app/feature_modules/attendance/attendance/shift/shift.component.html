@@ -4,8 +4,8 @@
       {{'attendance.at_add_new' | translate}}
     </button>
 </div>
-<div class="d-block d-md-none mt-2">
-  <button mat-flat-button class="end-0" color="primary"
+<div class="d-flex d-md-none justify-content-end mt-2 mb-3">
+  <button mat-flat-button color="primary"
     (click)="clearForm(); changeMode == 'Add'; isEdit= false; open(addModal);">
     {{'attendance.at_add_new' | translate}}
   </button>
@@ -31,7 +31,7 @@
 
   <form [formGroup]="shiftForm" (ngSubmit)="onSubmission()">
     <div mat-dialog-content>
-      <div class="row m-0">
+      <div class="row gx-3">
         <div class="form-group col-md-6">
           <mat-form-field class="w-100">
             <mat-label>{{ 'attendance.shift.name' | translate }}</mat-label>
@@ -160,10 +160,10 @@
           </div>
         </div>
 
-        <div class="form-group my-2 col-md-12" *ngIf="false && shiftForm.get('shiftType')?.value === 'fixed time'">
-          <label class="small">{{ 'attendance.shift.is_late_coming_allowed' | translate }} <span
+        <div class="form-group col-md-12" *ngIf="false && shiftForm.get('shiftType')?.value === 'fixed time'">
+          <label class="form-label d-block mb-1">{{ 'attendance.shift.is_late_coming_allowed' | translate }} <span
               class="text-danger">*</span></label>
-          <div class="d-flex">
+          <div class="d-flex flex-wrap">
             <mat-radio-group formControlName="isLateComingAllowed">
               <mat-radio-button color="primary" [value]="true">{{ 'attendance.shift.yes' | translate
                 }}</mat-radio-button>
@@ -177,8 +177,8 @@
           </div>
         </div>
 
-        <div *ngIf="shiftForm.get('isLateComingAllowed')?.value === true">
-          <div class="form-group my-2 col-md-6">
+        <div *ngIf="shiftForm.get('isLateComingAllowed')?.value === true" class="row gx-3 col-12 m-0 p-0">
+          <div class="form-group col-md-6">
             <mat-form-field class="w-100">
               <mat-label>{{ 'attendance.shift.no_of_days_late_coming' | translate }}</mat-label>
               <input matInput type="number" formControlName="noOfDaysLateComing">
@@ -193,7 +193,7 @@
               </mat-error>
             </mat-form-field>
           </div>
-          <div class="form-group my-2 col-md-6">
+          <div class="form-group col-md-6">
             <mat-form-field class="w-100">
               <mat-label>{{ 'attendance.shift.grace_time_limit_late_coming' | translate }}</mat-label>
               <input matInput type="number" formControlName="graceTimeLimitForLateComing">
@@ -208,8 +208,8 @@
               </mat-error>
             </mat-form-field>
           </div>
-          <div class="form-group my-2 col-md-12">
-            <label class="small">{{ 'attendance.shift.will_late_coming_deduct' | translate }} <span
+          <div class="form-group col-md-12">
+            <label class="form-label d-block mb-1">{{ 'attendance.shift.will_late_coming_deduct' | translate }} <span
                 class="text-danger">*</span></label>
             <div class="d-flex">
               <mat-radio-group formControlName="willLateComingDeductfromPresentDays">
@@ -226,8 +226,8 @@
           </div>
         </div>
 
-        <div *ngIf="shiftForm.get('willLateComingDeductfromPresentDays')?.value === true">
-          <div class="form-group my-2 col-md-6">
+        <div *ngIf="shiftForm.get('willLateComingDeductfromPresentDays')?.value === true" class="row gx-3 col-12 m-0 p-0">
+          <div class="form-group col-md-6">
             <mat-form-field class="w-100">
               <mat-label>{{ 'attendance.shift.number_of_late_coming_days_allowed' | translate }}</mat-label>
               <input matInput type="number" formControlName="numberOflateComingDaysAllowed">
@@ -242,7 +242,7 @@
               </mat-error>
             </mat-form-field>
           </div>
-          <div class="form-group my-2 col-md-6">
+          <div class="form-group col-md-6">
             <mat-form-field class="w-100">
               <mat-label>{{ 'attendance.shift.number_of_days_to_be_deducted' | translate }}</mat-label>
               <mat-select formControlName="numberOfDaysToBeDeducted">
@@ -257,7 +257,7 @@
               </mat-error>
             </mat-form-field>
           </div>
-          <div class="form-group my-2 col-md-6">
+          <div class="form-group col-md-6">
             <mat-form-field class="w-100">
               <mat-label>{{ 'attendance.shift.maximum_time_limit_late_coming' | translate }}</mat-label>
               <input matInput type="number" formControlName="maximumTimeLimitForLateComing">
@@ -274,10 +274,10 @@
           </div>
         </div>
 
-        <div class="form-group my-2 col-md-12" *ngIf="false">
-          <label class="small">{{ 'attendance.shift.is_early_going_allowed' | translate }} <span
+        <div class="form-group col-md-12" *ngIf="false">
+          <label class="form-label d-block mb-1">{{ 'attendance.shift.is_early_going_allowed' | translate }} <span
               class="text-danger">*</span></label>
-          <div class="d-flex">
+          <div class="d-flex flex-wrap">
             <mat-radio-group formControlName="isEarlyGoingAllowed">
               <mat-radio-button color="primary" [value]="true">{{ 'attendance.shift.yes' | translate
                 }}</mat-radio-button>
@@ -291,8 +291,8 @@
           </div>
         </div>
 
-        <div *ngIf="shiftForm.get('isEarlyGoingAllowed')?.value === true" class="row m-0">
-          <div class="form-group my-2 col-md-6">
+        <div *ngIf="shiftForm.get('isEarlyGoingAllowed')?.value === true" class="row gx-3 col-12 m-0 p-0">
+          <div class="form-group col-md-6">
             <mat-form-field class="w-100">
               <mat-label>{{ 'attendance.shift.enter_number_of_days_for_early_going' | translate }}</mat-label>
               <input matInput type="number" formControlName="enterNumberOfDaysForEarlyGoing">
@@ -307,7 +307,7 @@
               </mat-error>
             </mat-form-field>
           </div>
-          <div class="form-group my-2 col-md-6">
+          <div class="form-group col-md-6">
             <mat-form-field class="w-100">
               <mat-label>{{ 'attendance.shift.grace_time_limit_early_going' | translate }}</mat-label>
               <input matInput type="number" formControlName="graceTimeLimitForEarlyGoing">
@@ -324,7 +324,7 @@
           </div>
         </div>
 
-        <div class="form-group my-2 col-md-6">
+        <div class="form-group col-md-6">
           <mat-form-field class="w-100">
             <mat-label>{{ 'attendance.shift.min_hours_full_day' | translate }}</mat-label>
             <input matInput type="number" formControlName="minHoursPerDayToGetCreditForFullDay">
@@ -344,10 +344,10 @@
          
         </div>
 
-        <div class="form-group my-2 col-md-12" *ngIf="shiftForm.get('shiftType')?.value === 'fixed duration'">
-          <label class="small">{{ 'attendance.shift.is_half_day_applicable' | translate }} <span
+        <div class="form-group col-md-12" *ngIf="shiftForm.get('shiftType')?.value === 'fixed duration'">
+          <label class="form-label d-block mb-1">{{ 'attendance.shift.is_half_day_applicable' | translate }} <span
               class="text-danger">*</span></label>
-          <div class="d-flex">
+          <div class="d-flex flex-wrap">
             <mat-radio-group formControlName="isHalfDayApplicable">
               <mat-radio-button color="primary" [value]="true">{{ 'attendance.shift.yes' | translate
                 }}</mat-radio-button>
@@ -361,7 +361,7 @@
           </div>
         </div>
 
-        <div class="form-group my-2 col-md-6" *ngIf="shiftForm.get('isHalfDayApplicable')?.value === true">
+        <div class="form-group col-md-6" *ngIf="shiftForm.get('isHalfDayApplicable')?.value === true">
           <mat-form-field class="w-100">
             <mat-label>{{ 'attendance.shift.min_hours_half_day' | translate }}</mat-label>
             <input matInput type="number" formControlName="minHoursPerDayToGetCreditforHalfDay">
@@ -377,7 +377,7 @@
           </mat-form-field>
         </div>
 
-        <div class="form-group my-2 col-md-6" *ngIf="false && shiftForm.get('shiftType')?.value === 'flexi'">
+        <div class="form-group col-md-6" *ngIf="false && shiftForm.get('shiftType')?.value === 'flexi'">
           <mat-form-field class="w-100">
             <mat-label>{{ 'attendance.shift.max_late_coming_minutes' | translate }}</mat-label>
             <input matInput type="number" formControlName="maxLateComingAllowedMinutesFirstHalfAttendance">
@@ -395,8 +395,8 @@
       </div>
     </div>
 
-    <div mat-dialog-actions class="d-flex align-items-center justify-content-between">
-      <button mat-flat-button (click)="closeModal()" mat-dialog-close="">
+    <div mat-dialog-actions>
+      <button mat-stroked-button (click)="closeModal()" mat-dialog-close="">
         {{ 'attendance.shift.cancel' | translate }}
       </button>
       <button mat-flat-button color="primary" type="submit" [disabled]="isSubmitted">

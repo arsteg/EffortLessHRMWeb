@@ -1,27 +1,54 @@
-/* .mat-expansion-panel-header {
-    display: flex !important;
-    justify-content: space-between !important;
-    align-items: center !important;
+:host {
+    display: block;
+    min-width: 0;
 }
 
-.mat-expansion-panel-header .mat-expansion-indicator {
-    order: 1 !important;
+.salary-basics {
+    margin-bottom: var(--hrm-space-3);
 }
 
-.panelTable th,
-.contentTable td {
-    text-align: left;
+/* Yes / No setting rows: label on the left, choice on the right */
+.salary-toggle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--hrm-space-1) var(--hrm-space-4);
+    min-height: 48px;
+    padding-block: var(--hrm-space-1);
 }
 
-.contentField {
-    padding-left: 110px;
-    width: 20%;
+.salary-toggle mat-label {
+    color: var(--hrm-text-secondary);
+    font-size: var(--hrm-text-sm);
+    font-weight: var(--hrm-weight-medium);
+    line-height: 20px;
 }
 
-.contentField2 {
-    padding-left: 110px;
+.salary-toggle mat-radio-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--hrm-space-2);
 }
 
-.panelHeading {
-    width: 60%;
-} */
+.salary-subtitle {
+    margin: 0 0 var(--hrm-space-3);
+    color: var(--hrm-muted);
+    font-size: var(--hrm-text-sm);
+    line-height: 20px;
+    font-weight: var(--hrm-weight-medium);
+}
+
+.salary-row-action {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+}
+
+@media (max-width: 575.98px) {
+    .salary-row {
+        margin-bottom: var(--hrm-space-3);
+        padding-bottom: var(--hrm-space-2);
+        border-bottom: 1px solid var(--hrm-border);
+    }
+}

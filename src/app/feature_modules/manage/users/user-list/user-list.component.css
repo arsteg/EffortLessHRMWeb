@@ -1,15 +1,47 @@
-.text-reset{
-  position: fixed;
-  border-radius: 100%;
-  margin-top: 5%;
-  margin-left: -25px;
-  padding: 15px 20px;
-  cursor: pointer;
-  border: none;
-  opacity: 0.8;
-  background-color: #76bc21;
+:host {
+  display: block;
+  min-width: 0;
 }
-.mat-column-empCode{
-  border-right: 1px solid #e0e0e0;
-  width: 30px;
+
+/* Add / edit employee drawer */
+.user-drawer {
+  width: min(720px, 100vw);
+  background: var(--hrm-surface);
+  border-left: 1px solid var(--hrm-border);
+  box-shadow: var(--hrm-overlay-shadow);
+}
+
+.user-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hrm-space-3);
+  padding: var(--hrm-space-4) var(--hrm-space-6);
+  border-bottom: 1px solid var(--hrm-border);
+}
+
+.user-drawer .user-drawer-title {
+  margin: 0;
+  padding: 0;
+}
+
+.user-drawer-body {
+  padding: var(--hrm-space-5) var(--hrm-space-6);
+}
+
+.user-drawer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--hrm-space-2);
+  margin-top: var(--hrm-space-3);
+  padding-top: var(--hrm-space-4);
+  border-top: 1px solid var(--hrm-border);
+}
+
+@media (max-width: 575.98px) {
+  .user-drawer-header,
+  .user-drawer-body {
+    padding-inline: var(--hrm-space-4);
+  }
 }

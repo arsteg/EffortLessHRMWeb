@@ -1,24 +1,10 @@
-.tableContainer {
-    height: 100%;
-    overflow-y: auto;
+.mar-filter {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+@media (min-width: 992px) {
+  .mar-filter {
+    flex: 0 0 180px;
   }
-  
-  table {
-    width: 100%;
-    border-collapse: collapse;
-  }
-  
-  thead, tbody tr {
-    display: block;
-  }
-  
-  tbody {
-    height: 60vh; 
-    overflow-y: auto; 
-    display: block;
-  }
-  
-  th, td {
-    width: 3%; 
-  }
-  
+}

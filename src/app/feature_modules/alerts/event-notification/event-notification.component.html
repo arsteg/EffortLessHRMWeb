@@ -1,15 +1,15 @@
 <div class="main-content pt-3">
   <div class="container-fluid">
-    <div class="row me-0 py-2">
+    <div class="row g-4 py-2">
       <div class="col-lg-8 col-12">
         <hrm-table [data]="filteredList" [columns]="columns" [isServerSide]="false" [showExport]="'none'" [showSearch]="true"
           (actionClicked)="onActionClick($event)"></hrm-table>
       </div>
-      <div class="col-lg-4 col-12 border-start">
-        <h2 class="contentHeading p-2">{{ 'alerts.eventNotification.addEdit' | translate }}</h2>
+      <div class="col-lg-4 col-12">
+        <h2 class="contentHeading alert-form-title">{{ 'alerts.eventNotification.addEdit' | translate }}</h2>
         <form [formGroup]="eventNotificationForm"
           (ngSubmit)="isEdit ? updateEventNotification() : addEventNotification()"
-          class="mt-4 p-2 me-4 bg-light border rounded">
+          class="hrm-card">
 
           <mat-form-field appearance="outline" class="w-100">
             <mat-label>{{ 'alerts.eventNotification.name' | translate }}</mat-label>
@@ -68,20 +68,20 @@
 
           <!-- Info message for admin to assign users -->
           <div *ngIf="isAdminView && !isEdit" class="alert alert-info d-flex align-items-start mb-3" role="alert">
-            <mat-icon class="me-2 mt-1" style="font-size: 20px; width: 20px; height: 20px;">info</mat-icon>
-            <div class="small">
+            <mat-icon class="me-2 alert-info-icon">info</mat-icon>
+            <div>
               {{ 'alerts.eventNotification.assignInfoMessage' | translate }}
-              <a routerLink="../viewer" class="alert-link ms-1 fw-bold">
+              <a routerLink="../viewer" class="alert-link ms-1">
                 {{ 'alerts.eventNotification.viewerLink' | translate }}
               </a>
             </div>
           </div>
 
-          <div class="d-flex justify-content-between mt-2">
+          <div class="d-flex flex-wrap gap-2 mt-3">
             <button type="submit" mat-flat-button color="primary" [disabled]="eventNotificationForm.invalid">
               {{ isEdit ? ('alerts.eventNotification.update' | translate) : ('alerts.eventNotification.add' | translate) }}
             </button>
-            <button type="button" *ngIf="isEdit" mat-flat-button (click)="cancelEdit()">
+            <button type="button" *ngIf="isEdit" mat-stroked-button (click)="cancelEdit()">
               {{ 'alerts.eventNotification.cancel' | translate }}
             </button>
           </div>

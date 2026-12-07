@@ -1,59 +1,17 @@
-/* Add Bootstrap classes and custom styling here */
-.container {
-  background-color: white;
-  padding: 20px;
-  border-radius: 5px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+.rp-floating {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--hrm-space-2);
 }
 
-/* Add more custom styling as needed */
-
-
-.table-container {
-  overflow-x: auto; /* Enable horizontal scrolling if content exceeds container width */
+@media (max-width: 991.98px) {
+  .rp-floating {
+    position: static;
+    flex-wrap: wrap;
+    margin-bottom: var(--hrm-space-2);
+  }
 }
-
-/* Set a maximum width for the table */
-.table {
-  max-width: 100%;
-  table-layout: fixed; /* Fix table layout */
-}
-
-/* Apply fixed column widths */
-.table th,
-.table td {
-  white-space: nowrap; /* Prevent text wrapping */
-}
-
-/* Define percentage widths for each column */
-.table th:nth-child(1),
-.table td:nth-child(1) {
-  width: 15%;
-}
-
-.table th:nth-child(2),
-.table td:nth-child(2) {
-  width: 20%;
-}
-
-.table th:nth-child(3),
-.table td:nth-child(3) {
-  width: 25%;
-}
-
-.table th:nth-child(4),
-.table td:nth-child(4) {
-  width: 20%;
-}
-
-.table th:nth-child(5),
-.table td:nth-child(5) {
-  width: 20%;
-}
-
-:host ::ng-deep .pagination .ngx-pagination .current {
-  background: #76bc21 !important;
-  border: transparent !important;
-  border-radius: 20px !important;
-}
-

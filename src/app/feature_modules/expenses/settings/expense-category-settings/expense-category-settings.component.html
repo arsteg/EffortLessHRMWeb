@@ -17,12 +17,12 @@
           </ng-template>
 
           @if(categoryCtrl.get('categoryType').value == 'dateRange'){
-          <div class="d-flex align-items-center">
+          <div class="d-flex flex-wrap align-items-center gap-2">
             <mat-label>{{'expenses.total_amount_allowed' | translate}}</mat-label>
             <mat-checkbox color="primary" formControlName="isEmployeeCanAddInTotalDirectly"></mat-checkbox>
           </div>
 
-          <div class="d-flex align-items-center my-2">
+          <div class="d-flex flex-wrap align-items-center gap-2 my-2">
             <mat-label class="w-50">{{'expenses.rate_per_day' | translate}}</mat-label>
             <mat-form-field class="ms-auto">
               <input type="number" min="0" matInput formControlName="ratePerDay">
@@ -36,12 +36,12 @@
           </div>
           }
 
-          <div class="d-flex align-items-center">
+          <div class="d-flex flex-wrap align-items-center gap-2">
             <mat-label class="w-50">{{'expenses.max_amount_limit_per_expense' | translate}}</mat-label>
             <div class="ms-auto">
               <mat-slide-toggle color="primary" formControlName="isMaximumAmountPerExpenseSet"></mat-slide-toggle>
             </div>
-            <mat-form-field class="ms-4">
+            <mat-form-field>
               <input type="number" min="0" matInput formControlName="maximumAmountPerExpense"
                 [attr.disabled]="!categoryCtrl.get('isMaximumAmountPerExpenseSet').value ? true : null">
             </mat-form-field>
@@ -53,12 +53,12 @@
             }
           </div>
 
-          <div class="d-flex align-items-center mt-2">
+          <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
             <label class="w-50">{{'expenses.max_amount_limit_per_expense_without_receipt' | translate}}</label>
             <div class="ms-auto">
               <mat-slide-toggle color="primary" formControlName="isMaximumAmountWithoutReceiptSet"></mat-slide-toggle>
             </div>
-            <mat-form-field class="ms-4">
+            <mat-form-field>
               <input type="number" min="0" matInput formControlName="maximumAmountWithoutReceipt"
                 [attr.disabled]="!categoryCtrl.get('isMaximumAmountWithoutReceiptSet').value ? true : null">
             </mat-form-field>
@@ -71,12 +71,12 @@
           </div>
 
           @if(categoryCtrl.get('categoryType').value != 'dateRange'){
-          <div class="d-flex align-items-center mt-2">
+          <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
             <label class="w-50">{{'expenses.times_in_a' | translate}} </label>
             <div class="ms-auto">
               <mat-slide-toggle color="primary" formControlName="isTimePeroidSet"></mat-slide-toggle>
             </div>
-            <mat-form-field class="ms-4">
+            <mat-form-field>
               <mat-select formControlName="timePeroid"
                 [attr.disabled]="!categoryCtrl.get('isTimePeroidSet').value ? true : null">
                 <mat-option value="" disabled selected>{{'expenses.select_time' | translate}}</mat-option>
@@ -90,12 +90,12 @@
             }
           </div>
 
-          <div class="d-flex align-items-center mt-2">
+          <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
             <label class="w-50">{{'expenses.expire_after_days' | translate}} </label>
             <div class="ms-auto">
               <mat-slide-toggle color="primary" formControlName="isEmployeeCanAddInTotalDirectly"></mat-slide-toggle>
             </div>
-            <mat-form-field class="ms-4">
+            <mat-form-field>
               <input type="number" min="0" matInput formControlName="expiryDay"
                 [attr.disabled]="!categoryCtrl.get('isEmployeeCanAddInTotalDirectly').value ? true : null">
             </mat-form-field>
@@ -107,7 +107,7 @@
             }
           </div>
 
-          <div class="d-flex align-items-center mt-2">
+          <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
             <label class="w-50">{{'expenses.max_expense' | translate}}</label>
             <mat-form-field class="ms-auto">
               <input type="number" min="0" matInput formControlName="maximumExpensesCanApply">
@@ -132,7 +132,7 @@
               <div
                 *ngFor="let fieldCtrl of categoryCtrl.get('expenseTemplateCategoryFieldValues').controls; let j = index">
                 <div [formGroupName]="j">
-                  <div class="d-flex pt-2 align-items-center justify-content-between">
+                  <div class="d-flex flex-wrap pt-2 align-items-center justify-content-between gap-2">
                     <mat-form-field [class.namemargin]="fieldCtrl.get('label').touched && fieldCtrl.get('label').invalid">
                       <mat-label>{{'expenses.categoryLabel' | translate}}</mat-label>
                       <input matInput formControlName="label" placeholder="Label" required>
@@ -191,40 +191,40 @@
       <ng-template matStepLabel>Review</ng-template>
 
       @for(categoryCtrl of firstForm?.get('expenseCategories')?.controls; track categoryCtrl; let i = $index){
-      <div class="mb-2">
-        <h4 class="mb-1 fw-bold text-dark">{{ getCategoryLabel(categoryCtrl.value._id)}}</h4>
-        <ul class="list-group border border-warning">
+      <div class="mb-4">
+        <h4 class="hrm-card-title mb-2">{{ getCategoryLabel(categoryCtrl.value._id)}}</h4>
+        <ul class="list-group">
           @if(categoryCtrl.get('categoryType').value == 'dateRange'){
-          <li class="list-group-item p-1 d-flex justify-content-between">
+          <li class="list-group-item px-3 py-2 d-flex justify-content-between gap-3">
             {{'expenses.total_amount_allowed' | translate}}
             <b>{{categoryCtrl.value['isEmployeeCanAddInTotalDirectly']}}</b>
           </li>
-          <li class="list-group-item p-1 d-flex justify-content-between">
+          <li class="list-group-item px-3 py-2 d-flex justify-content-between gap-3">
             {{'expenses.rate_per_day' | translate}} <b>{{categoryCtrl.value['ratePerDay']}}</b>
           </li>
           }
           @if(categoryCtrl.value['isMaximumAmountPerExpenseSet']){
-          <li class="list-group-item p-1 d-flex justify-content-between">
+          <li class="list-group-item px-3 py-2 d-flex justify-content-between gap-3">
             {{'expenses.max_amount_limit_per_expense' | translate}}
             <b>{{categoryCtrl.value['maximumAmountPerExpense']}}</b>
           </li>
           }
           @if(categoryCtrl.value['isMaximumAmountWithoutReceiptSet']){
-          <li class="list-group-item p-1 d-flex justify-content-between">
+          <li class="list-group-item px-3 py-2 d-flex justify-content-between gap-3">
             {{'expenses.max_amount_limit_per_expense_without_receipt' | translate}}
             <b>{{categoryCtrl.value['maximumAmountWithoutReceipt']}}</b>
           </li>
           }
           @if(categoryCtrl.get('categoryType').value != 'dateRange'){
           @if(categoryCtrl.value['isTimePeroidSet']){
-          <li class="list-group-item p-1 d-flex justify-content-between">
+          <li class="list-group-item px-3 py-2 d-flex justify-content-between gap-3">
             {{'expenses.times_in_a' | translate}} <b>{{categoryCtrl.value['timePeroid']}}</b>
           </li>
           }
-          <li class="list-group-item p-1 d-flex justify-content-between">
+          <li class="list-group-item px-3 py-2 d-flex justify-content-between gap-3">
             {{'expenses.expire_after_days' | translate}} <b>{{categoryCtrl.value['expiryDay']}}</b>
           </li>
-          <li class="list-group-item p-1 d-flex justify-content-between">
+          <li class="list-group-item px-3 py-2 d-flex justify-content-between gap-3">
             {{'expenses.max_expense' | translate}} <b>{{categoryCtrl.value['maximumExpensesCanApply']}}</b>
           </li>
           }
@@ -263,12 +263,14 @@
     </mat-step>
   </mat-vertical-stepper>
   } @else {
-  <h2>Loading...</h2>
-  <p>Please wait while categories are loading.</p>
+  <div class="hrm-empty">
+    <h2 class="hrm-empty-title">Loading...</h2>
+    <p class="hrm-empty-text">Please wait while categories are loading.</p>
+  </div>
   }
 </div>
 <div mat-dialog-actions>
-  <button mat-flat-button type="button" (click)="closeModal()">{{'expenses.cancel' | translate}}</button>
-  <button mat-flat-button class="ms-auto" color="primary" [disabled]="isSubmitted"
+  <button mat-stroked-button type="button" (click)="closeModal()">{{'expenses.cancel' | translate}}</button>
+  <button mat-flat-button color="primary" [disabled]="isSubmitted"
     (click)="onSubmit()">{{'expenses.submit' | translate}}</button>
 </div>

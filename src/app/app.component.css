@@ -80,13 +80,13 @@ body {
   cursor: pointer;
   z-index: 99;
   padding: var(--size-14);
-  background-color: var(--hrm-action, #ad4c08);
+  background-color: var(--hrm-action);
   border-radius: 50%;
   color: var(--white);
 }
 
 .chatbot-icon:focus-visible {
-  outline: 3px solid var(--hrm-action, #ad4c08);
+  outline: 3px solid var(--hrm-action);
   outline-offset: 4px;
 }
 

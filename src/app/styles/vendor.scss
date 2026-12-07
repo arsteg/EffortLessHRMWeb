@@ -1,0 +1,499 @@
+// Third-party widgets restyled with design tokens.
+
+// ---- ngx-toastr ---------------------------------------------------------------------
+// Keep toasts clear of the sticky header so its controls stay reachable.
+#toast-container.toast-top-right,
+#toast-container.toast-top-center {
+  top: 72px !important;
+}
+
+#toast-container.toast-top-right {
+  right: 16px;
+}
+
+.toast-container .ngx-toastr {
+  width: min(380px, calc(100vw - 32px)) !important;
+  padding: 12px 14px 12px 48px;
+  border: 1px solid var(--hrm-border);
+  border-left-width: 4px;
+  border-radius: var(--hrm-radius-md);
+  background-color: var(--hrm-surface-raised);
+  background-position: 14px 14px;
+  background-size: 20px;
+  box-shadow: var(--hrm-overlay-shadow) !important;
+  color: var(--hrm-text);
+  animation: hrm-rise-in var(--hrm-motion-slow) var(--hrm-ease);
+}
+
+.toast-container .ngx-toastr:hover {
+  box-shadow: var(--hrm-overlay-shadow) !important;
+}
+
+.toast-title {
+  font-size: var(--hrm-text-base);
+  font-weight: var(--hrm-weight-semibold);
+}
+
+.toast-message {
+  color: var(--hrm-text-secondary);
+  font-size: var(--hrm-text-sm);
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+.toast-close-button {
+  color: var(--hrm-muted);
+  text-shadow: none;
+  font-weight: 400;
+}
+
+.toast-close-button:hover {
+  color: var(--hrm-text);
+  opacity: 1;
+}
+
+.toast-success {
+  border-left-color: var(--hrm-success-solid) !important;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f9d55' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3ccircle cx='12' cy='12' r='9'/%3e%3cpath d='m8 12 3 3 5-6'/%3e%3c/svg%3e") !important;
+}
+
+.toast-error {
+  border-left-color: var(--hrm-danger-solid) !important;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d92d20' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3ccircle cx='12' cy='12' r='9'/%3e%3cpath d='M12 8v5M12 16.5v.01'/%3e%3c/svg%3e") !important;
+}
+
+.toast-warning {
+  border-left-color: var(--hrm-warning-solid) !important;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e08a00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M12 3 2.5 20h19L12 3z'/%3e%3cpath d='M12 10v4M12 17v.01'/%3e%3c/svg%3e") !important;
+}
+
+.toast-info {
+  border-left-color: var(--hrm-info-solid) !important;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232e7de9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3ccircle cx='12' cy='12' r='9'/%3e%3cpath d='M12 11v5M12 7.5v.01'/%3e%3c/svg%3e") !important;
+}
+
+.toast-progress {
+  height: 2px;
+  background-color: var(--hrm-border-strong);
+  opacity: 1;
+}
+
+// ---- ng-http-loader -----------------------------------------------------------------
+#spinner {
+  background: transparent !important;
+}
+
+// ---- Quill -----------------------------------------------------------------------------
+.ql-toolbar.ql-snow {
+  border: 1px solid var(--hrm-control-border);
+  border-radius: var(--hrm-control-radius) var(--hrm-control-radius) 0 0;
+  background: var(--hrm-surface-subtle);
+  font-family: var(--hrm-font-sans);
+}
+
+.ql-container.ql-snow {
+  border: 1px solid var(--hrm-control-border);
+  border-radius: 0 0 var(--hrm-control-radius) var(--hrm-control-radius);
+  background: var(--hrm-surface);
+  color: var(--hrm-text);
+  font-family: var(--hrm-font-sans);
+  font-size: var(--hrm-text-base);
+}
+
+.ql-toolbar.ql-snow + .ql-container.ql-snow {
+  border-top: 0;
+}
+
+.ql-editor {
+  min-height: 96px;
+  line-height: 1.6;
+}
+
+.ql-editor.ql-blank::before {
+  color: var(--hrm-text-disabled);
+  font-style: normal;
+}
+
+.ql-snow .ql-stroke { stroke: var(--hrm-text-secondary); }
+.ql-snow .ql-fill,
+.ql-snow .ql-stroke.ql-fill { fill: var(--hrm-text-secondary); }
+.ql-snow .ql-picker { color: var(--hrm-text-secondary); }
+
+.ql-snow.ql-toolbar button:hover .ql-stroke,
+.ql-snow.ql-toolbar button.ql-active .ql-stroke,
+.ql-snow.ql-toolbar .ql-picker-label:hover .ql-stroke,
+.ql-snow.ql-toolbar .ql-picker-item:hover .ql-stroke {
+  stroke: var(--hrm-action);
+}
+
+.ql-snow.ql-toolbar button:hover .ql-fill,
+.ql-snow.ql-toolbar button.ql-active .ql-fill {
+  fill: var(--hrm-action);
+}
+
+.ql-snow.ql-toolbar button:hover,
+.ql-snow.ql-toolbar button.ql-active,
+.ql-snow.ql-toolbar .ql-picker-label:hover,
+.ql-snow.ql-toolbar .ql-picker-item:hover,
+.ql-snow.ql-toolbar .ql-picker-item.ql-selected {
+  color: var(--hrm-action);
+}
+
+.ql-snow .ql-picker-options {
+  border: 1px solid var(--hrm-border) !important;
+  border-radius: var(--hrm-radius-md);
+  background-color: var(--hrm-surface-raised);
+  box-shadow: var(--hrm-overlay-shadow) !important;
+}
+
+.ql-snow .ql-tooltip {
+  border: 1px solid var(--hrm-border);
+  border-radius: var(--hrm-radius-md);
+  background-color: var(--hrm-surface-raised);
+  box-shadow: var(--hrm-overlay-shadow);
+  color: var(--hrm-text);
+}
+
+.ql-snow .ql-tooltip input[type='text'] {
+  border: 1px solid var(--hrm-control-border);
+  border-radius: var(--hrm-radius-sm);
+  background: var(--hrm-surface);
+  color: var(--hrm-text);
+}
+
+.ql-snow a {
+  color: var(--hrm-link);
+}
+
+// ---- FullCalendar -----------------------------------------------------------------------
+.full-calendar {
+  height: 90vh;
+  background: var(--hrm-surface);
+}
+
+.fc {
+  --fc-border-color: var(--hrm-border);
+  --fc-page-bg-color: var(--hrm-surface);
+  --fc-neutral-bg-color: var(--hrm-surface-subtle);
+  --fc-neutral-text-color: var(--hrm-muted);
+  --fc-today-bg-color: var(--hrm-action-soft);
+  --fc-event-bg-color: var(--hrm-action);
+  --fc-event-border-color: var(--hrm-action);
+  --fc-event-text-color: var(--hrm-on-action);
+  --fc-button-text-color: var(--hrm-text);
+  --fc-button-bg-color: var(--hrm-surface);
+  --fc-button-border-color: var(--hrm-border-strong);
+  --fc-button-hover-bg-color: var(--hrm-surface-hover);
+  --fc-button-hover-border-color: var(--hrm-border-strong);
+  --fc-button-active-bg-color: var(--hrm-action-soft);
+  --fc-button-active-border-color: var(--hrm-action-border);
+  --fc-highlight-color: var(--hrm-action-soft);
+  --fc-list-event-hover-bg-color: var(--hrm-surface-hover);
+  --fc-small-font-size: var(--hrm-text-sm);
+  border-radius: var(--hrm-radius-lg);
+  color: var(--hrm-text);
+  font-size: var(--hrm-text-base);
+}
+
+.fc .fc-toolbar.fc-header-toolbar {
+  flex-wrap: wrap;
+  gap: var(--hrm-space-2);
+  margin-bottom: var(--hrm-space-4);
+}
+
+.fc .fc-toolbar-title {
+  font-family: var(--hrm-font-display);
+  font-size: var(--hrm-text-lg);
+  font-weight: var(--hrm-weight-semibold);
+  letter-spacing: -0.005em;
+}
+
+.fc .fc-button {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--hrm-border-strong) !important;
+  border-radius: var(--hrm-control-radius);
+  background: var(--hrm-surface) !important;
+  color: var(--hrm-text) !important;
+  font-size: var(--hrm-text-sm);
+  font-weight: var(--hrm-weight-semibold);
+  text-transform: capitalize;
+  box-shadow: none !important;
+  transition: background-color var(--hrm-motion) var(--hrm-ease), border-color var(--hrm-motion) var(--hrm-ease);
+}
+
+.fc .fc-button-primary:hover {
+  background: var(--hrm-surface-hover) !important;
+}
+
+.fc .fc-button-primary:not(:disabled).fc-button-active,
+.fc .fc-button-primary:not(:disabled):active {
+  border-color: var(--hrm-action-border) !important;
+  background: var(--hrm-action-soft) !important;
+  color: var(--hrm-action-text) !important;
+}
+
+.fc .fc-button-primary:disabled {
+  background: var(--hrm-surface-sunken) !important;
+  color: var(--hrm-text-disabled) !important;
+  opacity: 1;
+}
+
+.fc .fc-button-group > .fc-button:not(:last-child) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.fc .fc-button-group > .fc-button:not(:first-child) {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.fc .fc-col-header-cell {
+  background: var(--hrm-surface-subtle);
+}
+
+.fc-col-header-cell-cushion {
+  margin: 0;
+  padding: 10px 4px !important;
+  color: var(--hrm-muted);
+  font-size: var(--hrm-text-xs);
+  font-weight: var(--hrm-weight-semibold);
+  letter-spacing: 0.04em;
+  text-decoration: none !important;
+  text-transform: uppercase;
+}
+
+.fc .fc-daygrid-day-number {
+  padding: 6px 8px;
+  color: var(--hrm-text-secondary);
+  font-size: var(--hrm-text-sm);
+  font-weight: var(--hrm-weight-medium);
+  text-decoration: none !important;
+}
+
+.fc .fc-day-today .fc-daygrid-day-number {
+  color: var(--hrm-action-text);
+  font-weight: var(--hrm-weight-bold);
+}
+
+.fc .fc-day-other .fc-daygrid-day-number {
+  color: var(--hrm-text-disabled);
+}
+
+.fc-day:hover {
+  background-color: var(--hrm-surface-hover);
+}
+
+.fc-direction-ltr .fc-daygrid-event.fc-event-end,
+.fc-direction-rtl .fc-daygrid-event.fc-event-start {
+  color: var(--hrm-text) !important;
+}
+
+.fc .fc-daygrid-event {
+  padding: 1px 4px;
+  border-radius: var(--hrm-radius-xs);
+  font-size: var(--hrm-text-xs);
+  font-weight: var(--hrm-weight-medium);
+}
+
+.fc-daygrid-event-dot {
+  border: calc(var(--fc-daygrid-event-dot-width) / 2) solid var(--hrm-action) !important;
+}
+
+.fc .fc-scrollgrid {
+  border-radius: var(--hrm-radius-lg);
+  overflow: hidden;
+}
+
+.fc .fc-popover {
+  border: 1px solid var(--hrm-border);
+  border-radius: var(--hrm-radius-lg);
+  background: var(--hrm-surface-raised);
+  box-shadow: var(--hrm-overlay-shadow);
+}
+
+// ---- ngx-charts -------------------------------------------------------------------------
+.ngx-charts {
+  text {
+    fill: var(--hrm-muted);
+    font-family: var(--hrm-font-sans);
+  }
+
+  .gridline-path {
+    stroke: var(--hrm-chart-grid);
+  }
+
+  .tick text {
+    font-size: 11px !important;
+  }
+}
+
+.chart-legend .legend-labels {
+  background: transparent !important;
+}
+
+.chart-legend .legend-label {
+  color: var(--hrm-text-secondary) !important;
+}
+
+.chart-legend .legend-label-text {
+  font-size: var(--hrm-text-xs);
+}
+
+.chart-legend .legend-title-text {
+  color: var(--hrm-muted);
+  font-size: var(--hrm-text-xs);
+  font-weight: var(--hrm-weight-semibold);
+}
+
+.ngx-charts-tooltip-content.type-tooltip {
+  padding: 6px 10px !important;
+  border-radius: var(--hrm-radius-sm) !important;
+  background: var(--hrm-ink-900) !important;
+  color: #fff !important;
+  font-size: var(--hrm-text-xs) !important;
+  box-shadow: var(--hrm-overlay-shadow) !important;
+}
+
+.ngx-charts-tooltip-content.type-tooltip .tooltip-caret.position-top {
+  border-top-color: var(--hrm-ink-900) !important;
+}
+
+.ngx-charts-tooltip-content.type-tooltip .tooltip-caret.position-right {
+  border-right-color: var(--hrm-ink-900) !important;
+}
+
+.advanced-pie-legend .total-value,
+.advanced-pie-legend .legend-items-container .legend-items .legend-item .item-value {
+  color: var(--hrm-text);
+}
+
+.advanced-pie-legend .total-label,
+.advanced-pie-legend .legend-items-container .legend-items .legend-item .item-label,
+.advanced-pie-legend .legend-items-container .legend-items .legend-item .item-percent {
+  color: var(--hrm-muted);
+  opacity: 1;
+}
+
+// ---- ngx-bootstrap date picker --------------------------------------------------------
+.bs-datepicker {
+  border: 1px solid var(--hrm-border);
+  border-radius: var(--hrm-radius-lg);
+  background: var(--hrm-surface-raised);
+  box-shadow: var(--hrm-overlay-shadow);
+  overflow: hidden;
+}
+
+.bs-datepicker-container {
+  padding: 10px !important;
+}
+
+.bs-datepicker-head,
+.theme-green .bs-datepicker-head {
+  background-color: transparent !important;
+  min-height: 0;
+}
+
+.bs-datepicker-head button {
+  color: var(--hrm-text) !important;
+  font-weight: var(--hrm-weight-semibold);
+  border-radius: var(--hrm-radius-sm) !important;
+}
+
+.bs-datepicker-head button:hover {
+  background-color: var(--hrm-surface-hover) !important;
+}
+
+.bs-datepicker-head bs-datepicker-navigation-view {
+  display: flex;
+}
+
+.bs-datepicker-body {
+  border: 0;
+}
+
+.bs-datepicker-body table th {
+  color: var(--hrm-muted);
+  font-size: var(--hrm-text-2xs);
+  font-weight: var(--hrm-weight-semibold);
+}
+
+.bs-datepicker-body table td {
+  color: var(--hrm-text);
+}
+
+.bs-datepicker-body table td span.is-other-month,
+.bs-datepicker-body table td span.disabled {
+  color: var(--hrm-text-disabled);
+}
+
+.bs-datepicker-body table td span {
+  border-radius: var(--hrm-radius-md);
+}
+
+.bs-datepicker-body table td span:hover,
+.bs-datepicker-body table td.is-highlighted:not(.disabled):not(.selected) span {
+  background-color: var(--hrm-action-soft) !important;
+}
+
+.bs-datepicker-body table td span.selected,
+.bs-datepicker-body table td.selected span,
+.theme-green .bs-datepicker-body table td span.selected,
+.theme-green .bs-datepicker-body table td.selected span,
+.theme-green .bs-datepicker-body table td span[class*='select-']::after {
+  background-color: var(--hrm-action) !important;
+  color: var(--hrm-on-action) !important;
+}
+
+.theme-green .bs-datepicker-body table td.week span,
+.bottom .theme-green .bs-datepicker-body table td.week span {
+  background: var(--hrm-surface-sunken) !important;
+  color: var(--hrm-action-text) !important;
+}
+
+.bottom {
+  border: 1px solid var(--hrm-border);
+  border-radius: var(--hrm-radius-lg);
+  background: var(--hrm-surface-raised);
+}
+
+.bottom .bs-datepicker-head {
+  display: flex;
+  justify-content: center;
+  height: auto !important;
+}
+
+// ---- ngx-pagination ----------------------------------------------------------------------
+.ngx-pagination {
+  margin-bottom: 0 !important;
+  padding-left: 0;
+}
+
+.ngx-pagination a,
+.ngx-pagination button {
+  border-radius: var(--hrm-radius-md);
+  color: var(--hrm-text-secondary) !important;
+}
+
+.ngx-pagination a:hover,
+.ngx-pagination button:hover {
+  background: var(--hrm-surface-hover) !important;
+}
+
+.ngx-pagination .current {
+  border-radius: var(--hrm-radius-md) !important;
+  border: transparent !important;
+  background: var(--hrm-action) !important;
+  color: var(--hrm-on-action) !important;
+}
+
+.ngx-pagination .disabled {
+  color: var(--hrm-text-disabled) !important;
+}
+
+// ---- Google Maps info window --------------------------------------------------------------
+.gm-style .gm-style-iw-c {
+  border-radius: var(--hrm-radius-lg);
+  color: #1b222c;
+}

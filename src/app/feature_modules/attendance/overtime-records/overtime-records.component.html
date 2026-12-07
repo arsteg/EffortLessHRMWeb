@@ -1,6 +1,6 @@
-<div class="row py-2">
-  <div class="col-12 col-lg-3">
-    <mat-form-field appearance="outline"  class="w-100">
+<div class="hrm-toolbar pt-2 mb-0">
+  <div class="ot-filter">
+    <mat-form-field appearance="outline" class="w-100">
       <mat-label>Select Month</mat-label>
       <mat-select [(ngModel)]="selectedMonth" (selectionChange)="onMonthChange($event)">
         <mat-option *ngFor="let month of months" [value]="month.value">{{ month.name }}</mat-option>
@@ -8,38 +8,38 @@
     </mat-form-field>
   </div>
 
-
-  <div class="col-12 col-lg-3">
-    <mat-form-field appearance="outline"  class="w-100">
+  <div class="ot-filter">
+    <mat-form-field appearance="outline" class="w-100">
       <mat-label>Select Year</mat-label>
       <mat-select [(ngModel)]="selectedYear" (selectionChange)="onYearChange($event)">
         <mat-option *ngFor="let year of years" [value]="year">{{ year }}</mat-option>
       </mat-select>
     </mat-form-field>
   </div>
-
 </div>
 
-<div class="table-responsive border-start">
-  <table class="table table-bordered table-hover">
+<div class="hrm-card hrm-card--flush overflow-hidden">
+<div class="table-responsive">
+  <table class="table table-bordered table-hover ot-table">
     <thead>
       <tr>
-        <th class="text-center first-column" *ngIf="this.view == 'admin'">Employee</th>
+        <th class="first-column" *ngIf="this.view == 'admin'">Employee</th>
         <th class="text-center" *ngFor="let date of currentMonthDates">{{ date | date: 'MMM d' }}</th>
       </tr>
     </thead>
     <tbody>
       @if(overtimeRecords?.length > 0) {
         <tr *ngFor="let data of overtimeRecords">
-          <td *ngIf="this.view == 'admin'" class="first-column align-middle text-truncate">
-            <span class="rounded-circle bg-primary text-center text-white me-1 d-inline-block py-1"
-              style="width: 30px; height: 30px;">
-              {{data?.User[0] | uppercase}}
+          <td *ngIf="this.view == 'admin'" class="first-column align-middle">
+            <span class="d-inline-flex align-items-center gap-2">
+              <span class="hrm-avatar">
+                {{data?.User[0] | uppercase}}
+              </span>
+              <span class="fw-medium">{{data?.User}}</span>
             </span>
-            {{data?.User}}
           </td>
   
-          <td *ngFor="let date of currentMonthDates; trackBy: trackByDate">
+          <td class="text-center align-middle" *ngFor="let date of currentMonthDates; trackBy: trackByDate">
             <ng-container *ngIf="getOvertimeForDate(date, data.overtimeRecords) as overtimeRecord">
               {{ convertMinutesToHours(overtimeRecord.overtimeValue) }}
             </ng-container>
@@ -48,11 +48,12 @@
       }
       @else {
         <tr>
-          <td colspan="31" class="text-center">
-            <img src="./assets/images/empty-data.svg" width="200px" alt="">
+          <td colspan="31" class="text-start py-5">
+            <img src="./assets/images/empty-data.svg" class="ot-empty-img" alt="">
           </td>
         </tr>
       }
     </tbody>
   </table>
+</div>
 </div>

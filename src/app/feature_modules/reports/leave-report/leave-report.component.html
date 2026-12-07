@@ -1,12 +1,11 @@
 <div class="main-content">
-    <div class="container-fluid">
-        <hr class="mt-0">
-        <div class="tableContainer py-2 bg-white">
-            <div class="d-flex justify-content-between align-items-baseline px-1">
-                <div class="d-flex  align-items-baseline justify-content-between">
-                    <p class="mb-0">({{leaveList?.length}})&nbsp;Records&nbsp;Found</p>
-                    <div class=" pt-1 d-flex text-center align-items-baseline mx-1 h-0">
-                        <mat-form-field appearance="outline" class="w-100 mx-1">
+    <div class="container-fluid px-0">
+        <div class="tableContainer">
+            <div class="rp-table-head">
+                <div class="hrm-toolbar rp-filters flex-grow-1">
+                    <p class="rp-count">({{leaveList?.length}})&nbsp;Records&nbsp;Found</p>
+                    <div class="hrm-toolbar rp-filters flex-grow-1">
+                        <mat-form-field appearance="outline">
                             <mat-label>Select User</mat-label>
                             <mat-select multiple [(ngModel)]="selectedUser">
                                 <mat-option *ngFor="let member of members" [value]="member.id" (click)="filterData()">
@@ -14,17 +13,17 @@
                                 </mat-option>
                             </mat-select>
                         </mat-form-field>
-                        <div class="mx-1 pt-3">
-                            <i class="fa fa-calendar contentHeading"></i>
+                        <div class="rp-date-icon">
+                            <i class="fa fa-calendar"></i>
                         </div>
                         <input type="date" name="fromDate" id="fromDate" (change)="filterData()" [(ngModel)]="fromDate"
-                            class="form-control calendar mb-4 mx-1" />
-                        <div class="mx-1 pt-3">
-                            <i class="fa fa-long-arrow-right contentHeading"></i>
+                            class="form-control calendar" />
+                        <div class="rp-date-icon">
+                            <i class="fa fa-long-arrow-right"></i>
                         </div>
                         <input type="date" name="toDate" id="toDate" (change)="filterData()" [(ngModel)]="toDate"
-                            class="form-control calendar mb-4 mx-1" />
-                            <div class="d-flex align-items-center"> <span class="bi bi-search searchIcon"></span>
+                            class="form-control calendar" />
+                            <div class="rp-search"> <span class="bi bi-search searchIcon"></span>
                         <input class="form-control search" type="text" placeholder="search..."
                             [(ngModel)]="searchText" name="searchText" aria-label="default input example"
                            >
@@ -34,32 +33,32 @@
                 <div class="d-flex">
 
 
-                    <div class="dropdown ms-auto order-first order-sm-last d-flex">
-                        <button class="export-btn dropdown-toggle formrow-inputState form-select select-styled active"
+                    <div class="dropdown ms-auto d-flex">
+                        <button class="btn btn-outline-secondary btn-sm dropdown-toggle export-btn"
                             type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
-                            <p class="mb-0 text-muted"> Export </p>
+                            <p class="mb-0 d-inline"> Export </p>
                         </button>
-                        <ul class="dropdown-menu p-0" aria-labelledby="dropdownMenuButton1" id="dropdown-export">
-                            <li><a class="export-button" (click)="exportToCsv()">CSV</a></li>
-                            <li><a class="export-button" (click)="exportToExcel()">XLS</a></li>
-                            <li><a class="export-button" (click)="exportToPdf()">PDF</a></li>
+                        <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1" id="dropdown-export">
+                            <li><a class="dropdown-item export-button" (click)="exportToCsv()">CSV</a></li>
+                            <li><a class="dropdown-item export-button" (click)="exportToExcel()">XLS</a></li>
+                            <li><a class="dropdown-item export-button" (click)="exportToPdf()">PDF</a></li>
                         </ul>
                     </div>
                 </div>
             </div>
             <div class="table-responsive">
-            <table class="" id="leaveReport" #leaveReport>
+            <table class="table mb-0" id="leaveReport" #leaveReport>
                 <thead>
                     <tr>
                         <th scope="col" [appSort]="leaveList" data-order="desc" data-name="user">Member &nbsp;
-                            <i class="bi bi-arrow-up sort contentHeading"></i>
+                            <i class="bi bi-arrow-up sort"></i>
                         </th>
                         <th scope="col" [appSort]="leaveList" data-order="desc" data-name="name">Leave Type &nbsp;
-                            <i class="bi bi-arrow-up sort contentHeading"></i>
+                            <i class="bi bi-arrow-up sort"></i>
                         </th>
                         <th scope="col" [appSort]="leaveList" data-order="desc" data-name="count">Total
                             &nbsp;
-                            <i class="bi bi-arrow-up sort contentHeading"></i>
+                            <i class="bi bi-arrow-up sort"></i>
                         </th>
                     </tr>
                 </thead>

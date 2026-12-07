@@ -1,0 +1,272 @@
+// Dashboard patterns shared by the admin and employee dashboards.
+
+.dash-header {
+  margin-bottom: var(--hrm-space-5);
+}
+
+.dash-greeting {
+  font-size: 24px !important;
+  line-height: 32px !important;
+  letter-spacing: -0.015em;
+}
+
+.dash-greeting .text-primary {
+  color: var(--hrm-action-text) !important;
+}
+
+.dash-subgreeting {
+  margin: 2px 0 0 !important;
+  color: var(--hrm-muted);
+  font-size: var(--hrm-text-base);
+}
+
+// Header filters carry no validation text.
+.dash-header .mat-mdc-form-field {
+  width: 100%;
+}
+
+.dash-header .mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}
+
+.dash-card.card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--hrm-space-5);
+  transition: border-color var(--hrm-motion) var(--hrm-ease), box-shadow var(--hrm-motion) var(--hrm-ease);
+}
+
+.dash-card.card:hover {
+  border-color: var(--hrm-border-strong);
+  box-shadow: var(--hrm-shadow-sm);
+}
+
+.dash-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hrm-space-2) var(--hrm-space-3);
+  min-height: 36px;
+  margin-bottom: var(--hrm-space-4);
+}
+
+.mat-typography .dash-card-title,
+.dash-card-title {
+  margin: 0;
+  font-family: var(--hrm-font-display);
+  font-size: var(--hrm-text-md);
+  line-height: 22px;
+  font-weight: var(--hrm-weight-semibold);
+  letter-spacing: -0.005em;
+  color: var(--hrm-text);
+  overflow-wrap: anywhere;
+}
+
+.dash-period {
+  width: 132px;
+}
+
+.dash-period .mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}
+
+// Period-over-period change
+.dash-change {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--hrm-space-2);
+  margin: 0 0 var(--hrm-space-2) !important;
+  color: var(--hrm-muted);
+  font-size: var(--hrm-text-sm);
+}
+
+.dash-change br {
+  display: none;
+}
+
+.dash-change .h5 {
+  margin: 0;
+  font-family: var(--hrm-font-display);
+  font-size: var(--hrm-text-xl);
+  line-height: 28px;
+  font-weight: var(--hrm-weight-bold);
+  letter-spacing: -0.01em;
+}
+
+.dash-change .h5:empty {
+  display: none;
+}
+
+.dash-change .text-dark {
+  color: var(--hrm-muted) !important;
+}
+
+.dash-change .mat-icon {
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+  line-height: 16px;
+}
+
+.dash-card--time hr {
+  margin: var(--hrm-space-2) 0 var(--hrm-space-3);
+}
+
+.dash-totals {
+  margin-top: auto;
+  padding-top: var(--hrm-space-3);
+  border-top: 1px solid var(--hrm-border);
+}
+
+.dash-totals .col-5 {
+  flex: 1 1 0;
+  width: auto;
+}
+
+.dash-totals .col-5 + .col-5 {
+  border-left: 1px solid var(--hrm-border);
+}
+
+.dash-totals .p-2 {
+  text-align: center !important;
+}
+
+.mat-typography .dash-totals h2,
+.dash-totals h2 {
+  margin: 0;
+  font-size: var(--hrm-text-xl);
+  line-height: 28px;
+  font-weight: var(--hrm-weight-bold);
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+// Project / task lists
+.dash-card .table-responsive {
+  border: 0;
+  border-radius: 0;
+}
+
+.dash-card .table > tbody > tr.sticky-top > td {
+  background: var(--hrm-surface-subtle);
+  color: var(--hrm-text);
+  font-size: var(--hrm-text-sm);
+}
+
+.dash-card .table > thead > tr > th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.dash-card > .sticky-top {
+  padding: 6px 0;
+  background: var(--hrm-surface);
+  color: var(--hrm-text);
+  font-size: var(--hrm-text-sm);
+}
+
+.dash-card .custom-progress {
+  height: 6px !important;
+}
+
+// Chart legends
+.chart-badge {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border: 0 !important;
+  border-radius: 50%;
+}
+
+.dash-card .chart-legend {
+  gap: var(--hrm-space-3) var(--hrm-space-5) !important;
+  margin-top: var(--hrm-space-3);
+}
+
+.dash-card .chart-legend span {
+  color: var(--hrm-muted);
+  font-size: var(--hrm-text-xs);
+}
+
+.mat-typography .dash-card .chart-legend h3,
+.dash-card .chart-legend h3 {
+  margin: 2px 0 0;
+  font-size: var(--hrm-text-md);
+  font-weight: var(--hrm-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+// Empty state
+.dash-empty {
+  flex-direction: column;
+  flex: 1 1 auto;
+  gap: var(--hrm-space-2);
+  min-height: 160px;
+  padding: var(--hrm-space-5) var(--hrm-space-4);
+  text-align: center;
+}
+
+.dash-empty::before {
+  content: 'insights';
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--hrm-surface-sunken);
+  color: var(--hrm-text-disabled);
+  font-family: 'Material Symbols Rounded';
+  font-size: 22px;
+  font-feature-settings: 'liga';
+  line-height: 1;
+}
+
+.dash-empty p {
+  margin: 0 !important;
+  color: var(--hrm-muted) !important;
+  font-size: var(--hrm-text-sm);
+}
+
+// Subscription summary (admin)
+.subscription-card.card {
+  background: var(--hrm-surface);
+  margin-bottom: var(--hrm-space-5);
+}
+
+.subscription-card .row {
+  row-gap: var(--hrm-space-3);
+}
+
+.dash-subtile.card {
+  padding: var(--hrm-space-4);
+  background: var(--hrm-surface-subtle);
+  box-shadow: none;
+}
+
+.dash-subtile .text-muted {
+  margin-bottom: var(--hrm-space-1);
+  font-size: var(--hrm-text-xs);
+  font-weight: var(--hrm-weight-medium);
+}
+
+.mat-typography .dash-subtile h3,
+.dash-subtile h3 {
+  font-size: var(--hrm-text-base);
+  line-height: 22px;
+  font-weight: var(--hrm-weight-semibold);
+}
+
+@media (max-width: 767.98px) {
+  .dash-greeting {
+    font-size: 20px !important;
+    line-height: 28px !important;
+  }
+
+  .dash-card.card {
+    padding: var(--hrm-space-4);
+  }
+}

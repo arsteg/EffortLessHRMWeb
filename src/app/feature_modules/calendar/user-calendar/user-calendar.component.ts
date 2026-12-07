@@ -113,8 +113,8 @@ export class UserCalendarComponent {
           title: holiday.label || holiday.holidayName || 'Holiday',
           start: holiday.date,
           end: holiday.date,
-          backgroundColor: '#28a745',
-          borderColor: '#28a745',
+          backgroundColor: 'var(--hrm-success-solid)',
+          borderColor: 'var(--hrm-success-solid)',
           textColor: '#ffffff',
           allDay: true,
           extendedProps: { type: 'holiday' }
@@ -195,9 +195,9 @@ export class UserCalendarComponent {
             title: 'Week Off',
             start: dateStr,
             end: dateStr,
-            backgroundColor: '#adb5bd',
-            borderColor: '#6c757d',
-            textColor: '#212529',
+            backgroundColor: 'var(--hrm-neutral-bg)',
+            borderColor: 'var(--hrm-neutral-border)',
+            textColor: 'var(--hrm-neutral)',
             allDay: true,
             extendedProps: { type: 'weekoff' }
           });
@@ -220,18 +220,18 @@ export class UserCalendarComponent {
     const isWeeklyOffPartOfLeave = leaveCategory?.isWeeklyOffLeavePartOfNumberOfDaysTaken || false;
     const isHolidayPartOfLeave = leaveCategory?.isAnnualHolidayLeavePartOfNumberOfDaysTaken || false;
 
-    let backgroundColor = '#ffc107'; // default yellow for pending
-    let borderColor = '#ffc107';
+    let backgroundColor = 'var(--hrm-warning-solid)'; // default amber for pending
+    let borderColor = 'var(--hrm-warning-solid)';
 
     if (status === 'approved') {
-      backgroundColor = '#17a2b8';
-      borderColor = '#17a2b8';
+      backgroundColor = 'var(--hrm-info-solid)';
+      borderColor = 'var(--hrm-info-solid)';
     } else if (status === 'rejected') {
-      backgroundColor = '#dc3545';
-      borderColor = '#dc3545';
+      backgroundColor = 'var(--hrm-danger-solid)';
+      borderColor = 'var(--hrm-danger-solid)';
     } else if (status === 'cancelled') {
-      backgroundColor = '#6c757d';
-      borderColor = '#6c757d';
+      backgroundColor = 'var(--hrm-ink-500)';
+      borderColor = 'var(--hrm-ink-500)';
     }
 
     const startDate = new Date(leave.startDate);

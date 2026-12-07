@@ -1,5 +1,5 @@
-:host ::ng-deep .pagination .ngx-pagination .current {
-    background: #76bc21 !important;
-    border: transparent !important;
-    border-radius: 20px !important;
-  }
+.holiday-year {
+  width: auto;
+  min-width: 180px;
+  max-width: 100%;
+}

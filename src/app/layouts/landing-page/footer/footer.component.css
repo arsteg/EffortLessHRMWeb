@@ -1,5 +1,32 @@
+section {
+  border-top: 1px solid var(--hrm-border);
+  background: var(--hrm-surface);
+}
+
+hr {
+  margin: var(--hrm-space-6) 0;
+}
+
 footer {
-  a {
-    border: 1px solid var(--orange-30);
-  }
+  align-items: center;
+  row-gap: var(--hrm-space-4);
+}
+
+footer a {
+  border: 1px solid var(--hrm-border);
+  transition: background-color var(--hrm-motion) var(--hrm-ease), border-color var(--hrm-motion) var(--hrm-ease);
+}
+
+footer a:hover {
+  border-color: var(--hrm-action-border);
+  background: var(--hrm-action-soft);
+}
+
+footer img {
+  max-width: 100%;
+  height: auto;
+}
+
+footer img + img {
+  margin-left: var(--hrm-space-2);
 }

@@ -115,11 +115,11 @@ export class DashboardComponent extends StatefulComponent implements OnInit, OnD
     const html = document.getElementsByTagName('html')[0];
     this.styles = getComputedStyle(html);
     this.colorScheme.domain = [
-      this.styles.getPropertyValue('--orange-10'),
-      this.styles.getPropertyValue('--orange-30'),
-      this.styles.getPropertyValue('--orange-60'),
-      this.styles.getPropertyValue('--green'),
-      this.styles.getPropertyValue('--red')
+      this.styles.getPropertyValue('--hrm-chart-1'),
+      this.styles.getPropertyValue('--hrm-chart-2'),
+      this.styles.getPropertyValue('--hrm-chart-3'),
+      this.styles.getPropertyValue('--hrm-chart-4'),
+      this.styles.getPropertyValue('--hrm-chart-5')
     ];
     this.timeSpentCardHeight = this.timeSpentCard?.nativeElement?.offsetHeight - 108;
     // Commit dimensions measured after view creation before the development check.

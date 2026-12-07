@@ -1,0 +1,9 @@
+:host {
+  display: block;
+}
+
+.payments-panel {
+  padding: var(--hrm-space-5);
+  color: var(--hrm-text-secondary);
+  font-size: var(--hrm-text-base);
+}

@@ -37,11 +37,11 @@
 
   <div mat-dialog-content>
     <form [formGroup]="updateExpenseReport" (ngSubmit)="updateCancelledReport()">
-      <h4>{{'expenses.cancel_msg' | translate}}</h4>
+      <p class="mb-0">{{'expenses.cancel_msg' | translate}}</p>
 
-      <div mat-dialog-actions>
-        <button mat-flat-button mat-dialog-close>{{'expenses.no' | translate}}</button>
-        <button mat-flat-button color="primary" class="ms-auto" type="submit">{{'expenses.yes' | translate}}</button>
+      <div mat-dialog-actions class="px-0 pb-0">
+        <button mat-stroked-button mat-dialog-close>{{'expenses.no' | translate}}</button>
+        <button mat-flat-button color="primary" type="submit">{{'expenses.yes' | translate}}</button>
       </div>
     </form>
   </div>

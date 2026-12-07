@@ -1,5 +1,5 @@
 <div class="">
-    <div><label>{{selectedPayroll?.month}}-{{selectedPayroll?.year}} | {{'payroll.income_tax' | translate}}</label>
+    <div class="pb-2"><label class="hrm-card-title">{{selectedPayroll?.month}}-{{selectedPayroll?.year}} | {{'payroll.income_tax' | translate}}</label>
     </div>
 
     <hrm-table [data]="incomeTax" [columns]="columns" [showSearch]="true"></hrm-table>

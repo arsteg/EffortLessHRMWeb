@@ -1,38 +1,40 @@
-<h3>Realtime Monitoring</h3>
+<div class="hrm-page-header">
+  <h3 class="hrm-page-title">Realtime Monitoring</h3>
+</div>
 
-<div class="row">
-  <div class="col-12 col-md-4 mb-2">
-    <div class="card">
-      <div class="d-flex align-items-center justify-content-between flex-wrap">
-        <div class="text-muted">Number of Members</div>
+<div class="row g-3">
+  <div class="col-12 col-md-4">
+    <div class="hrm-stat">
+      <div class="rt-stat-head">
+        <div class="hrm-stat-label">Number of Members</div>
         <mat-icon class="text-muted">group</mat-icon>
       </div>
-      <div class="h3">{{ realtime?.totalMember }}</div>
+      <div class="hrm-stat-value">{{ realtime?.totalMember }}</div>
     </div>
   </div>
 
-  <div class="col-12 col-md-4 mb-2">
-    <div class="card">
-      <div class="d-flex justify-content-between align-items-center flex-wrap">
-        <div class="text-muted">Working Now</div>
-        <mat-icon class="text-success">circle</mat-icon>
+  <div class="col-12 col-md-4">
+    <div class="hrm-stat">
+      <div class="rt-stat-head">
+        <div class="hrm-stat-label">Working Now</div>
+        <mat-icon class="text-success rt-dot hrm-icon-filled">circle</mat-icon>
       </div>
-      <div class="h3">{{ realtime?.activeMember }}</div>
+      <div class="hrm-stat-value">{{ realtime?.activeMember }}</div>
     </div>
   </div>
 
-  <div class="col-12 col-md-4 mb-2">
-    <div class="card">
-      <div class="d-flex justify-content-between align-items-center flex-wrap">
-        <div class="text-muted">Currently Non-Productive</div>
-        <mat-icon class="text-danger">circle</mat-icon>
+  <div class="col-12 col-md-4">
+    <div class="hrm-stat">
+      <div class="rt-stat-head">
+        <div class="hrm-stat-label">Currently Non-Productive</div>
+        <mat-icon class="text-danger rt-dot hrm-icon-filled">circle</mat-icon>
       </div>
-      <div class="h3">{{ realtime?.totalNonProductiveMember }}</div>
+      <div class="hrm-stat-value">{{ realtime?.totalNonProductiveMember }}</div>
     </div>
   </div>
 </div>
 
-<div class="d-flex justify-content-end align-items-center">
+<div class="rt-actions">
   <button mat-stroked-button *ngIf="showAllUserLiveButton" (click)="multipleUserLiveScreen()">
     All Users Live Screen
   </button>

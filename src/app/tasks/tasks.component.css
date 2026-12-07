@@ -1,136 +1,484 @@
-
-
-.position-absolute {
-  position: absolute !important;
+/* ---- Filters / toolbar ------------------------------------------------------ */
+.tk-toolbar {
+  align-items: flex-start;
+  margin-bottom: var(--hrm-space-2);
 }
 
-.position-relative {
-  position: relative !important;
+.tk-toolbar mat-form-field {
+  flex: 1 1 180px;
+  max-width: 260px;
 }
 
-.comments-count {
-  background-color: var(--hrm-success, #487c17);
-  color: #ffffff;
-  min-width: 20px;
-  max-width: 50px;
-  padding: 0 2px;
-  font-family: Poppins;
-  font-weight: 500;
-  font-size: 12px;
-  line-height: 18px;
-  display: flex;
+.tk-toolbar .tk-toolbar-search {
+  margin-left: auto;
+}
+
+.tk-toolbar > button {
+  margin-top: 2px;
+}
+
+.tk-view-toggle-label {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  border-radius: 3.12px;
-  right: 5px;
-  top: -3px;
+  gap: var(--hrm-space-2);
 }
 
-.deleteTaskAttachment {
-  font-size: smaller;
+/* ---- List view ---------------------------------------------------------------- */
+.tk-table td {
+  vertical-align: middle;
+  font-size: var(--hrm-text-base);
 }
 
-.chkbox input {
-  height: 25px;
-  width: 25px;
-  border: 2px solid var(--primarycolor);
-  border-radius: 5px;
-}
-
-.task-card {
+.tk-table th {
+  white-space: nowrap;
   cursor: pointer;
 }
 
-.task-card:hover {
-  background: #f1effd
+.tk-key {
+  color: var(--hrm-muted);
+  font-size: var(--hrm-text-sm);
+  font-weight: var(--hrm-weight-medium);
+  white-space: nowrap;
 }
 
-.taskToDo {
-  border-left: 3px solid #3f51b5;
+.tk-task-name {
+  min-width: 220px;
+  max-width: 360px;
+  color: var(--hrm-text);
+  font-weight: var(--hrm-weight-medium);
+  cursor: pointer;
+  transition: color var(--hrm-motion) var(--hrm-ease);
 }
 
-.taskInProgress {
-  border-left: 3px solid #ffd900;
+.tk-task-name:hover {
+  color: var(--hrm-action-text);
 }
 
-.taskDone {
-  border-left: 3px solid #09e909
+.tk-due {
+  white-space: nowrap;
 }
 
-.taskClosed {
-  border-left: 3px solid grey
+.tk-picker {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
 }
 
-.edit-taskBoard {
-  background: #b4e9b4;
-  padding: 7px 8px;
-  border-radius: 100%;
+.tk-status-icon {
+  font-size: 11px;
 }
 
-.delete-taskBoard {
-  padding: 7px 8px;
-  border-radius: 100%;
-  background: rgb(248, 171, 171)
+.tk-status--todo {
+  background: var(--hrm-pending-bg);
+  border-color: var(--hrm-pending-border);
+  color: var(--hrm-pending);
 }
 
-.boardAction {
-  height: 30px;
+.tk-status--progress {
+  background: var(--hrm-info-bg);
+  border-color: var(--hrm-info-border);
+  color: var(--hrm-info);
+}
+
+.tk-status--done {
+  background: var(--hrm-success-bg);
+  border-color: var(--hrm-success-border);
+  color: var(--hrm-success);
+}
+
+.tk-status--closed {
+  background: var(--hrm-neutral-bg);
+  border-color: var(--hrm-neutral-border);
+  color: var(--hrm-neutral);
+}
+
+.tk-status--active {
+  background: var(--hrm-action-soft);
+  border-color: var(--hrm-action-border);
+  color: var(--hrm-action-text);
+}
+
+.tk-comments {
+  position: relative;
+  display: inline-flex;
+}
+
+.comments-count {
+  top: -6px;
+  right: -10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  max-width: 50px;
+  padding: 0 4px;
+  border-radius: var(--hrm-radius-pill);
+  background-color: var(--hrm-success-solid);
+  color: #fff;
+  font-size: var(--hrm-text-xs);
+  font-weight: var(--hrm-weight-semibold);
+  line-height: 18px;
+}
+
+.tk-people {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--hrm-space-2);
+  white-space: nowrap;
+}
+
+.tk-people .letter {
+  margin-left: 0;
+}
+
+/* ---- Board view --------------------------------------------------------------- */
+.tk-board-title {
+  margin: var(--hrm-space-4) 0 0;
+  color: var(--hrm-text);
+  font-size: var(--hrm-text-lg);
+  font-weight: var(--hrm-weight-semibold);
+}
+
+.tk-column {
+  height: 100%;
+  padding: var(--hrm-space-3);
+  border: 1px solid var(--hrm-border);
+  border-top: 3px solid var(--hrm-border-strong);
+  border-radius: var(--hrm-radius-lg);
+  background: var(--hrm-surface-sunken);
+}
+
+.tk-column--todo {
+  border-top-color: var(--hrm-pending-solid);
+}
+
+.tk-column--progress {
+  border-top-color: var(--hrm-info-solid);
+}
+
+.tk-column--done {
+  border-top-color: var(--hrm-success-solid);
+}
+
+.tk-column--closed {
+  border-top-color: var(--hrm-border-strong);
+}
+
+.tk-column-header {
+  display: flex;
+  align-items: center;
+  gap: var(--hrm-space-2);
+  padding: var(--hrm-space-1) var(--hrm-space-1) var(--hrm-space-3);
+}
+
+.tk-column-title {
+  margin: 0;
+  color: var(--hrm-text-secondary);
+  font-size: var(--hrm-text-xs);
+  font-weight: var(--hrm-weight-semibold);
+  letter-spacing: 0.04em;
 }
 
 .taskBoard {
-  max-height: 27em;
+  max-height: 60vh;
   overflow-y: auto;
+}
+
+.taskBoard > ul {
+  margin-bottom: 0;
+}
+
+.tk-card {
+  display: block;
+  padding: var(--hrm-space-3);
+  border: 1px solid var(--hrm-border);
+  border-radius: var(--hrm-radius-md);
+  background: var(--hrm-surface);
+  box-shadow: var(--hrm-shadow-xs);
+  transition: border-color var(--hrm-motion) var(--hrm-ease), box-shadow var(--hrm-motion) var(--hrm-ease);
+}
+
+.tk-card:hover {
+  border-color: var(--hrm-border-strong);
+  box-shadow: var(--hrm-shadow-sm);
+}
+
+.tk-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--hrm-space-2);
+}
+
+.tk-card-title {
+  min-width: 0;
+  color: var(--hrm-text);
+  font-size: var(--hrm-text-base);
+  font-weight: var(--hrm-weight-medium);
+  line-height: 20px;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.tk-card-title:hover {
+  color: var(--hrm-action-text);
+}
+
+.boardAction {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 2px;
+  margin-left: auto;
+}
+
+.tk-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--hrm-radius-sm);
+  background: transparent;
+  color: var(--hrm-muted);
+  cursor: pointer;
+  transition: background-color var(--hrm-motion) var(--hrm-ease), color var(--hrm-motion) var(--hrm-ease);
+}
+
+.tk-icon-btn mat-icon {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+  line-height: 18px;
+}
+
+.tk-icon-btn:hover {
+  background: var(--hrm-surface-hover);
+  color: var(--hrm-text);
+}
+
+.tk-icon-btn--danger:hover {
+  background: var(--hrm-danger-bg);
+  color: var(--hrm-danger);
+}
+
+.tk-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hrm-space-1);
+  margin-top: var(--hrm-space-1);
+  color: var(--hrm-muted);
+  font-size: var(--hrm-text-xs);
+}
+
+.tk-card-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hrm-space-2);
+  margin-top: var(--hrm-space-3);
+}
+
+.tk-pill-btn {
+  height: 26px !important;
+  min-width: 0;
+  padding: 0 10px;
+  border: 1px solid var(--hrm-neutral-border);
+  border-radius: var(--hrm-radius-pill);
+  background-color: var(--hrm-neutral-bg) !important;
+  color: var(--hrm-neutral) !important;
+  font-size: var(--hrm-text-xs);
+  font-weight: var(--hrm-weight-semibold);
+}
+
+.tk-pill-btn.success-btn {
+  border-color: var(--hrm-success-border);
+  background-color: var(--hrm-success-bg) !important;
+  color: var(--hrm-success) !important;
+}
+
+.tk-pill-btn.warning-btn {
+  border-color: var(--hrm-warning-border);
+  background-color: var(--hrm-warning-bg) !important;
+  color: var(--hrm-warning) !important;
+}
+
+.tk-pill-btn.delete-btn {
+  border-color: var(--hrm-danger-border);
+  background-color: var(--hrm-danger-bg) !important;
+  color: var(--hrm-danger) !important;
+}
+
+.tk-pill-btn.tk-status--todo {
+  border-color: var(--hrm-pending-border);
+  background-color: var(--hrm-pending-bg) !important;
+  color: var(--hrm-pending) !important;
+}
+
+.tk-pill-btn.tk-status--progress {
+  border-color: var(--hrm-info-border);
+  background-color: var(--hrm-info-bg) !important;
+  color: var(--hrm-info) !important;
+}
+
+.tk-pill-btn.tk-status--done {
+  border-color: var(--hrm-success-border);
+  background-color: var(--hrm-success-bg) !important;
+  color: var(--hrm-success) !important;
+}
+
+.tk-pill-btn.tk-status--active {
+  border-color: var(--hrm-action-border);
+  background-color: var(--hrm-action-soft) !important;
+  color: var(--hrm-action-text) !important;
+}
+
+/* inline "add task" form inside a board column */
+.add-task-container {
+  margin-top: var(--hrm-space-3);
+  padding: var(--hrm-space-3);
+  border: 1px solid var(--hrm-border);
+  border-radius: var(--hrm-radius-md);
+  background: var(--hrm-surface);
+}
+
+.add-task-container label {
+  display: block;
+  margin: var(--hrm-space-3) 0 var(--hrm-space-1);
+  color: var(--hrm-text-secondary);
+  font-size: var(--hrm-text-xs);
+  font-weight: var(--hrm-weight-medium);
+}
+
+.add-task-container .custom-select {
+  width: 100%;
+}
+
+.add-task-container button[type='submit'] {
+  margin-top: var(--hrm-space-3);
+}
+
+.tk-add-close {
+  display: inline-flex;
+  align-items: center;
+  color: var(--hrm-muted);
+  cursor: pointer;
+}
+
+.tk-add-close:hover {
+  color: var(--hrm-text);
 }
 
 .newTaskBoard,
 .newTaskBoard:focus-visible {
+  min-width: 0;
+  padding: var(--hrm-space-1) 0;
   border: none;
+  border-bottom: 1px solid var(--hrm-border-strong);
   outline: none;
+  background: transparent;
+  color: var(--hrm-text);
+  font-size: var(--hrm-text-base);
 }
 
-.card {
-  border-radius: var(--size-6);
-  padding: var(--size-16) var(--size-12) !important;
+.newTaskBoard:focus-visible {
+  border-bottom-color: var(--hrm-action);
 }
 
-.dropdown-item:hover {
-  background: none;
-}
-
-.dropdown-menu li {
+.tk-add-task {
+  width: 100%;
+  margin-top: var(--hrm-space-2);
+  padding: var(--hrm-space-2);
+  border: 1px dashed var(--hrm-border-strong);
+  border-radius: var(--hrm-radius-md);
+  background: transparent;
+  color: var(--hrm-muted);
+  font-size: var(--hrm-text-sm);
+  font-weight: var(--hrm-weight-medium);
   cursor: pointer;
+  transition: border-color var(--hrm-motion) var(--hrm-ease), color var(--hrm-motion) var(--hrm-ease),
+    background-color var(--hrm-motion) var(--hrm-ease);
+}
+
+.tk-add-task:hover {
+  border-color: var(--hrm-action);
+  background: var(--hrm-action-soft);
+  color: var(--hrm-action-text);
+}
+
+/* ---- Create dialog ------------------------------------------------------------ */
+.tk-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hrm-space-3);
+}
+
+.tk-field-label {
+  display: block;
+  margin-bottom: var(--hrm-space-1);
+  color: var(--hrm-text-secondary);
+  font-size: var(--hrm-text-sm);
+  font-weight: var(--hrm-weight-medium);
 }
 
 .attach {
+  display: inline-block;
+  margin: 0;
   cursor: pointer;
 }
 
-.btn-outline-primary {
-  color: #76bc21 !important;
-  border: 0px !important
+.tk-file-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hrm-space-2);
+  margin: var(--hrm-space-2) 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-.taskFormBody {
-  overflow-y: scroll;
-  height: 50vh;
+.tk-file-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hrm-space-1);
+  max-width: 100%;
+  padding: 2px 6px 2px 10px;
+  border: 1px solid var(--hrm-border);
+  border-radius: var(--hrm-radius-pill);
+  background: var(--hrm-surface-subtle);
+  font-size: var(--hrm-text-sm);
+  overflow-wrap: anywhere;
+  cursor: pointer;
 }
 
-.mdc-button .mdc-button__label {
-  display: flex !important;
+.tk-file-list mat-icon {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+  line-height: 18px;
 }
 
-.togglelist_btn {
-  color: #647299;
-  padding: 23px 15px;
+/* ---- Delete modal --------------------------------------------------------------- */
+.tk-confirm-text {
+  margin: var(--hrm-space-4) 0 0;
+  color: var(--hrm-text-secondary);
+  font-size: var(--hrm-text-md);
+  font-weight: var(--hrm-weight-regular);
 }
 
-.search_btn {
-  position: relative;
-  top: -5px;
+.tk-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--hrm-space-2);
+  margin-top: var(--hrm-space-5);
 }
 
-@media (min-width: 576px) {
-  .modal-dialog {
-    min-width: 60vw !important;
+@media (max-width: 575.98px) {
+  .tk-toolbar mat-form-field {
+    max-width: none;
+  }
+
+  .tk-toolbar .tk-toolbar-search {
+    margin-left: 0;
   }
 }

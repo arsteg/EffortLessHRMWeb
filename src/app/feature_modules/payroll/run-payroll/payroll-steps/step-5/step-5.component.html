@@ -1,6 +1,6 @@
 <div class="">
 
-    <div><label>{{selectedPayroll?.month}}-{{selectedPayroll?.year}} | {{'payroll.manual_Arrears' | translate}}</label>
+    <div class="pb-2"><label class="hrm-card-title">{{selectedPayroll?.month}}-{{selectedPayroll?.year}} | {{'payroll.manual_Arrears' | translate}}</label>
     </div>
     <div class="position-relative">
         <div class="position-absolute end-0 d-flex gap-2 mt-1">
@@ -99,8 +99,8 @@
                     </mat-form-field>
                 </div>
             </div>
-            <div class="d-flex justify-content-between mt-3">
-                <button mat-flat-button type="button" (click)="closeDialog()">{{'payroll.cancel' | translate}}</button>
+            <div class="d-flex justify-content-end gap-2 mt-3">
+                <button mat-stroked-button type="button" (click)="closeDialog()">{{'payroll.cancel' | translate}}</button>
                 <button mat-flat-button color="primary" type="submit" [disabled]="isSubmitted">{{'payroll.save' |
                     translate}}</button>
             </div>
@@ -117,8 +117,8 @@
                 (click)="modal.close('Escape clicked')"></button>
         </div>
     </div>
-    <div class="d-flex justify-content-between">
-        <button mat-flat-button type="button">{{'payroll.no' | translate}}</button>
+    <div class="d-flex justify-content-end gap-2">
+        <button mat-stroked-button type="button">{{'payroll.no' | translate}}</button>
         <button mat-flat-button type="submit" color="primary">{{'payroll.yes' | translate}}</button>
     </div>
 </ng-template>
@@ -132,8 +132,8 @@
                 (click)="modal.close('Escape clicked')"></button>
         </div>
     </div>
-    <div class="d-flex justify-content-between">
-        <button mat-flat-button type="button">{{'payroll.no' | translate}}</button>
+    <div class="d-flex justify-content-end gap-2">
+        <button mat-stroked-button type="button">{{'payroll.no' | translate}}</button>
         <button mat-flat-button type="submit" color="primary">{{'payroll.yes' | translate}}</button>
     </div>
 </ng-template>

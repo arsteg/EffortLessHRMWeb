@@ -1,3 +1,100 @@
-img {
-    max-width:100px;
+.app-search {
+    width: 240px;
+    max-width: 100%;
+}
+
+.app-icon {
+    width: 32px;
+    height: 32px;
+    max-width: 100%;
+    object-fit: contain;
+    border-radius: var(--hrm-radius-sm);
+}
+
+.highlight {
+    display: none;
+}
+
+.app-grip {
+    color: var(--hrm-muted);
+    font-size: 18px;
+}
+
+.app-row-menu {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--hrm-radius-md);
+    color: var(--hrm-muted);
+    font-size: 20px;
+    cursor: pointer;
+    transition: background-color var(--hrm-motion) var(--hrm-ease), color var(--hrm-motion) var(--hrm-ease);
+}
+
+.app-row-menu:hover {
+    background: var(--hrm-surface-hover);
+    color: var(--hrm-text);
+}
+
+.app-menu-item {
+    display: flex;
+    align-items: center;
+    gap: var(--hrm-space-2);
+    padding: var(--hrm-space-2) var(--hrm-space-3);
+    color: var(--hrm-text);
+    font-size: var(--hrm-text-base);
+    cursor: pointer;
+    transition: background-color var(--hrm-motion) var(--hrm-ease);
+}
+
+.app-menu-item:hover {
+    background: var(--hrm-surface-hover);
+}
+
+.app-menu-icon {
+    color: var(--hrm-muted);
+    font-size: 18px;
+}
+
+.app-menu-icon--danger {
+    color: var(--hrm-danger);
+}
+
+.app-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--hrm-space-3);
+    padding-bottom: var(--hrm-space-3);
+    margin-bottom: var(--hrm-space-4);
+    border-bottom: 1px solid var(--hrm-border);
+}
+
+.app-modal-header .modal-title {
+    margin: 0;
+    font-size: var(--hrm-text-lg);
+    font-weight: var(--hrm-weight-semibold);
+    color: var(--hrm-text);
+}
+
+.app-radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--hrm-space-1) var(--hrm-space-2);
+}
+
+.app-confirm-text {
+    margin: 0;
+    color: var(--hrm-text-secondary);
+    font-size: var(--hrm-text-base);
+}
+
+.app-modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--hrm-space-2);
+    margin-top: var(--hrm-space-5);
 }

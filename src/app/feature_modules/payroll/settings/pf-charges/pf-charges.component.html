@@ -1,8 +1,8 @@
 <div class="main-content">
-  <div class="container">
-    <div class="tableContainer bg-white py-2">
-      <div class="d-flex align-items-center px-2 py-1">
-        <button mat-flat-button color="accent" class="rounded-pill" (click)="openDialog()">Add</button>
+  <div class="container-fluid">
+    <div>
+      <div class="d-flex justify-content-end mb-2">
+        <button mat-flat-button color="primary" (click)="openDialog()">Add</button>
       </div>
       <hrm-table
         [data]="pfCharges"
@@ -27,9 +27,9 @@
         <input matInput type="number" formControlName="percentage" required>
       </mat-form-field>
 
-      <mat-dialog-actions>
-        <button mat-button type="button" (click)="dialog.closeAll()">Cancel</button>
-        <button mat-button type="submit" [disabled]="!pfChargeForm.valid">Create</button>
+      <mat-dialog-actions class="d-flex justify-content-end gap-2 px-0">
+        <button mat-stroked-button type="button" (click)="dialog.closeAll()">Cancel</button>
+        <button mat-flat-button color="primary" type="submit" [disabled]="!pfChargeForm.valid">Create</button>
       </mat-dialog-actions>
     </form>
   </mat-dialog-content>

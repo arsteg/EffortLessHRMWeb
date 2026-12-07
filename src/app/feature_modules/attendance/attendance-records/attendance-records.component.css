@@ -1,68 +1,77 @@
-.checkIcon {
-    color: #64b53f;
+/* Status colours: one semantic token per attendance state, shared by the
+   legend swatches and the day marks so they always match. */
+.ar-present { --ar-color: var(--hrm-success-solid); }
+.ar-absent { --ar-color: var(--hrm-danger-solid); }
+.ar-incomplete { --ar-color: var(--hrm-warning-solid); }
+.ar-halfday { --ar-color: var(--hrm-info-solid); }
+.ar-weeklyoff { --ar-color: var(--hrm-text); }
+.ar-holiday { --ar-color: var(--hrm-muted); }
+.ar-leave { --ar-color: var(--hrm-action); }
+.ar-halfleave { --ar-color: var(--hrm-pending-solid); }
+
+.ar-actions {
+  gap: var(--hrm-space-2);
+  min-height: 56px;
 }
 
-.absentIcon {
-    color: #f41e0c;
+.ar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hrm-space-2) var(--hrm-space-4);
+  margin: var(--hrm-space-2) 0 var(--hrm-space-4);
+  color: var(--hrm-text-secondary);
+  font-size: var(--hrm-text-sm);
 }
 
-.in-outIcon {
-    color: #9fe78c;
-}
-.incompleteIcon{
-    color: #f4b146;
-}
-
-.halfDayIcon {
-    color: #46d1f4;
+.ar-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hrm-space-2);
 }
 
-.weeklyOffIcon {
-    color: #159297;
-}
-.holidayIcon{
-    color: #c247fc;
-}
-
-.leaveIcon {
-    color: #fa6ec4;
-}
-.not-applicableIcon {
-    color: #434240;
+.ar-swatch {
+  width: 4px;
+  height: 16px;
+  border-radius: var(--hrm-radius-pill);
+  background: var(--ar-color);
+  flex: 0 0 auto;
 }
 
-.table-wrapper {
-    overflow-x: auto;
-    white-space: nowrap;
-  }
-  
-  table {
-    width: 100%;
-    border-collapse: collapse;
-  }
-  
-  th, td {
-    padding: 8px 16px;
-    text-align: left;
-  }
-  
-  th:first-child, td:first-child {
-    position: sticky;
-    left: 0;
-    /* background-color: white;  */
-    z-index: 1; 
-    /* box-shadow: 2px 0px 5px rgba(0, 0, 0, 0.1); */
-  }
-  
-  /* th:last-child, td:last-child {
-    position: sticky;
-    right: 0;
-    background-color: white;
-    z-index: 1;
-    box-shadow: -2px 0px 5px rgba(0, 0, 0, 0.1);
-  } */
+.ar-swatch.ar-na {
+  width: 16px;
+  border: 1px solid var(--hrm-border-strong);
+  border-radius: var(--hrm-radius-xs);
+  background: transparent;
+}
 
+.ar-table {
+  white-space: nowrap;
+}
 
-.border-half-leave {
-    border-color: #6f42c1 !important; /* Custom Purple/Teal color */
+.ar-sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.ar-table th:first-child,
+.ar-table td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--hrm-surface) !important;
+}
+
+.ar-table thead th:first-child {
+  background: var(--hrm-surface-subtle) !important;
+}
+
+.ar-mark {
+  display: inline-block;
+  min-width: 24px;
+  padding: 0 4px 1px;
+  border-bottom: 2px solid var(--ar-color);
+  font-size: var(--hrm-text-sm);
+  font-weight: var(--hrm-weight-semibold);
+  line-height: 20px;
 }

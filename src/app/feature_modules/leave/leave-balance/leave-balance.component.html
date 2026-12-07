@@ -1,9 +1,9 @@
-<div class="pt-4">
-    <div class="bg-white mt-0 py-2 px-3">
+<div class="pt-3">
+    <div>
         <form [formGroup]="leaveBalanceForm" (ngSubmit)="getLeaveBalance()">
-            <div class="row m-0">
+            <div class="row g-3">
                 <ng-container *ngIf="portalView == 'admin'">
-                    <div class="form-group col-md-3">
+                    <div class="form-group col-12 col-sm-6 col-lg-3">
                         <mat-form-field class="w-100">
                             <mat-label>{{ 'leave.selectEmployee' | translate }}</mat-label>
                             <mat-select name="users" formControlName="user">
@@ -18,7 +18,7 @@
                     </div>
                 </ng-container>
                 <ng-container *ngIf="portalView == 'user' && extractedUrl == 'my-team-balance'">
-                    <div class="form-group col-md-3">
+                    <div class="form-group col-12 col-sm-6 col-lg-3">
                         <mat-form-field class="w-100">
                             <mat-label>{{ 'leave.selectTeamMember' | translate }}</mat-label>
                             <mat-select id="user" name="user" formControlName="user">
@@ -33,7 +33,7 @@
                     </div>
                 </ng-container>
 
-                <div class="form-group col-md-3">
+                <div class="form-group col-12 col-sm-6 col-lg-3">
                     <mat-form-field class="w-100">
                         <mat-label>{{ 'leave.selectLeaveCycle' | translate }}</mat-label>
                         <mat-select formControlName="cycle">
@@ -44,7 +44,7 @@
                     </mat-form-field>
                 </div>
 
-                <div class="form-group col-md-3">
+                <div class="form-group col-12 col-sm-6 col-lg-3">
                     <mat-form-field class="w-100">
                         <mat-label>{{ 'leave.selectLeaveCategory' | translate }}</mat-label>
                         <mat-select formControlName="category">
@@ -55,18 +55,16 @@
                     </mat-form-field>
                 </div>
             </div>
-            <div class="row m-0">
-                <div class="col-12 mt-2">
-                    <hrm-table 
-                        [data]="leaveBalance" 
-                        [isServerSide]="false" 
-                        [columns]="columns" 
-                        [showExport]="'none'" 
-                        [showSearch]="false" 
-                        [totalItems]="totalRecords"
-                    >
-                    </hrm-table>
-                </div>
+            <div class="mt-2">
+                <hrm-table 
+                    [data]="leaveBalance" 
+                    [isServerSide]="false" 
+                    [columns]="columns" 
+                    [showExport]="'none'" 
+                    [showSearch]="false" 
+                    [totalItems]="totalRecords"
+                >
+                </hrm-table>
             </div>
         </form>
     </div>

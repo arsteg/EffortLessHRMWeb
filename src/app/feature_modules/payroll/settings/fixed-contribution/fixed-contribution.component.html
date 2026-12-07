@@ -4,8 +4,8 @@
 } @else {
 
 
-<button mat-flat-button (click)="selectedRecord = null">
-    <mat-icon>keyboard_arrow_left</mat-icon> Back
+<button mat-stroked-button class="mb-3" (click)="selectedRecord = null">
+    <mat-icon>arrow_back</mat-icon> Back
 </button>
 <div class="card">
     <ng-container *ngIf="selectedRecord?.shortName === 'LWF'; else esicTemplate">

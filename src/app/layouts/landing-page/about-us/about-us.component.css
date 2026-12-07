@@ -1,6 +1,11 @@
+:host {
+  display: block;
+  overflow-x: clip;
+}
+
 @keyframes slide-in-left {
   0% {
-    transform: translateX(-1000px);
+    transform: translateX(-64px);
     opacity: 0;
   }
   100% {
@@ -11,7 +16,7 @@
 
 @keyframes slide-in-right {
   0% {
-    transform: translateX(1000px);
+    transform: translateX(64px);
     opacity: 0;
   }
   100% {
@@ -24,24 +29,30 @@
   view-timeline-name: --about-timeline;
 
   p {
-    font-size: var(--size-18);
-    line-height: 1.5;
+    color: var(--hrm-text-secondary);
+    font-size: var(--hrm-text-lg);
+    line-height: 1.6;
+  }
+
+  .sub-title {
+    margin-bottom: var(--hrm-space-5);
+    text-wrap: balance;
   }
 
   .recognition-list {
-    margin: 0 0 var(--size-20);
+    margin: 0 0 var(--hrm-space-5);
     padding: 0;
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: var(--size-12);
+    gap: var(--hrm-space-3);
   }
 
   .recognition-list li {
     position: relative;
-    padding-left: var(--size-24);
-    font-size: var(--size-16);
-    line-height: 1.5;
+    padding-left: var(--hrm-space-6);
+    font-size: 16px;
+    line-height: 1.6;
     color: var(--hrm-text);
   }
 
@@ -56,6 +67,17 @@
     background: var(--hrm-brand);
   }
 }
+
+@media (max-width: 575.98px) {
+  #about-us .sub-title {
+    font-size: 28px !important;
+  }
+
+  #about-us p {
+    font-size: 16px;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .slide-in-left {
     animation: slide-in-left 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;

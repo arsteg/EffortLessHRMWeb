@@ -16,8 +16,8 @@
   <h1 mat-dialog-title>{{ 'payroll._fnf.change_status' | translate}}
     {{selectedStatus | translate  }}</h1>
   <div mat-dialog-content>
-    <div class="d-flex justify-content-between">
-      <button mat-flat-button type="button" (click)="closeAddDialog()">{{ 'payroll.close' | translate }}</button>
+    <div class="d-flex justify-content-end gap-2">
+      <button mat-stroked-button type="button" (click)="closeAddDialog()">{{ 'payroll.close' | translate }}</button>
       <button mat-flat-button type="submit" color="primary" (click)="updatePayrollStatus()">
         {{ 'payroll.submit' | translate }}
       </button>
@@ -26,22 +26,26 @@
 </ng-template>
 
 <div *ngIf="!showFnFPayroll">
-  <button mat-flat-button (click)="goBack()">{{ 'payroll.back' | translate }}</button>
+  <button mat-stroked-button class="mb-3" (click)="goBack()">
+    <mat-icon>arrow_back</mat-icon>{{ 'payroll.back' | translate }}
+  </button>
   <mat-horizontal-stepper orientation="vertical" [linear]="false" #stepper>
     <mat-step>
       <ng-template matStepLabel>{{ 'payroll._fnf.steps.attendance' | translate }}</ng-template>
       <ng-template matStepContent>
         <app-step1 [isSteps]="showFnFSteps" [settledUsers]="settledUser" [selectedFnF]="selectedFnF"></app-step1>
-        <button mat-button matStepperNext>{{ 'payroll.next' | translate }}</button>
+        <div class="d-flex gap-2 mt-3">
+          <button mat-flat-button color="primary" matStepperNext>{{ 'payroll.next' | translate }}</button>
+        </div>
       </ng-template>
     </mat-step>
     <mat-step>
       <ng-template matStepLabel>{{ 'payroll._fnf.steps.variable_pay' | translate }}</ng-template>
       <ng-template matStepContent>
         <app-step2 [isSteps]="showFnFSteps" [settledUsers]="settledUser" [selectedFnF]="selectedFnF"></app-step2>
-        <div>
-          <button mat-button matStepperPrevious>{{ 'payroll.back' | translate }}</button>
-          <button mat-button matStepperNext>{{ 'payroll.next' | translate }}</button>
+        <div class="d-flex gap-2 mt-3">
+          <button mat-stroked-button matStepperPrevious>{{ 'payroll.back' | translate }}</button>
+          <button mat-flat-button color="primary" matStepperNext>{{ 'payroll.next' | translate }}</button>
         </div>
       </ng-template>
     </mat-step>
@@ -49,9 +53,9 @@
       <ng-template matStepLabel>{{ 'payroll._fnf.steps.arrears' | translate }}</ng-template>
       <ng-template matStepContent>
         <app-step3 [isSteps]="showFnFSteps" [settledUsers]="settledUser" [selectedFnF]="selectedFnF"></app-step3>
-        <div>
-          <button mat-button matStepperPrevious>{{ 'payroll.back' | translate }}</button>
-          <button mat-button matStepperNext>{{ 'payroll.next' | translate }}</button>
+        <div class="d-flex gap-2 mt-3">
+          <button mat-stroked-button matStepperPrevious>{{ 'payroll.back' | translate }}</button>
+          <button mat-flat-button color="primary" matStepperNext>{{ 'payroll.next' | translate }}</button>
         </div>
       </ng-template>
     </mat-step>
@@ -59,9 +63,9 @@
       <ng-template matStepLabel>{{ 'payroll._fnf.steps.compensation' | translate }}</ng-template>
       <ng-template matStepContent>
         <app-step4 [isSteps]="showFnFSteps" [settledUsers]="settledUser" [selectedFnF]="selectedFnF"></app-step4>
-        <div>
-          <button mat-button matStepperPrevious>{{ 'payroll.back' | translate }}</button>
-          <button mat-button matStepperNext>{{ 'payroll.next' | translate }}</button>
+        <div class="d-flex gap-2 mt-3">
+          <button mat-stroked-button matStepperPrevious>{{ 'payroll.back' | translate }}</button>
+          <button mat-flat-button color="primary" matStepperNext>{{ 'payroll.next' | translate }}</button>
         </div>
       </ng-template>
     </mat-step>
@@ -69,9 +73,9 @@
       <ng-template matStepLabel>{{ 'payroll._fnf.steps.loans' | translate }}</ng-template>
       <ng-template matStepContent>
         <app-step5 [isSteps]="showFnFSteps" [settledUsers]="settledUser" [selectedFnF]="selectedFnF"></app-step5>
-        <div>
-          <button mat-button matStepperPrevious>{{ 'payroll.back' | translate }}</button>
-          <button mat-button matStepperNext>{{ 'payroll.next' | translate }}</button>
+        <div class="d-flex gap-2 mt-3">
+          <button mat-stroked-button matStepperPrevious>{{ 'payroll.back' | translate }}</button>
+          <button mat-flat-button color="primary" matStepperNext>{{ 'payroll.next' | translate }}</button>
         </div>
       </ng-template>
     </mat-step>
@@ -79,9 +83,9 @@
       <ng-template matStepLabel>{{ 'payroll._fnf.steps.statutory' | translate }}</ng-template>
       <ng-template matStepContent>
         <app-step6 [isSteps]="showFnFSteps" [settledUsers]="settledUser" [selectedFnF]="selectedFnF"></app-step6>
-        <div>
-          <button mat-button matStepperPrevious>{{ 'payroll.back' | translate }}</button>
-          <button mat-button matStepperNext>{{ 'payroll.next' | translate }}</button>
+        <div class="d-flex gap-2 mt-3">
+          <button mat-stroked-button matStepperPrevious>{{ 'payroll.back' | translate }}</button>
+          <button mat-flat-button color="primary" matStepperNext>{{ 'payroll.next' | translate }}</button>
         </div>
       </ng-template>
     </mat-step>
@@ -89,9 +93,9 @@
       <ng-template matStepLabel>{{ 'payroll._fnf.steps.overtime' | translate }}</ng-template>
       <ng-template matStepContent>
         <app-step7 [isSteps]="showFnFSteps" [settledUsers]="settledUser" [selectedFnF]="selectedFnF"></app-step7>
-        <div>
-          <button mat-button matStepperPrevious>{{ 'payroll.back' | translate }}</button>
-          <button mat-button matStepperNext>{{ 'payroll.next' | translate }}</button>
+        <div class="d-flex gap-2 mt-3">
+          <button mat-stroked-button matStepperPrevious>{{ 'payroll.back' | translate }}</button>
+          <button mat-flat-button color="primary" matStepperNext>{{ 'payroll.next' | translate }}</button>
         </div>
       </ng-template>
     </mat-step>
@@ -99,9 +103,9 @@
       <ng-template matStepLabel>{{ 'payroll._fnf.steps.income_tax' | translate }}</ng-template>
       <ng-template matStepContent>
         <app-step8 [isSteps]="showFnFSteps" [settledUsers]="settledUser" [selectedFnF]="selectedFnF"></app-step8>
-        <div>
-          <button mat-button matStepperPrevious>{{ 'payroll.back' | translate }}</button>
-          <button mat-button matStepperNext>{{ 'payroll.next' | translate }}</button>
+        <div class="d-flex gap-2 mt-3">
+          <button mat-stroked-button matStepperPrevious>{{ 'payroll.back' | translate }}</button>
+          <button mat-flat-button color="primary" matStepperNext>{{ 'payroll.next' | translate }}</button>
         </div>
       </ng-template>
     </mat-step>
@@ -109,8 +113,8 @@
       <ng-template matStepLabel>{{ 'payroll._fnf.steps.generated' | translate }}</ng-template>
       <ng-template matStepContent>
         <app-step9 [isSteps]="showFnFSteps" [settledUsers]="settledUser" [selectedFnF]="selectedFnF"></app-step9>
-        <div>
-          <button mat-button matStepperPrevious>{{ 'payroll.back' | translate }}</button>
+        <div class="d-flex gap-2 mt-3">
+          <button mat-stroked-button matStepperPrevious>{{ 'payroll.back' | translate }}</button>
           <button *ngIf="false" mat-button (click)="completeFnF()">{{ 'payroll._fnf.complete' | translate }}</button>
         </div>
       </ng-template>
@@ -158,8 +162,8 @@
         </div>
       </form>
     </div>
-    <div mat-dialog-actions class="d-flex justify-content-between">
-      <button mat-flat-button (click)="closeAddDialog()">{{ 'payroll.cancel' | translate }}</button>
+    <div mat-dialog-actions class="d-flex justify-content-end gap-2">
+      <button mat-stroked-button (click)="closeAddDialog()">{{ 'payroll.cancel' | translate }}</button>
       <button mat-flat-button color="primary" (click)="onSubmission()" [disabled]="isSubmittingPayroll">{{
         'payroll.submit' | translate }}</button>
     </div>
@@ -215,8 +219,8 @@
         </div>
       </form>
     </div>
-    <div mat-dialog-actions class="d-flex justify-content-between">
-      <button mat-flat-button (click)="closeAddDialog()">{{ 'payroll.cancel' | translate }}</button>
+    <div mat-dialog-actions class="d-flex justify-content-end gap-2">
+      <button mat-stroked-button (click)="closeAddDialog()">{{ 'payroll.cancel' | translate }}</button>
       <button mat-flat-button color="primary" (click)="onFnFUserSubmission()">{{ 'payroll.submit' | translate
         }}</button>
     </div>

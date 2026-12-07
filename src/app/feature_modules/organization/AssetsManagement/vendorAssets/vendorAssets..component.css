@@ -1,20 +1,9 @@
-.asset-assignment-container {
-  padding: 20px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  max-width: 400px;
-  margin: 20px auto;
+.vendor-assets {
+  max-width: 560px;
 }
 
-.vendor-selection, .assets-list, .assign-button {
-  margin-bottom: 20px;
-}
-
-.assets-list ul {
-  list-style-type: none;
-  padding-left: 0;
-}
-
-.assets-list li {
-  margin-bottom: 10px;
+.vendor-assets-list {
+  max-height: 50vh;
+  margin-bottom: var(--hrm-space-4);
+  overflow-y: auto;
 }

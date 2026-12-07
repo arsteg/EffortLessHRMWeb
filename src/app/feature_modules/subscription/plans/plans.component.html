@@ -3,143 +3,149 @@
 } @else { -->
 
     @if(hasActiveSubscription && subscribedPlan){
-        <div class="card p-0 col-md-4 col m-4 text-center">
-            <div class="card-header">
-                <h2 class="m-0">
-                    {{subscribedPlan.name}}
-                </h2>
-            </div>
-            
-            <div class="card-body">
-                <h2>{{subscribedPlan.currentprice | currency: 'INR'}} {{subscribedPlan.type!=="fixed" ? "per user" : ''}} /
-                    @switch(subscribedPlan.frequency){
-                        @case('weekly'){Week}
-                        @case('monthly'){Month}
-                        @case('yearly'){Year}
-                    }   
-                </h2>     
-                <ul class="text-start">
-                    @if(subscription.created_at){
-                        <li>Created at: {{subscription.created_at*1000 | date: 'dd MMM, yyyy - hh:mm a'}}</li>
-                    }
-                    @if(subscription.current_start || subscription.start_at){
-                        <li>Started at: {{(subscription.current_start || subscription.start_at)*1000 | date: 'dd MMM, yyyy - hh:mm a'}}</li>
-                    }
-                    @if(subscription.current_end){
-                        <li>Next Payment: {{subscription.current_end*1000 | date: 'dd MMM, yyyy - hh:mm a'}}</li>
-                    }
-                    @if(subscription.payment_method){
-                        <li>Method: {{subscription.payment_method}}</li>
-                    }
-                </ul>
-                <p [ngClass]="{'text-success': subscription.status === 'active'}">                 
-                    Your subscription is {{subscription.status}}.
-                </p>
-                @if(subscription.remaining_count > 0 && subscription.current_end){
-                    <p>Next due on {{subscription.current_end*1000 | date: 'dd MMM, yyyy'}}.</p>
-                }
+        <div class="plan-current">
+            <div class="plan-card plan-card--static">
+                <div class="plan-card-header">
+                    <h2 class="plan-name">
+                        {{subscribedPlan.name}}
+                    </h2>
+                </div>
 
-                <button class="btn btn-outline-primary me-2"  (click)="viewPayments()">
-                    View Payments
-                </button>
+                <div class="plan-card-body">
+                    <h2 class="plan-price">{{subscribedPlan.currentprice | currency: 'INR'}} {{subscribedPlan.type!=="fixed" ? "per user" : ''}} /
+                        @switch(subscribedPlan.frequency){
+                            @case('weekly'){Week}
+                            @case('monthly'){Month}
+                            @case('yearly'){Year}
+                        }
+                    </h2>
+                    <ul class="plan-facts">
+                        @if(subscription.created_at){
+                            <li>Created at: {{subscription.created_at*1000 | date: 'dd MMM, yyyy - hh:mm a'}}</li>
+                        }
+                        @if(subscription.current_start || subscription.start_at){
+                            <li>Started at: {{(subscription.current_start || subscription.start_at)*1000 | date: 'dd MMM, yyyy - hh:mm a'}}</li>
+                        }
+                        @if(subscription.current_end){
+                            <li>Next Payment: {{subscription.current_end*1000 | date: 'dd MMM, yyyy - hh:mm a'}}</li>
+                        }
+                        @if(subscription.payment_method){
+                            <li>Method: {{subscription.payment_method}}</li>
+                        }
+                    </ul>
+                    <p class="plan-status" [ngClass]="{'plan-status--active': subscription.status === 'active'}">
+                        Your subscription is {{subscription.status}}.
+                    </p>
+                    @if(subscription.remaining_count > 0 && subscription.current_end){
+                        <p class="plan-note">Next due on {{subscription.current_end*1000 | date: 'dd MMM, yyyy'}}.</p>
+                    }
 
-                <button mat-flat-button color="primary" (click)="viewPlans(selectPlanTemplate)">
-                    Change Plan
-                </button>
+                    <div class="plan-actions">
+                        <button mat-stroked-button (click)="viewPayments()">
+                            View Payments
+                        </button>
 
-                @if(scheduledChanges){
-                    <div class="bg-light border-rounded text-start mt-4 p-2">
-                        <strong class="m-0">Scheduled Plan Changes</strong>
-                        <ul>
-                            <li>Plan: {{scheduledChanges.planName}}</li>
-                            <li>From : {{scheduledChanges.charge_at*1000 | date: 'dd MMM, yyyy'}}</li>
-                            <li>Amount: {{(scheduledChanges.planPrice * scheduledChanges.quantity) | currency : 'INR'}}</li>
-                        </ul>
-
-                        <button mat-stroked-button (click)="cancelChangePlan()">Cancel Plan Changes</button>
+                        <button mat-flat-button color="primary" (click)="viewPlans(selectPlanTemplate)">
+                            Change Plan
+                        </button>
                     </div>
-                }
+
+                    @if(scheduledChanges){
+                        <div class="plan-scheduled">
+                            <strong class="plan-scheduled-title">Scheduled Plan Changes</strong>
+                            <ul class="plan-facts">
+                                <li>Plan: {{scheduledChanges.planName}}</li>
+                                <li>From : {{scheduledChanges.charge_at*1000 | date: 'dd MMM, yyyy'}}</li>
+                                <li>Amount: {{(scheduledChanges.planPrice * scheduledChanges.quantity) | currency : 'INR'}}</li>
+                            </ul>
+
+                            <button mat-stroked-button (click)="cancelChangePlan()">Cancel Plan Changes</button>
+                        </div>
+                    }
+                </div>
             </div>
         </div>
     } @else if(hasCreatedSubscription && subscribedPlan){
-        <div class="card container p-0" style="width: 30%;">
-            <div class="card-header">
-                <h2 class="m-0">
-                    {{subscribedPlan.name}}
-                </h2>
-            </div>
-            <div class="card-body">
-                <h2>{{subscribedPlan.currentprice | currency: 'INR'}} {{subscribedPlan.type!=="fixed" ? "per user" : ''}} /
-                    @switch(subscribedPlan.frequency){
-                        @case('weekly'){Week}
-                        @case('monthly'){Month}
-                        @case('yearly'){Year}
-                    }   
-                </h2>
-                @if(subscription){
-                    <p>Your subscription will be charged on {{ (subscription.start_at ?? (currentDate / 1000)) * 1000 | date }}.</p>
-                }
-                <p>Your subscription is created and waiting for payment authentication.</p>
-                <!-- <button mat-flat-button color="accent" class="btn btn-block" (click)="payNow()">Authenticate Payment</button>
-                <button mat-stroked-button (click)="viewPlans(selectPlanTemplate)">
-                    Change Plan
-                </button> -->
-                <div style="display: flex; gap: 10px;">
-                    <button mat-flat-button color="accent" (click)="payNow()">Authenticate Payment</button>
-                    <button mat-stroked-button (click)="viewPlans(selectPlanTemplate)">Change Plan</button>
+        <div class="plan-current">
+            <div class="plan-card plan-card--static">
+                <div class="plan-card-header">
+                    <h2 class="plan-name">
+                        {{subscribedPlan.name}}
+                    </h2>
+                </div>
+                <div class="plan-card-body">
+                    <h2 class="plan-price">{{subscribedPlan.currentprice | currency: 'INR'}} {{subscribedPlan.type!=="fixed" ? "per user" : ''}} /
+                        @switch(subscribedPlan.frequency){
+                            @case('weekly'){Week}
+                            @case('monthly'){Month}
+                            @case('yearly'){Year}
+                        }
+                    </h2>
+                    @if(subscription){
+                        <p class="plan-note">Your subscription will be charged on {{ (subscription.start_at ?? (currentDate / 1000)) * 1000 | date }}.</p>
+                    }
+                    <p class="plan-status">Your subscription is created and waiting for payment authentication.</p>
+                    <!-- <button mat-flat-button color="accent" class="btn btn-block" (click)="payNow()">Authenticate Payment</button>
+                    <button mat-stroked-button (click)="viewPlans(selectPlanTemplate)">
+                        Change Plan
+                    </button> -->
+                    <div class="plan-actions">
+                        <button mat-flat-button color="primary" (click)="payNow()">Authenticate Payment</button>
+                        <button mat-stroked-button (click)="viewPlans(selectPlanTemplate)">Change Plan</button>
+                    </div>
                 </div>
             </div>
         </div>
     } @else {
-        <div class="container">
+        <div class="plan-chooser">
             @if(loadingPlans && !plans.length){
-                <div class="text-center">
+                <div class="hrm-empty">
                     <span class="spinner-border spinner-border-lg" role="status"></span>
                 </div>
             } @else {
-                <div class="row gap-4 justify-content-center">
+                <div class="plan-grid">
                     @for(plan of plans; track plan){
-                        <div class="col-12 col-md-3 card p-0" (click)="selectedPlan = plan" [ngClass]="{'selected': selectedPlan && selectedPlan._id === plan._id}">
-                            <div class="card-header">
-                                <h2 class="m-0">{{plan.name}}</h2>
-                            </div> 
-                            <div class="card-body">
-                                <h1>{{plan.currentprice | currency: 'INR'}} {{plan.type!=="fixed" ? "per user" : ''}} {{plan.frequency}}</h1>
-                                
-                                <p>{{plan.description}}</p>
+                        <div class="plan-card" (click)="selectedPlan = plan" [ngClass]="{'selected': selectedPlan && selectedPlan._id === plan._id}">
+                            <div class="plan-card-header">
+                                <h2 class="plan-name">{{plan.name}}</h2>
+                            </div>
+                            <div class="plan-card-body">
+                                <h1 class="plan-price">{{plan.currentprice | currency: 'INR'}} {{plan.type!=="fixed" ? "per user" : ''}} {{plan.frequency}}</h1>
+
+                                <p class="plan-description">{{plan.description}}</p>
                                 @if(plan.notes){
                                     @if(plan.notes.note1){
-                                        <p>{{plan.notes.note1}}</p>
+                                        <p class="plan-description">{{plan.notes.note1}}</p>
                                     }
                                     @if(plan.notes.note2){
-                                        <p>{{plan.notes.note2}}</p>
+                                        <p class="plan-description">{{plan.notes.note2}}</p>
                                     }
                                 }
-                                <p>
+                                <p class="plan-fineprint">
                                     <small>
-                                        Auto-debit {{plan.currentprice | currency: 'INR'}} 
-                                        {{plan.type!=="fixed" ? "per user" : ''}} 
+                                        Auto-debit {{plan.currentprice | currency: 'INR'}}
+                                        {{plan.type!=="fixed" ? "per user" : ''}}
                                         {{plan.frequency}} from your account.
                                     </small>
                                 </p>
                             </div>
-                            <div class="card-footer">
+                            <div class="plan-card-footer">
                                 @if(subscription?.status && !(subscription?.status === 'new' || subscription?.status === 'cancelled' || subscription?.status === 'created')) {
                                     Status of your subscription is {{subscription?.status}}. Please contact administrator.
-                                } 
+                                }
                             </div>
                         </div>
                     }
                  </div>
                  @if(!loadingSubscription){
-                     <div class="text-center mt-3">
+                     <div class="plan-pay">
                         @if(isFromLandingPage){
-                            <span>You selected this plan from the pricing page. Click Pay to proceed.</span>
+                            <span class="plan-pay-hint">You selected this plan from the pricing page. Click Pay to proceed.</span>
                         } @else {
-                            <span>Click on a plan to select and then click on Pay button to continue</span>
+                            <span class="plan-pay-hint">Click on a plan to select and then click on Pay button to continue</span>
                         }
                         <br>
-                        <button mat-flat-button color="accent" class="btn btn-block" (click)="payNow()" [disabled]="loading || !selectedPlan">
+                        <button mat-flat-button color="primary" class="plan-pay-btn" (click)="payNow()" [disabled]="loading || !selectedPlan">
                             @if(loading){
                                 <span class="spinner-border spinner-border-sm" role="status"></span>
                             }
@@ -157,14 +163,14 @@
     <div mat-dialog-content>
         <form [formGroup]="changePlanForm" (submit)="changePlan()">
             @if(confirmPayment){
-                <p>Your current subscription will be canceled, and a new subscription will be initiated with the adjusted remaining days, which will be charged on the {{confirmPayment.startDate *1000 | date}}.</p>
+                <p class="plan-note">Your current subscription will be canceled, and a new subscription will be initiated with the adjusted remaining days, which will be charged on the {{confirmPayment.startDate *1000 | date}}.</p>
             } @else {
-                <mat-radio-group formControlName="currentPlanId">
+                <mat-radio-group formControlName="currentPlanId" class="plan-options">
                     @for (plan of plans; track plan) {
-                      <mat-radio-button [value]="plan._id" class="w-100 d-block border mb-2" [disabled]="plan._id === subscribedPlan._id">
-                        <div class="p-2 mb-2">
-                            <div>{{plan.currentprice | currency:'INR'}} | {{plan.name}}</div>
-                            <div>{{plan.description}}</div>  
+                      <mat-radio-button [value]="plan._id" class="plan-option" [disabled]="plan._id === subscribedPlan._id">
+                        <div class="plan-option-body">
+                            <div class="plan-option-title">{{plan.currentprice | currency:'INR'}} | {{plan.name}}</div>
+                            <div>{{plan.description}}</div>
                             @if(plan.notes){
                                 @if(plan.notes.note1){
                                     <div>{{plan.notes.note1}}</div>
@@ -178,7 +184,7 @@
                     }
                 </mat-radio-group>
             }
-            <div class="d-flex justify-content-between">
+            <div class="plan-dialog-actions">
                 <button mat-stroked-button type="button" (click)="dialog.closeAll()">Cancel</button>
                 @if(confirmPayment){
                     <button mat-flat-button type="submit" color="primary" [disabled]="isProcessing">{{ isProcessing ? 'Processing...' : 'Confirm' }}</button>

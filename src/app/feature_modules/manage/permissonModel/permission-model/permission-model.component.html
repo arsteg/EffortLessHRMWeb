@@ -1,16 +1,16 @@
 <!-- Post Permission Create -->
-<div class="container-fluid  mt-5">
-    <div class="row ">
-        <div class="col-md-4 mt-5">
-            <div class="card border border-dark mt-4">
-                <div class="card-headesr bg-primary">
-                    <h4 class="text-center">Create Permission Model </h4>
+<div class="container-fluid px-0 pt-3">
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="hrm-card">
+                <div class="hrm-card-header">
+                    <h4 class="hrm-card-title">Create Permission Model </h4>
                 </div>
-                <div class="card-body">
-                    <form class="row" #form="ngForm">
-                        <div class="row d-flex justify-content-center">
-                            <div class="col-md-8">
-                                <label for="">Permisson Name</label><br>
+                <div class="hrm-card-body">
+                    <form #form="ngForm">
+                        <div class="row">
+                            <div class="col-12 mb-3">
+                                <label for="" class="form-label">Permisson Name</label>
                                 <input type="text" name="rolename" [(ngModel)]="permissionObj.permissionName"
                                     class="form-control" #permissionName="ngModel" required>
                                 <div class="text-danger" *ngIf="permissionName.touched">
@@ -19,9 +19,9 @@
                             </div>
                         </div>
 
-                        <div class="row d-flex justify-content-center">
-                            <div class="col-md-8">
-                                <label for="">Permisson Details</label><br>
+                        <div class="row">
+                            <div class="col-12 mb-3">
+                                <label for="" class="form-label">Permisson Details</label>
                                 <input type="text" name="rolename" [(ngModel)]="permissionObj.permissionDetails"
                                     class="form-control" #permissionDetails="ngModel" required>
                                 <div class="text-danger" *ngIf="permissionDetails.touched">
@@ -30,9 +30,9 @@
                             </div>
                         </div>
 
-                        <div class="row d-flex justify-content-center">
-                            <div class="col-md-8">
-                                <label for="">Parent Permisson</label><br>
+                        <div class="row">
+                            <div class="col-12 mb-3">
+                                <label for="" class="form-label">Parent Permisson</label>
                                 <input type="text" name="rolename" [(ngModel)]="permissionObj.parentPermission"
                                     class="form-control" #parentPermission="ngModel" required>
                                 <div class="text-danger" *ngIf="parentPermission.touched">
@@ -41,8 +41,8 @@
                             </div>
                         </div>
 
-                        <div class="row d-flex justify-content-center">
-                            <div class="col-md-8 mb-3 mt-3">
+                        <div class="row">
+                            <div class="col-12 d-flex justify-content-end mt-3">
                                
                             </div>
                         </div>
@@ -52,49 +52,49 @@
         </div>
 
          <!-- GET Permission Model  -->
-        <div class="col-md-8">
-            <div class="col-md-11 text-end pb-1">
-                <button class="btn btn-primary btn-sm text-white text-end" data-bs-toggle="modal"
+        <div class="col-lg-8">
+            <div class="text-end pb-2">
+                <button class="btn btn-primary btn-sm" data-bs-toggle="modal"
                     data-bs-target="#addModal" type="button"><i class="fa fa-plus-square-o mx-1"></i> Add</button>
             </div>
-            <div class="col-md-12 text-end pb-2">
-                <i style="background-color: #0d6efd;padding:6px" class="fa fa-search"></i>
-                <input type="search" placeholder="search">
+            <div class="permission-search pb-3">
+                <i class="fa fa-search permission-search-icon"></i>
+                <input type="search" class="form-control" placeholder="search">
             </div>
-            <div class="card border border-dark">
-                <div class="card-header bg-primary">
-                    <h4 class="text-center">GET Permission Model </h4>
+            <div class="hrm-card">
+                <div class="hrm-card-header">
+                    <h4 class="hrm-card-title">GET Permission Model </h4>
                 </div>
-                <div class="row d-flex justify-content-center">
-                    <div class="col-md-11 ">
+                <div class="row">
+                    <div class="col-12">
                         <div class="table-responsive">
-                        <table class="table-bordered my-4">
-                            <thead class="text-center">
+                        <table class="table align-middle mb-0">
+                            <thead>
                                 <tr>
                                     <th>Sr. No</th> 
                                     <th>RoleName</th>                                                                                                  
                                     <th>PermissionName
                                         <span>
-                                            <i class="fa fa-sort-up" (click)="sortByAsc('PermissionName')"></i>
-                                            <i class="fa fa-sort-down " (click)="sortByDsc()"></i>
+                                            <i class="fa fa-sort-up permission-sort" (click)="sortByAsc('PermissionName')"></i>
+                                            <i class="fa fa-sort-down permission-sort" (click)="sortByDsc()"></i>
                                         </span>
                                     </th>    
                                     <th>PermissionDetails
                                         <span>
-                                            <i class="fa fa-sort-up" (click)="sortByAsc('PermissionDetails')"></i>
-                                            <i class="fa fa-sort-down " (click)="sortByDsc()"></i>
+                                            <i class="fa fa-sort-up permission-sort" (click)="sortByAsc('PermissionDetails')"></i>
+                                            <i class="fa fa-sort-down permission-sort" (click)="sortByDsc()"></i>
                                         </span>
                                     </th>                               
                                     <th>ParentPermission
                                         <span>
-                                            <i class="fa fa-sort-up" (click)="sortByAsc('ParentPermission')"></i>
-                                            <i class="fa fa-sort-down " (click)="sortByDsc()"></i>
+                                            <i class="fa fa-sort-up permission-sort" (click)="sortByAsc('ParentPermission')"></i>
+                                            <i class="fa fa-sort-down permission-sort" (click)="sortByDsc()"></i>
                                         </span>
                                     </th> 
                                     <th>Action</th>
                                 </tr>
                             </thead>
-                            <tbody class="text-center">
+                            <tbody>
                                 <tr *ngFor="let item of userPermissions; let sr = index"> 
                                      <td>{{sr+1}}</td>  
                                      <td></td>                               
@@ -102,10 +102,10 @@
                                     <td>{{item.permissionDetails}}</td>
                                     <td>{{item.parentPermission}}</td>
                                     <td>
-                                        <button type="button"><i style="color: green; border:none;"
+                                        <button type="button" class="permission-icon-btn" aria-label="Edit"><i
                                                 class="fa fa-pencil-square-o" data-bs-toggle="modal"
                                                 data-bs-target="#updateModal"></i></button>
-                                        <button type="button"><i style="color: red; border:none;" class="fa fa-trash"
+                                        <button type="button" class="permission-icon-btn permission-icon-btn--danger" aria-label="Delete"><i class="fa fa-trash"
                                                 data-bs-toggle="modal" data-bs-target="#deleteModal"></i></button>
                                     </td>
                                 </tr> 
@@ -118,21 +118,21 @@
                             <div class="modal-dialog modal-dialog-centered">
                                 <div class="modal-content">
                                     <div class="modal-body">
-                                        <div class="row">
-                                            <div class="col-md-6">
-                                                <h4 class="modal-title text-start">Add</h4>
+                                        <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                                            <div>
+                                                <h4 class="modal-title">Add</h4>
                                             </div>
-                                            <div class="col-md-6">
-                                                <button type="button" class="btn-close text-end"
+                                            <div>
+                                                <button type="button" class="btn-close" aria-label="Close"
                                                     data-bs-dismiss="modal"></button>
                                             </div>
                                         </div>
                                         <div class="row">
-                                            <form class="row" #form="ngForm">
-                                                <div class="row d-flex justify-content-center">
-                                                    <div class="col-md-8">
+                                            <form #form="ngForm">
+                                                <div class="row">
+                                                    <div class="col-12 mb-3">
                                                         <div class="row">
-                                                            <label for="" class="text-start">PermissionName</label>
+                                                            <label for="" class="form-label">PermissionName</label>
                                                         </div>
                                                          <input type="text" name="rolename"
                                                             [(ngModel)]="permissionObj.PermissionName" class="form-control"
@@ -144,10 +144,10 @@
                                                     </div>
                                                 </div>    
                                                 
-                                                <div class="row d-flex justify-content-center">
-                                                    <div class="col-md-8">
+                                                <div class="row">
+                                                    <div class="col-12 mb-3">
                                                         <div class="row">
-                                                            <label for="" class="text-start">PermissionDetails</label>
+                                                            <label for="" class="form-label">PermissionDetails</label>
                                                         </div>
                                                          <input type="text" name="rolename"
                                                             [(ngModel)]="permissionObj.PermissionDetails" class="form-control"
@@ -159,10 +159,10 @@
                                                     </div>
                                                 </div> 
 
-                                                <div class="row d-flex justify-content-center">
-                                                    <div class="col-md-8">
+                                                <div class="row">
+                                                    <div class="col-12 mb-3">
                                                         <div class="row">
-                                                            <label for="" class="text-start">ParentPermission</label>
+                                                            <label for="" class="form-label">ParentPermission</label>
                                                         </div>
                                                          <input type="text" name="rolename"
                                                             [(ngModel)]="permissionObj.ParentPermission" class="form-control"
@@ -173,11 +173,11 @@
                                                         </div>
                                                     </div>
                                                 </div> 
-                                                <div class="row d-flex justify-content-center">
-                                                    <div class="col-md-8 mb-3 mt-3">
+                                                <div class="row">
+                                                    <div class="col-12 d-flex justify-content-end mt-3">
 
                                                         <button type="button"
-                                                            class="btn-sm border mx-2 border-secondary"
+                                                            class="btn btn-outline-secondary btn-sm"
                                                             data-bs-dismiss="modal">Close</button>
                                                         <!-- <button type="button"
                                                             class=" btn btn-primary btn-sm border border-secondary"
@@ -197,12 +197,12 @@
                             <div class="modal-dialog modal-dialog-centered">
                                 <div class="modal-content">
                                     <div class="modal-body">
-                                        <div class="row">
-                                            <div class="col-md-6">
-                                                <h4 class="modal-title text-start">Update</h4>
+                                        <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                                            <div>
+                                                <h4 class="modal-title">Update</h4>
                                             </div>
-                                            <div class="col-md-6">
-                                                <button type="button" class="btn-close text-end"
+                                            <div>
+                                                <button type="button" class="btn-close" aria-label="Close"
                                                     data-bs-dismiss="modal"></button>
                                             </div>
                                         </div>
@@ -219,25 +219,25 @@
                             <div class="modal-dialog modal-dialog-centered">
                                 <div class="modal-content">
                                     <div class="modal-body">
-                                        <div class="row">
-                                            <div class="col-md-6">
-                                                <h4 class="modal-title text-start">Delete</h4>
+                                        <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                                            <div>
+                                                <h4 class="modal-title">Delete</h4>
                                             </div>
-                                            <div class="col-md-6">
-                                                <button type="button" class="btn-close text-end"
+                                            <div>
+                                                <button type="button" class="btn-close" aria-label="Close"
                                                     data-bs-dismiss="modal"></button>
                                             </div>
                                         </div>
                                         <div class="row">
-                                            <div class="col-md-12 text-center">
-                                                <h5>Do you really want to delete ?</h5>
+                                            <div class="col-md-12">
+                                                <h5 class="permission-confirm">Do you really want to delete ?</h5>
                                             </div>
 
                                         </div>
-                                        <div class="row d-flex justify-content-center">
-                                            <div class="col-md-8 mb-3 mt-3">
+                                        <div class="row">
+                                            <div class="col-12 d-flex justify-content-end mt-3">
 
-                                                <button type="button" class="btn-sm border mx-2 border-secondary"
+                                                <button type="button" class="btn btn-outline-secondary btn-sm"
                                                     data-bs-dismiss="modal">Close</button>
                                                 <!-- <button type="button"
                                                     class=" btn btn-primary btn-sm border border-secondary"
@@ -256,15 +256,3 @@
     </div>
 
 </div>
-
-
-
-
-
-
-
-
-
-
-
-

@@ -1,0 +1,243 @@
+// Base element styles: document, typography, links, focus, scrollbars.
+
+html,
+body {
+  height: 100%;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  font-family: var(--hrm-font-sans);
+}
+
+body {
+  margin: 0;
+  background: var(--hrm-canvas);
+  color: var(--hrm-text);
+  font-family: var(--hrm-font-sans);
+  font-size: var(--hrm-text-base);
+  line-height: 1.5;
+  font-feature-settings: 'cv11', 'ss01', 'calt';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --navbar-scroll-shadow: none;
+}
+
+// ---- Headings ----------------------------------------------------------------
+// Sizes come from the Material typography config (h1 22px, h2 17px, h3 15px,
+// h4 13px). Display face and colour are applied here.
+.mat-typography h1,
+.mat-typography h2,
+h1,
+h2,
+.h1,
+.h2 {
+  font-family: var(--hrm-font-display);
+  color: var(--hrm-text);
+}
+
+.mat-typography h1,
+.mat-typography h2,
+.mat-typography h3,
+.mat-typography h4,
+.mat-typography h5,
+.mat-typography h6 {
+  color: var(--hrm-text);
+  margin-top: 0;
+}
+
+.mat-typography h1 { margin-bottom: var(--hrm-space-3); }
+.mat-typography h2 { margin-bottom: var(--hrm-space-3); }
+.mat-typography h3 { margin-bottom: var(--hrm-space-2); }
+.mat-typography h4 { margin-bottom: var(--hrm-space-2); }
+
+.mat-typography h5,
+h5,
+.h5 {
+  font-size: var(--hrm-text-base);
+  line-height: 20px;
+  font-weight: var(--hrm-weight-semibold);
+  margin-bottom: var(--hrm-space-2);
+}
+
+.mat-typography h6,
+h6,
+.h6 {
+  font-size: var(--hrm-text-sm);
+  line-height: 18px;
+  font-weight: var(--hrm-weight-semibold);
+  margin-bottom: var(--hrm-space-2);
+}
+
+p {
+  margin-top: 0;
+}
+
+.mat-typography p {
+  margin-bottom: var(--hrm-space-3);
+}
+
+small,
+.small {
+  font-size: var(--hrm-text-xs);
+}
+
+label {
+  color: var(--hrm-text-secondary);
+  font-size: var(--hrm-text-sm);
+  font-weight: var(--hrm-weight-medium);
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--hrm-border);
+  opacity: 1;
+  margin: var(--hrm-space-4) 0;
+  color: inherit;
+}
+
+// Numbers in data-heavy contexts line up in columns.
+table,
+.hrm-stat-value,
+.mat-mdc-paginator {
+  font-variant-numeric: tabular-nums;
+}
+
+// ---- Links -------------------------------------------------------------------
+a {
+  color: var(--hrm-link);
+  text-decoration: none;
+  text-underline-offset: 3px;
+  transition: color var(--hrm-motion) var(--hrm-ease);
+}
+
+a:hover {
+  color: var(--hrm-action-hover);
+  text-decoration: underline;
+}
+
+a:not([href]):not([routerLink]):not([class]) {
+  color: inherit;
+}
+
+.cursor-pointer,
+.page,
+.action-list,
+.details-attach-file {
+  cursor: pointer;
+}
+
+// ---- Unclassed native buttons --------------------------------------------------
+// Zero-specificity defaults: any component or library class overrides these.
+:where(button) {
+  font: inherit;
+  cursor: pointer;
+}
+
+:where(button:not([class])) {
+  min-height: var(--hrm-control-height-sm);
+  padding: 4px 14px;
+  border: 1px solid var(--hrm-border-strong);
+  border-radius: var(--hrm-control-radius);
+  background: var(--hrm-surface);
+  color: var(--hrm-text);
+  font-weight: var(--hrm-weight-medium);
+  transition: background-color var(--hrm-motion) var(--hrm-ease), border-color var(--hrm-motion) var(--hrm-ease);
+}
+
+:where(button:not([class])):hover {
+  background: var(--hrm-surface-hover);
+}
+
+:where(button):disabled {
+  cursor: not-allowed;
+}
+
+// ---- Selection and focus -------------------------------------------------------
+::selection {
+  background: var(--hrm-ember-200);
+  color: var(--hrm-ink-900);
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible,
+.mat-mdc-button-base:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid var(--hrm-focus);
+  outline-offset: 2px;
+}
+
+:where(input, select, textarea):focus-visible {
+  outline-offset: 0;
+}
+
+// ---- Scrollbars ----------------------------------------------------------------
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--hrm-scrollbar-thumb) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--hrm-scrollbar-thumb);
+  border-radius: var(--hrm-radius-pill);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--hrm-scrollbar-thumb-hover);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+// ---- Motion --------------------------------------------------------------------
+@keyframes hrm-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes hrm-rise-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes hrm-pop-in {
+  from { opacity: 0; transform: scale(0.98) translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes hrm-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+// ---- Print ---------------------------------------------------------------------
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+}

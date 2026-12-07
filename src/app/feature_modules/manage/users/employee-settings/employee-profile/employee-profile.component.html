@@ -10,7 +10,7 @@
                             Basic Information
                         </mat-panel-title>
                     </mat-expansion-panel-header>
-                    <div class="row">
+                    <div class="row gx-3">
                         <mat-form-field appearance="outline" class="col-md-6">
                             <mat-label>First Name </mat-label>
                             <input matInput formControlName="firstName" placeholder="Enter First Name">
@@ -34,7 +34,7 @@
                         </mat-form-field>
                     </div>
 
-                    <div class="row">
+                    <div class="row gx-3">
                         <mat-form-field appearance="outline" class="col-md-6">
                             <mat-label>Job Title</mat-label>
                             <input matInput formControlName="jobTitle" placeholder="Enter Job Title">
@@ -52,7 +52,7 @@
                         </mat-form-field>
                     </div>
 
-                    <div class="row">
+                    <div class="row gx-3">
                         <!-- <mat-form-field appearance="outline" class="col-md-6">
                             <mat-label>Email</mat-label>
                             <input matInput type="email" formControlName="email" placeholder="Enter Email">
@@ -76,8 +76,8 @@
                             Personal Details
                         </mat-panel-title>
                     </mat-expansion-panel-header>
-                    <div class="row">
-                        <mat-form-field class="col-md-6">
+                    <div class="row gx-3">
+                        <mat-form-field appearance="outline" class="col-md-6">
                             <mat-label>Date of Birth (DOB)</mat-label>
                             <input matInput [matDatepicker]="dobPicker" formControlName="DOB" readonly  [max]="maxDate">
                             <mat-hint>MM/DD/YYYY</mat-hint>
@@ -98,8 +98,8 @@
                         </mat-form-field>
                     </div>
 
-                    <div class="row">
-                        <mat-form-field class="col-md-6">
+                    <div class="row gx-3">
+                        <mat-form-field appearance="outline" class="col-md-6">
                             <mat-label>Marriage Anniversary</mat-label>
                             <input matInput [matDatepicker]="marriagePicker" formControlName="MarraigeAniversary" readonly [max]="maxDate">
                             <mat-hint>MM/DD/YYYY</mat-hint>
@@ -119,7 +119,7 @@
                         </mat-form-field>
                     </div>
 
-                    <div class="row">
+                    <div class="row gx-3">
                         <mat-form-field appearance="outline" class="col-md-6">
                             <mat-label>Aadhar Number</mat-label>
                             <input matInput formControlName="AadharNumber" placeholder="Enter Aadhar Number">
@@ -143,7 +143,7 @@
                         </mat-form-field>
                     </div>
 
-                    <div class="row">
+                    <div class="row gx-3">
                         <mat-form-field appearance="outline" class="col-md-6">
                             <mat-label>Father/Husband Name</mat-label>
                             <input matInput formControlName="FatherHusbandName" placeholder="Enter Name">
@@ -159,7 +159,7 @@
                         </mat-form-field>
                     </div>
 
-                    <div class="row">
+                    <div class="row gx-3">
                         <mat-form-field appearance="outline" class="col-md-6">
                             <mat-label>Passport</mat-label>
                             <input matInput formControlName="PassportDetails" placeholder="Enter Passport Number">                      
@@ -178,7 +178,7 @@
                             Address
                         </mat-panel-title>
                     </mat-expansion-panel-header>
-                    <div class="row">
+                    <div class="row gx-3">
                         <mat-form-field appearance="outline" class="col-md-6">
                             <mat-label>Address</mat-label>
                             <input matInput formControlName="address" placeholder="Enter Address">
@@ -190,7 +190,7 @@
                         </mat-form-field>
                     </div>
 
-                    <div class="row">
+                    <div class="row gx-3">
                         <mat-form-field appearance="outline" class="col-md-6">
                             <mat-label>State</mat-label>
                             <input matInput formControlName="state" placeholder="Enter State">
@@ -215,7 +215,7 @@
                             Contact
                         </mat-panel-title>
                     </mat-expansion-panel-header>
-                    <div class="row">
+                    <div class="row gx-3">
                         <mat-form-field appearance="outline" class="col-md-6">
                             <mat-label>Phone</mat-label>
                             <input type="number" matInput formControlName="phone" placeholder="Enter Phone Number">
@@ -241,7 +241,7 @@
                             Emergency Contact
                         </mat-panel-title>
                     </mat-expansion-panel-header>
-                    <div class="row">
+                    <div class="row gx-3">
                         <mat-form-field appearance="outline" class="col-md-6">
                             <mat-label>Emergency Contact Name</mat-label>
                             <input matInput formControlName="emergancyContactName" placeholder="Enter Name">
@@ -274,7 +274,7 @@
                         Bank Details
                       </mat-panel-title>
                     </mat-expansion-panel-header>
-                    <div class="row">
+                    <div class="row gx-3">
                       <mat-form-field appearance="outline" class="col-md-6">
                         <mat-label>Bank Name</mat-label>
                         <input matInput formControlName="BankName" placeholder="Enter Bank Name">
@@ -301,7 +301,7 @@
                       </mat-form-field>
                     </div>
           
-                    <div class="row">
+                    <div class="row gx-3">
                       <mat-form-field appearance="outline" class="col-md-6">
                         <mat-label>Bank IFSC Code</mat-label>
                         <input matInput formControlName="BankIFSCCode" placeholder="Enter IFSC Code">
@@ -325,7 +325,7 @@
                       </mat-form-field>
                     </div>
           
-                    <div class="row">
+                    <div class="row gx-3">
                       <mat-form-field appearance="outline" class="col-md-6">
                         <mat-label>Bank Address</mat-label>
                         <input matInput formControlName="BankAddress" placeholder="Enter Bank Address">
@@ -346,7 +346,7 @@
                             Extra Details
                         </mat-panel-title>
                     </mat-expansion-panel-header>
-                    <div class="row">
+                    <div class="row gx-3">
                         <mat-form-field appearance="outline" class="col-md-12">
                             <mat-label>Extra Details</mat-label>
                             <textarea matInput
@@ -365,9 +365,9 @@
             </mat-accordion>
 
             <!-- Submit Button -->
-            <div class="d-flex justify-content-end mt-3">
+            <div class="d-flex flex-wrap justify-content-end gap-2 mt-4">
+                <button mat-stroked-button type="button" (click)="onResetForm()">Cancel</button>
                 <button mat-flat-button type="submit" color="primary">Submit</button>
-                <button mat-stroked-button type="button" class="ms-2" (click)="onResetForm()">Cancel</button>
             </div>
         </div>
     </form>

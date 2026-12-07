@@ -1,15 +1,17 @@
-<div class="main-content mt-3">
-    <div class="container-fluid">
-        <div class=" bg-white tableContainer">
-            <div class="d-flex justify-content-between align-items-center p-2">
-                <p class="mb-0">({{onDutyRequest?.length}}) Records Found</p>
-                <div class="d-flex align-items-center">
+<div class="main-content">
+    <div class="container-fluid px-0">
+        <div class="tableContainer">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 p-3 border-bottom">
+                <p class="mb-0 text-muted small">({{onDutyRequest?.length}}) Records Found</p>
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <div class="position-relative">
                     <span class="bi bi-search searchIcon"></span>
                     <input class="form-control search" type="text" placeholder="Search..." [(ngModel)]="searchText"
-                        name="searchText" aria-label="default input example">
-                    <div class="dropdown mx-2" *ngIf="portalView === 'user'">
-                        <button class="mt-2 dropdown-toggle " type="button" id="dropdownMenuButton1"
-                            data-bs-toggle="dropdown" aria-expanded="false" mat-flat-button style="color: #647299;">
+                        name="searchText" aria-label="Search">
+                    </div>
+                    <div class="dropdown" *ngIf="portalView === 'user'">
+                        <button class="dropdown-toggle" type="button" id="dropdownMenuButton1"
+                            data-bs-toggle="dropdown" aria-expanded="false" mat-stroked-button>
                             <i class="fa fa-eye"></i> Status
                         </button>
                         <div class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
@@ -29,16 +31,15 @@
                             </div>
                         </div>
                     </div>
-                    <button class="submenuTab active mx-2 rounded-pill" (click)="exportToCsv()"> <i
-                            class="bi bi-download downloadBtn pe-2"></i>
+                    <button mat-stroked-button (click)="exportToCsv()"><mat-icon>download</mat-icon>
                         Download</button>
-                    <button class="addBtn" (click)="openAddModal()" mat-flat-button type="button">Add Request</button>
+                    <button color="primary" (click)="openAddModal()" mat-flat-button type="button">Add Request</button>
                 </div>
 
             </div>
 
             <div class="table-responsive">
-            <table *ngIf="portalView === 'admin'">
+            <table class="table table-hover align-middle" *ngIf="portalView === 'admin'">
                 <thead>
                     <th>Employee</th>
                     <th>Start Date</th>
@@ -46,7 +47,7 @@
                     <th>Reason</th>
                     <th>Comments</th>
                     <th>Status</th>
-                    <th>Actions</th>
+                    <th class="text-end">Actions</th>
                 </thead>
                 <tbody>
                     <tr *ngFor="let data of onDutyRequest| search: searchText ;">
@@ -55,40 +56,40 @@
                         <td>{{data?.endDate | date: 'mediumDate'}}</td>
                         <td>{{getReason(data?.onDutyReason)}}</td>
                         <td>{{data?.comment}}</td>
-                        <td>{{data?.status}}</td>
-                        <td>
-                            <div ngbDropdown class="dropdown-center">
-                                <button ngbDropdownToggle class="actions ms-2" mat-mini-fab data-bs-toggle="dropdown"
-                                    aria-expanded="false" aria-label="Example icon button with a menu icon">
-                                    <i class="bi bi-send"></i>
+                        <td><span class="hrm-badge" [ngClass]="{'hrm-badge--pending': data?.status == 'Pending', 'hrm-badge--success': data?.status == 'Approved', 'hrm-badge--danger': data?.status == 'Rejected', 'hrm-badge--neutral': data?.status == 'Cancelled'}">{{data?.status}}</span></td>
+                        <td class="text-end">
+                            <div ngbDropdown class="dropdown-center d-inline-block">
+                                <button ngbDropdownToggle mat-icon-button data-bs-toggle="dropdown"
+                                    aria-expanded="false" aria-label="Actions">
+                                    <mat-icon>more_vert</mat-icon>
                                 </button>
 
                                 <ul ngbDropdownMenu class="dropdown-menu py-0">
-                                    <li ngbDropdownItem class="d-flex border-bottom action-list" data-bs-toggle="modal"
+                                    <li ngbDropdownItem class="d-flex align-items-center border-bottom action-list" data-bs-toggle="modal"
                                         *ngIf="actionOptions.approve" data-bs-target="#statusUpdate"
                                         (click)="openStatusModal(data, 'Approved')">
                                         <i class="fas fa-check-circle dropdown-item w-25"></i><span
-                                            class="pt-1 text-muted">Approve</span>
+                                            class="text-muted">Approve</span>
                                     </li>
-                                    <li ngbDropdownItem class="d-flex border-bottom action-list" data-bs-toggle="modal"
+                                    <li ngbDropdownItem class="d-flex align-items-center border-bottom action-list" data-bs-toggle="modal"
                                         *ngIf="actionOptions.reject" data-bs-target="#statusUpdate"
                                         (click)="openStatusModal(data, 'Rejected')">
                                         <i class="bi bi-person-dash dropdown-item w-25"></i><span
-                                            class="pt-1 text-muted">Reject</span>
+                                            class="text-muted">Reject</span>
                                     </li>
 
-                                    <li ngbDropdownItem class="d-flex border-bottom action-list" data-bs-toggle="modal"
+                                    <li ngbDropdownItem class="d-flex align-items-center border-bottom action-list" data-bs-toggle="modal"
                                         *ngIf="actionOptions.cancel" data-bs-target="#statusUpdate"
                                         (click)="openStatusModal(data, 'Cancelled')">
                                         <i class="bi bi-person-dash dropdown-item w-25"></i><span
-                                            class="pt-1 text-muted">Cancel</span>
+                                            class="text-muted">Cancel</span>
                                     </li>
 
-                                    <li ngbDropdownItem class="d-flex border-bottom action-list" data-bs-toggle="modal"
+                                    <li ngbDropdownItem class="d-flex align-items-center border-bottom action-list" data-bs-toggle="modal"
                                         *ngIf="actionOptions.view" data-bs-target="#viewModal"
                                         (click)="openSecondModal(data)">
                                         <i class="fas fa-eye dropdown-item w-25"></i><span
-                                            class="pt-1 text-muted">View</span>
+                                            class="text-muted">View</span>
                                     </li>
                                 </ul>
                             </div>
@@ -99,7 +100,7 @@
             </div>
 
             <div class="table-responsive">
-            <table *ngIf="portalView === 'user'">
+            <table class="table table-hover align-middle" *ngIf="portalView === 'user'">
                 <thead>
 
                     <th>Start Date</th>
@@ -107,7 +108,7 @@
                     <th>Reason</th>
                     <th>Comments</th>
                     <th>Status</th>
-                    <th>Actions</th>
+                    <th class="text-end">Actions</th>
                 </thead>
                 <tbody>
                     <tr *ngFor="let request of onDutyRequest | search : searchText "
@@ -119,29 +120,29 @@
                         <td> <button mat-mini-fab *ngIf="request?.status == 'Pending'" matTooltip="Pending"
                                 matTooltipPosition="before"><mat-icon>history</mat-icon></button>
                             <button mat-mini-fab *ngIf="request?.status == 'Approved'" matTooltip="Approved"
-                                matTooltipPosition="before"><mat-icon>check_circle_outline</mat-icon></button>
+                                matTooltipPosition="before"><mat-icon>check_circle</mat-icon></button>
                             <button mat-mini-fab *ngIf="request?.status == 'Cancelled'" matTooltip="Cancelled"
                                 matTooltipPosition="before"><mat-icon>close</mat-icon></button>
                             <button mat-mini-fab *ngIf="request?.status == 'Rejected'" matTooltip="Rejected"
                                 matTooltipPosition="before"><mat-icon>thumb_down</mat-icon></button>
                         </td>
-                        <td>
-                            <div ngbDropdown class="dropdown-center">
-                                <button class="actions ms-2" mat-mini-fab ngbDropdownToggle data-bs-toggle="dropdown"
-                                    aria-expanded="false" aria-label="Example icon button with a menu icon">
-                                    <i class="bi bi-send"></i>
+                        <td class="text-end">
+                            <div ngbDropdown class="dropdown-center d-inline-block">
+                                <button mat-icon-button ngbDropdownToggle data-bs-toggle="dropdown"
+                                    aria-expanded="false" aria-label="Actions">
+                                    <mat-icon>more_vert</mat-icon>
                                 </button>
 
                                 <ul ngbDropdownMenu class="dropdown-menu py-0">
-                                    <li ngbDropdownItem class="d-flex border-bottom action-list"
+                                    <li ngbDropdownItem class="d-flex align-items-center border-bottom action-list"
                                         (click)="deleteDialog(request?._id)">
                                         <i class="bi bi-trash dropdown-item w-25"></i><span
-                                            class="pt-1 text-muted">Cancel</span>
+                                            class="text-muted">Cancel</span>
                                     </li>
-                                    <li ngbDropdownItem class="d-flex border-bottom action-list" data-bs-toggle="modal"
+                                    <li ngbDropdownItem class="d-flex align-items-center border-bottom action-list" data-bs-toggle="modal"
                                         data-bs-target="#viewModal" (click)="openSecondModal(request)">
                                         <i class="fas fa-eye dropdown-item w-25"></i><span
-                                            class="pt-1 text-muted">View</span>
+                                            class="text-muted">View</span>
                                     </li>
                                 </ul>
                             </div>

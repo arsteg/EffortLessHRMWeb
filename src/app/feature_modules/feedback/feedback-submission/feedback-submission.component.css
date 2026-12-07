@@ -1,83 +1,61 @@
-/* Existing styles */
 .container {
   max-width: 760px;
-  padding: 15px;
+  padding: var(--hrm-space-4);
 }
 
-.card {
-  border-radius: 8px;
+.card-header {
+  padding: var(--hrm-space-4) var(--hrm-space-5);
 }
 
-.form-label {
-  font-weight: 500;
+.fs-optional {
+  color: var(--hrm-muted);
+  font-weight: var(--hrm-weight-regular);
 }
 
-.form-control, .form-select {
-  border-radius: 4px;
+.fs-field-label {
+  margin-bottom: 2px;
+  color: var(--hrm-text);
+  font-weight: var(--hrm-weight-semibold);
 }
 
-.btn-primary {
-  padding: 8px 20px;
+.fs-field-help {
+  color: var(--hrm-muted);
+  font-size: var(--hrm-text-sm);
 }
 
-/* Disabled button styles */
-.btn-primary:disabled {
-  background-color: #cccccc; /* Gray background */
-  border-color: #cccccc; /* Gray border */
-  color: #666666; /* Darker text color */
-  cursor: not-allowed; /* Change cursor to indicate it's not clickable */
-  opacity: 1; /* Override default opacity */
+.fs-footer {
+  display: flex;
+  justify-content: flex-end;
 }
 
-/* Hover effect for disabled button */
-.btn-primary:disabled:hover {
-  background-color: #cccccc; /* Keep the same color on hover */
-  border-color: #cccccc; /* Keep the same border color on hover */
-}
-
-/* Star Rating Styles */
 .star-rating {
+  flex-wrap: wrap;
   cursor: pointer;
 }
 
 .star {
-  font-size: 1.5rem;
-  color: #ccc; /* Unselected stars */
-  transition: color 0.2s; /* Smooth transition */
+  min-width: 44px;
+  min-height: 44px;
+  padding: var(--hrm-space-1);
+  border: 0;
+  border-radius: var(--hrm-radius-md);
+  background: transparent;
+  color: var(--hrm-border-strong);
+  font-size: 26px;
+  transition: color var(--hrm-motion) var(--hrm-ease);
 }
 
 .star.filled {
-  color: #f39c12; /* Selected stars */
+  color: var(--hrm-warning-solid);
 }
 
-/* Hover effect: handled via previewRatings, no need for complex CSS */
-.star-rating .star:hover ~ .star {
-  color: #ccc; /* Ensure stars to the right don’t fill */
+.star:focus-visible {
+  outline: 0;
+  box-shadow: var(--hrm-focus-ring);
 }
 
 @media (max-width: 576px) {
-  .card-header h1 {
-    font-size: 1.2rem;
-  }
-  
-  .form-label {
-    font-size: 0.9rem;
-  }
-  
-  .btn-primary {
+  .fs-footer .btn {
     width: 100%;
-    padding: 10px;
-  }
-  
-  .text-end {
-    text-align: center !important;
-  }
-  
-  .star {
-    font-size: 1.2rem;
   }
 }
-.card-header { background-color: var(--hrm-action, #ad4c08) !important; }
-.card-header h1 { font-size: 22px; line-height: 1.4; }
-.star { background: transparent; border: 0; min-width: 44px; min-height: 44px; padding: 4px; }
-.star-rating { flex-wrap: wrap; }

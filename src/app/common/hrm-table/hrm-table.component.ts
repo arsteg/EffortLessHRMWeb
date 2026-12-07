@@ -56,6 +56,24 @@ export class HrmTableComponent {
     }
   }
 
+  /**
+   * Presentation only: status columns render their value as a status badge.
+   * Returns null for any other column so its own classes apply unchanged.
+   */
+  statusBadgeClass(column: any, row: any): string | null {
+    if (!/status$/i.test(column?.key || '')) { return null; }
+    const raw = column.valueFn ? column.valueFn(row) : this.getValueByPath(row, column.key);
+    if (typeof raw !== 'string' || !raw.trim() || raw.length > 40) { return null; }
+    const value = raw.trim().toLowerCase();
+    let tone = 'neutral';
+    if (/pending|await|requested|submitted/.test(value)) { tone = 'pending'; }
+    else if (/^(in ?active|rejected?|absent|cancel+ed|failed?|failure|declined|terminated|overdue|expired|unpaid|deleted|blocked)$/.test(value) || /^not /.test(value)) { tone = 'danger'; }
+    else if (/^(active|approved?|present|done|processed|completed?|paid|success(ful)?|accepted|enabled|resolved|verified|settled|published|checked in)$/.test(value) || /processed$|approved$|completed$/.test(value)) { tone = 'success'; }
+    else if (/^(in ?progress|on ?hold|paused|partial(ly)?( paid)?|half ?day|processing)$/.test(value)) { tone = 'warning'; }
+    else if (/^(new|open|created|scheduled|to ?do|sent|draft(ed)?|initiated|assigned)$/.test(value)) { tone = 'info'; }
+    return `hrm-badge hrm-badge--${tone}`;
+  }
+
   getValueByPath(obj: any, path: string): any {
     return path.split('.').reduce((acc, part) => acc && acc[part], obj);
   }

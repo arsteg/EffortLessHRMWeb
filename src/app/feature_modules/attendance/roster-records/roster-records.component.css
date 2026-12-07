@@ -1,29 +1,37 @@
 .multiSelectionButton {
-    color: #ff7b1e !important;
-    border: 1px solid #ff7b1e !important;
+  color: var(--hrm-action-text) !important;
+  border: 1px solid var(--hrm-action-border) !important;
 }
 
-.notApplicable {
-    background: #777;
-    color: white;
-}
-
-.weeklyOff {
-    color: white;
-    background: #19b698;
-}
-
-.halfday {
-    color: white;
-    background: #4aa3df;
-}
-
-.fullWorking {
-    color: white;
-    background: rgb(179, 178, 178)
+/* Roster state chips: soft tinted pills instead of solid blocks. */
+.rr-chip {
+  border: 1px solid var(--rr-border, var(--hrm-neutral-border)) !important;
+  border-radius: var(--hrm-radius-pill) !important;
+  background: var(--rr-bg, var(--hrm-neutral-bg)) !important;
+  color: var(--rr-fg, var(--hrm-neutral)) !important;
+  font-size: var(--hrm-text-sm);
 }
 
 .noShift {
-    color: white;
-    background: #ec7211;
+  --rr-bg: var(--hrm-action-soft);
+  --rr-border: var(--hrm-action-border);
+  --rr-fg: var(--hrm-action-text);
+}
+
+.fullWorking {
+  --rr-bg: var(--hrm-success-bg);
+  --rr-border: var(--hrm-success-border);
+  --rr-fg: var(--hrm-success);
+}
+
+.halfday {
+  --rr-bg: var(--hrm-info-bg);
+  --rr-border: var(--hrm-info-border);
+  --rr-fg: var(--hrm-info);
+}
+
+.weeklyOff {
+  --rr-bg: var(--hrm-pending-bg);
+  --rr-border: var(--hrm-pending-border);
+  --rr-fg: var(--hrm-pending);
 }

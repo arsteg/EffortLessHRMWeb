@@ -1,44 +1,56 @@
-/* Sticky column for User */
+.ts-filter {
+  flex: 1 1 240px;
+  max-width: 320px;
+  min-width: 0;
+}
+
+.ts-export {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+}
+
+.ts-table-wrap {
+  overflow-x: auto;
+}
+
+.ts-table-wrap:focus-visible {
+  outline: none;
+  box-shadow: var(--hrm-focus-ring);
+}
+
+/* Sticky first column (project) */
 .sticky-col {
   position: sticky;
   left: 0;
-  background: #fff;
+  background: var(--hrm-surface) !important;
   z-index: 3;
   min-width: 120px;
   max-width: 120px;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-/* Sticky column for Project (next to User) */
-.sticky-col-2 {
-  position: sticky;
-  left: 120px; /* match the width of .sticky-col */
-  background: #fff;
-  z-index: 2;
-  min-width: 150px;
-  max-width: 150px;
-  white-space: nowrap;
+thead .sticky-col {
+  background: var(--hrm-surface-subtle) !important;
 }
 
-/* Ensure table header stays above cells */
+.total-row-background > td {
+  background: var(--hrm-surface-subtle) !important;
+}
+
+.bold-text {
+  font-weight: var(--hrm-weight-semibold);
+}
+
+td,
 th {
-  z-index: 4;
+  font-variant-numeric: tabular-nums;
 }
 
-/* .table-container {
-  max-width: 100%;
-  overflow-x: auto;
+@media (max-width: 575.98px) {
+  .ts-filter {
+    max-width: none;
+  }
 }
-.table {
-  width: 100%;
-}
-.table th,
-.table td {
-  padding: 0.5rem;
-  text-align: left;
-  vertical-align: middle;
-}
-
-.align-center {
-  vertical-align: center;
-} */

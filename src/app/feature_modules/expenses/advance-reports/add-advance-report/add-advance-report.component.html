@@ -70,8 +70,8 @@
         </div>
     </div>
 
-    <div mat-dialog-actions class="d-flex align-items-center justify-content-between">
-        <button mat-flat-button type="button" (click)="closeModal()">{{'expenses.cancel' | translate}}</button>
+    <div mat-dialog-actions>
+        <button mat-stroked-button type="button" (click)="closeModal()">{{'expenses.cancel' | translate}}</button>
         <button mat-flat-button type="submit" [disabled]="isSubmitted" color="primary">
             {{changeMode === 'Add' ? ('expenses.add' | translate) : ('expenses.update' | translate)}}
         </button>

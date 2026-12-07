@@ -1,17 +1,17 @@
 
-<div class="row me-0 py-2">
+<div class="row g-4 py-3">
   <div class="col-lg-8 col-12">
     <hrm-table [data]="assetStatusesFiltered" [columns]="columns" [showExport]="'none'" [showSearch]="true"
       (actionClicked)="onActionClick($event)"></hrm-table>
   </div>
 
-  <div class="col-lg-4 col-12 border-start">
-    <h2 class="contentHeading p-2">Add/Edit Asset</h2>
-    <form [formGroup]="assetStatusForm" (ngSubmit)="isEdit ? updateAssetStatus() : addAssetStatus()"
-      class="mt-4 p-3 me-4 bg-light border rounded" style="background-color: gray;">
-      <div class="row">
-        <div class="form-group">
-          <label for="assetStatusName">Status</label>
+  <div class="col-lg-4 col-12">
+    <div class="hrm-card">
+    <div class="hrm-card-header"><h2 class="hrm-card-title">Add/Edit Asset</h2></div>
+    <form [formGroup]="assetStatusForm" (ngSubmit)="isEdit ? updateAssetStatus() : addAssetStatus()">
+      <div>
+        <div class="form-group mb-3">
+          <label for="assetStatusName" class="form-label">Status</label>
           <input type="text" id="assetStatusName" class="form-control" formControlName="statusName" required
             maxlength="50">
           <div *ngIf="assetStatusForm.get('statusName').touched && assetStatusForm.get('statusName').hasError('required')" class="text-danger">
@@ -25,16 +25,17 @@
           </div>
         </div>
       </div>
-      <div class="form-group d-flex justify-content-between mt-2">
+      <div class="d-flex flex-row-reverse flex-wrap gap-2 mt-4">
         <div class="">
-          <button type="submit" mat-flat-button color="primary" class="ml-5" [disabled]="isSubmitting">
+          <button type="submit" mat-flat-button color="primary" [disabled]="isSubmitting">
             {{ isEdit ? 'Update' : 'Add' }}
           </button>
         </div>
         <div class="">
-          <button type="button" *ngIf="isEdit" mat-flat-button (click)="clearForm()">Cancel</button>
+          <button type="button" *ngIf="isEdit" mat-stroked-button (click)="clearForm()">Cancel</button>
         </div>
       </div>
     </form>
+  </div>
   </div>
 </div>

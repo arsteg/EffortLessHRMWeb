@@ -1,0 +1,782 @@
+@use 'src/app/styles/tokens';
+
+// Global class names that existing templates already use. They are restyled
+// here with design tokens so those screens match the design system. New work
+// should prefer the patterns in components.scss.
+
+// ---- Page containers ---------------------------------------------------------------
+.main-content {
+  min-width: 0;
+}
+
+.tableContainer {
+  width: 100%;
+  overflow: auto;
+  border: 1px solid var(--hrm-border);
+  border-radius: var(--hrm-radius-lg);
+  background-color: var(--hrm-surface);
+  box-shadow: var(--hrm-shadow-xs);
+}
+
+.common {
+  background-color: var(--hrm-surface);
+  border: 1px solid var(--hrm-border);
+  border-radius: var(--hrm-radius-lg) !important;
+  box-shadow: var(--hrm-shadow-xs);
+}
+
+.submenuBody {
+  border-radius: var(--hrm-radius-lg);
+}
+
+.contentHeading {
+  color: var(--hrm-action-text) !important;
+}
+
+.taskDetail-heading {
+  color: var(--hrm-action-text);
+}
+
+.float {
+  float: left;
+}
+
+// ---- Plain tables --------------------------------------------------------------------
+// Tables without a Bootstrap or Material class. Low specificity on purpose so
+// library and component table styles always win.
+table:where(:not(.mat-calendar-table, .fc-scrollgrid, .fc-scrollgrid-sync-table, .fc-col-header, .fc-list-table, .days, .months, .years, .weeks, .ql-table)) {
+  width: 100%;
+
+  > thead > tr {
+    border-bottom: 1px solid var(--hrm-border);
+
+    > th {
+      padding: 12px 16px;
+      color: var(--hrm-muted);
+      font-size: var(--hrm-text-xs);
+      font-weight: var(--hrm-weight-semibold);
+      letter-spacing: 0.02em;
+      text-align: start;
+    }
+  }
+
+  > tbody > tr {
+    border-bottom: 1px solid var(--hrm-border);
+
+    > td {
+      padding: 12px 16px;
+    }
+  }
+
+  > tbody > tr:last-child {
+    border-bottom: 0;
+  }
+}
+
+table.hrm-table {
+  border: 0;
+
+  // Plain (non-Material) tables that opt into the shared table look.
+  &:not(.mat-mdc-table) > thead > tr > th {
+    background: var(--hrm-surface-subtle);
+    white-space: nowrap;
+  }
+
+  &:not(.mat-mdc-table) > tbody > tr {
+    transition: background-color var(--hrm-motion-fast) var(--hrm-ease);
+  }
+
+  &:not(.mat-mdc-table) > tbody > tr:hover {
+    background: var(--hrm-surface-hover);
+  }
+
+  .avatar {
+    width: 30px;
+    height: 30px;
+    display: inline-block;
+    text-align: center;
+    border: 2px solid var(--hrm-surface);
+    border-radius: 50%;
+
+    &:nth-child(n + 2) {
+      margin-left: -10px;
+    }
+  }
+
+  span.avatar {
+    padding: 4px;
+    background: var(--hrm-action-soft);
+    color: var(--hrm-action-text);
+    font-size: var(--hrm-text-xs);
+    font-weight: var(--hrm-weight-semibold);
+  }
+
+  img.avatar {
+    object-fit: cover;
+  }
+}
+
+.last-row {
+  background: var(--hrm-surface-subtle);
+  font-weight: var(--hrm-weight-semibold);
+}
+
+.dash-table-row {
+  border-top: 1px solid var(--hrm-border) !important;
+}
+
+// ---- Printable documents -----------------------------------------------------------
+// Payslips and letters are captured to PDF at a fixed width. They keep their
+// original metrics and always render light, whatever the app theme is.
+.payslipContainer,
+.hrm-document {
+  @include tokens.light-tokens;
+  color-scheme: light;
+  background: #fff;
+  color: #1b222c;
+}
+
+.payslipContainer {
+  // fixed document width — html2canvas PDF capture depends on it;
+  // .payslip-scroll-area on the parent contains overflow on small screens
+  width: 240mm;
+  margin: auto;
+}
+
+.payslip-scroll-area {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.payslipContainer table > thead > tr,
+.payslipContainer table > tbody > tr,
+.hrm-document table > thead > tr,
+.hrm-document table > tbody > tr {
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.payslipContainer table > thead > tr > th,
+.hrm-document table > thead > tr > th {
+  padding: 10px 6px;
+  color: inherit;
+  font-size: inherit;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.payslipContainer table > tbody > tr > td,
+.hrm-document table > tbody > tr > td {
+  padding: 10px 6px;
+}
+
+// ---- Tabs ------------------------------------------------------------------------------
+// Second-level navigation inside a module: segmented pills.
+.subMenu {
+  position: static;
+  z-index: 991;
+  padding: 0 0 var(--hrm-space-3);
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-left: 0;
+}
+
+.submenuTab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 14px;
+  margin-right: 0;
+  border: 1px solid transparent;
+  border-radius: var(--hrm-radius-pill);
+  background-color: transparent;
+  color: var(--hrm-muted);
+  font-size: var(--hrm-text-sm);
+  font-weight: var(--hrm-weight-medium);
+  text-decoration: none;
+  user-select: none;
+  cursor: pointer;
+  transition: background-color var(--hrm-motion) var(--hrm-ease), color var(--hrm-motion) var(--hrm-ease),
+    border-color var(--hrm-motion) var(--hrm-ease);
+}
+
+.submenuTab:hover {
+  background: var(--hrm-surface-hover);
+  color: var(--hrm-text);
+  text-decoration: none;
+}
+
+.submenuTab.active {
+  background: var(--hrm-action-soft);
+  border-color: var(--hrm-action-border);
+  color: var(--hrm-action-text);
+  font-weight: var(--hrm-weight-semibold);
+}
+
+.tab-content {
+  padding: var(--hrm-space-5) 0;
+  margin-top: 0;
+}
+
+button.active:not(.btn):not(.mat-mdc-button-base):not(.mdc-tab):not(.nav-link) {
+  color: var(--hrm-action-text);
+  border: 1px solid var(--hrm-action-border);
+  background: var(--hrm-action-soft);
+}
+
+.buttons {
+  background: none;
+  border: none;
+  color: var(--hrm-muted);
+}
+
+.buttons.active {
+  color: var(--hrm-action-text);
+  background: var(--hrm-action-soft);
+  padding: 5px 12px;
+  border-radius: var(--hrm-radius-pill);
+}
+
+// Nested Material tab groups rendered as a segmented control.
+.child-tabs {
+  margin-top: var(--hrm-space-2);
+
+  --mat-tab-header-divider-height: 0;
+  margin-bottom: var(--hrm-space-4);
+
+  .mat-mdc-tab-header,
+  .mat-mdc-tab-nav-bar {
+    --mat-tab-header-divider-height: 0;
+    border-bottom: 0;
+  }
+
+  .mat-mdc-tab-labels,
+  .mat-mdc-tab-links {
+    gap: 6px;
+  }
+
+  .mat-mdc-tab-link,
+  .mat-mdc-tab {
+    --mdc-secondary-navigation-tab-container-height: 34px;
+    height: 34px;
+    flex-grow: 0 !important;
+    margin-right: 0;
+    padding: 0 14px;
+    border: 1px solid transparent;
+    border-radius: var(--hrm-radius-pill) !important;
+    background-color: transparent;
+  }
+
+  .mat-mdc-tab-link:not(.mdc-tab--active):hover,
+  .mat-mdc-tab-link:not(.mdc-tab--active):focus,
+  .mat-mdc-tab:not(.mdc-tab--active):hover,
+  .mat-mdc-tab:not(.mdc-tab--active):focus {
+    background-color: var(--hrm-surface-hover);
+  }
+
+  .mat-mdc-tab-link.mdc-tab--active,
+  .mat-mdc-tab.mdc-tab--active {
+    background-color: var(--hrm-action-soft);
+    border-color: var(--hrm-action-border);
+  }
+
+  .mat-mdc-tab-link.mdc-tab--active .mdc-tab__text-label,
+  .mat-mdc-tab.mdc-tab--active .mdc-tab__text-label {
+    color: var(--hrm-action-text) !important;
+  }
+
+  .mdc-tab-indicator {
+    display: none;
+  }
+}
+
+// ---- Buttons -----------------------------------------------------------------------------
+.addBtn {
+  background-color: var(--hrm-action) !important;
+  color: var(--hrm-on-action) !important;
+  border-color: var(--hrm-action) !important;
+}
+
+.addBtn:hover {
+  background-color: var(--hrm-action-hover) !important;
+}
+
+.orangeBackground {
+  background-color: var(--hrm-action);
+  color: var(--hrm-on-action);
+}
+
+.table-button {
+  border-radius: var(--hrm-radius-pill) !important;
+  background: var(--hrm-surface-sunken);
+  color: var(--hrm-text-secondary);
+  font-size: var(--hrm-text-sm);
+  font-weight: var(--hrm-weight-medium);
+}
+
+.actions {
+  background: none;
+  color: var(--hrm-action-text);
+}
+
+.action .actions {
+  font-size: 18px;
+}
+
+.downloadBtn {
+  font-size: 18px;
+}
+
+.refresh-btn,
+.success-btn {
+  background-color: var(--hrm-success-bg) !important;
+  color: var(--hrm-success) !important;
+}
+
+.success-btn mat-icon {
+  color: var(--hrm-success) !important;
+}
+
+.warning-btn {
+  background-color: var(--hrm-warning-bg) !important;
+  color: var(--hrm-warning) !important;
+}
+
+.delete-btn {
+  background-color: var(--hrm-danger-bg) !important;
+  color: var(--hrm-danger) !important;
+
+  mat-icon {
+    color: var(--hrm-danger) !important;
+  }
+}
+
+.comment-btn {
+  background: none;
+  border: none;
+  color: var(--hrm-muted);
+}
+
+.comment-btn:hover {
+  color: var(--hrm-text);
+  text-decoration: underline;
+}
+
+// ---- Search and inputs -----------------------------------------------------------------
+.search {
+  width: 220px;
+  min-height: 36px;
+  padding-left: 38px !important;
+  border: 1px solid var(--hrm-border-strong) !important;
+  border-radius: var(--hrm-radius-pill) !important;
+  background: var(--hrm-surface) !important;
+  color: var(--hrm-text);
+  box-shadow: none;
+}
+
+.search:focus {
+  border-color: var(--hrm-action) !important;
+  box-shadow: var(--hrm-focus-ring);
+}
+
+.searchIcon {
+  position: absolute;
+  margin: 8px 0 0 12px;
+  min-width: 20px;
+  min-height: 20px;
+  padding: 0;
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--hrm-muted);
+}
+
+select,
+select:focus-visible {
+  width: 100%;
+}
+
+select {
+  border: 1px solid var(--hrm-control-border);
+  border-radius: var(--hrm-control-radius);
+  background-color: var(--hrm-surface);
+  color: var(--hrm-text);
+}
+
+option {
+  background-color: var(--hrm-surface-raised);
+  color: var(--hrm-text);
+}
+
+.dash-select {
+  border: none;
+  box-shadow: none;
+  width: auto;
+}
+
+.dash-select:focus {
+  box-shadow: none;
+}
+
+.filter {
+  width: 125px;
+}
+
+.input-group-append {
+  z-index: 1000;
+}
+
+.error,
+.validationErroMessage {
+  padding: 4px 0 0;
+  border: none;
+  background-color: transparent;
+  color: var(--hrm-danger);
+  font-size: var(--hrm-text-xs);
+  line-height: 1.5;
+}
+
+.attachment {
+  padding: 10px 12px;
+  border: 1px dashed var(--hrm-border-strong);
+  border-radius: var(--hrm-radius-md);
+  background: var(--hrm-surface-subtle);
+  color: var(--hrm-text-secondary);
+  font-size: var(--hrm-text-base);
+  font-weight: var(--hrm-weight-medium);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--hrm-motion) var(--hrm-ease), background-color var(--hrm-motion) var(--hrm-ease);
+}
+
+.attachment:hover {
+  border-color: var(--hrm-action);
+  background: var(--hrm-action-soft);
+}
+
+.addUser {
+  padding: 4px;
+  border: 1px dashed var(--hrm-border-strong);
+  border-radius: var(--hrm-radius-sm);
+  color: var(--hrm-muted);
+  cursor: pointer;
+}
+
+// ---- Avatars and comments -----------------------------------------------------------------
+.letter {
+  margin-left: -10px;
+  padding: 5px 8px;
+  border-radius: var(--hrm-radius-sm);
+  color: #fff;
+  font-size: var(--hrm-text-sm);
+  font-weight: var(--hrm-weight-semibold);
+  transition: transform var(--hrm-motion) var(--hrm-ease);
+}
+
+.letter:hover {
+  transform: scale(1.15);
+}
+
+.comment-user {
+  color: var(--hrm-text);
+  font-weight: var(--hrm-weight-semibold);
+}
+
+.comment-user-letter {
+  width: 28px !important;
+  padding: 5px !important;
+  border-radius: 50% !important;
+  font-size: var(--hrm-text-xs) !important;
+  letter-spacing: -1px !important;
+}
+
+.addComment-User {
+  height: 28px !important;
+  margin-top: 15px !important;
+  text-align: center !important;
+}
+
+// ---- Dashboard and report helpers ---------------------------------------------------------
+.dash-members h1 {
+  font-size: 36px;
+  line-height: 44px;
+}
+
+.dash-members p {
+  font-size: var(--hrm-text-xs);
+}
+
+.content-info {
+  color: var(--hrm-text);
+  font-size: var(--hrm-text-lg) !important;
+  font-weight: var(--hrm-weight-semibold);
+  line-height: 24px;
+}
+
+.content-head {
+  color: var(--hrm-muted);
+  font-size: var(--hrm-text-sm);
+  font-weight: var(--hrm-weight-regular);
+  line-height: 20px;
+}
+
+.content__title {
+  margin-right: 20px;
+  color: var(--hrm-text-secondary);
+  font-size: var(--hrm-text-md) !important;
+  font-weight: var(--hrm-weight-medium) !important;
+  line-height: 24px;
+}
+
+.content__data {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: var(--hrm-text-md) !important;
+}
+
+.content__data h1 {
+  margin-bottom: 0;
+  font-size: var(--hrm-text-md) !important;
+}
+
+.content__data a {
+  font-size: var(--hrm-text-sm);
+  text-decoration: none;
+}
+
+.content__data a:hover {
+  text-decoration: underline;
+}
+
+.top-text {
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--hrm-text-sm);
+  font-weight: var(--hrm-weight-regular);
+  line-height: 19px;
+}
+
+.top-text p {
+  font-size: var(--hrm-text-sm);
+}
+
+.text {
+  margin-right: 5px;
+  color: var(--hrm-text-secondary);
+}
+
+.text span {
+  color: var(--hrm-pending);
+}
+
+.hours {
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--hrm-radius-xs);
+  background: var(--hrm-pending-bg);
+  color: var(--hrm-pending);
+  font-size: var(--hrm-text-sm);
+  text-align: center;
+}
+
+.dash-report {
+  width: 410px;
+  max-width: 100%;
+  border-radius: var(--hrm-radius-lg);
+}
+
+.dash-boxes {
+  width: 365px !important;
+  max-width: 100%;
+  border-radius: var(--hrm-radius-lg);
+}
+
+@media (min-width: 768px) {
+  .dash-boxes,
+  .dash-report {
+    width: 350px !important;
+  }
+}
+
+.dash-percent {
+  padding: 5px;
+  border: 3px solid var(--hrm-border);
+  border-radius: 50%;
+}
+
+.dash-screenshot {
+  border-radius: var(--hrm-radius-sm);
+  background-color: var(--hrm-ink-800);
+}
+
+.productive,
+.non-productive,
+.activity {
+  border: 1px solid transparent;
+  border-radius: var(--hrm-radius-sm);
+  font-size: var(--hrm-text-lg);
+}
+
+.productive {
+  background: var(--hrm-success-bg);
+  border-color: var(--hrm-success-border);
+  color: var(--hrm-success);
+}
+
+.non-productive {
+  background: var(--hrm-danger-bg);
+  border-color: var(--hrm-danger-border);
+  color: var(--hrm-danger);
+}
+
+.activity {
+  background: var(--hrm-warning-bg);
+  border-color: var(--hrm-warning-border);
+  color: var(--hrm-warning);
+}
+
+#dropdown-export {
+  min-width: 100%;
+  border: 1px solid var(--hrm-border);
+  border-radius: var(--hrm-radius-lg);
+  background: var(--hrm-surface-raised);
+  box-shadow: var(--hrm-overlay-shadow);
+}
+
+#dropdown-export li a {
+  display: block;
+  padding: 8px 12px;
+  color: var(--hrm-text);
+  font-size: var(--hrm-text-sm);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#dropdown-export li a:hover {
+  background: var(--hrm-surface-hover);
+}
+
+.clock {
+  color: var(--hrm-success);
+  font-size: var(--hrm-text-base);
+}
+
+.graph {
+  color: var(--hrm-danger);
+  font-size: var(--hrm-text-base);
+}
+
+.progress-percentage {
+  padding-left: 10px;
+  font-size: var(--hrm-text-xs);
+}
+
+.time {
+  font-weight: var(--hrm-weight-medium) !important;
+}
+
+.taskReport {
+  max-height: 750px;
+  overflow-y: auto;
+  overflow-x: clip;
+}
+
+// Categorical helpers used by productivity and task charts
+.prod { color: var(--hrm-chart-2); }
+.non-prod { color: var(--hrm-chart-4); }
+.neutral { color: var(--hrm-chart-3); }
+.todo { color: var(--hrm-chart-4); }
+.inProgress { color: var(--hrm-chart-3); }
+.done { color: var(--hrm-chart-2); }
+.closed { color: var(--hrm-chart-8); }
+
+// ---- Marketing-style headings -----------------------------------------------------------
+.sub-title {
+  color: var(--hrm-text);
+  font-family: var(--hrm-font-display);
+  font-size: clamp(28px, 4.5vw, 42px) !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.02em;
+}
+
+.sub-title-2 {
+  font-size: var(--size-20) !important;
+  line-height: 1.4 !important;
+}
+
+.section-title {
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: var(--hrm-muted);
+  font-weight: var(--hrm-weight-regular);
+  text-align: center;
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    margin: 0 1rem;
+    border-bottom: 1px solid var(--hrm-border);
+  }
+}
+
+.footer {
+  position: fixed;
+  left: 40%;
+}
+
+@media (max-width: 767.98px) {
+  .search {
+    width: 100%;
+  }
+}
+
+// ---- Page-level "Add" action ------------------------------------------------------
+// Many list screens float their primary action at the top right, above the shared
+// table toolbar. On phones the toolbar's search field spans the full width, so the
+// action drops into the normal flow above it instead of being covered.
+@media (max-width: 575.98px) {
+  .position-relative > .position-absolute.end-0:is(button, a, .mat-mdc-button-base):not(.btn-close) {
+    position: static !important;
+    display: flex;
+    width: 100%;
+    margin: 0 0 var(--hrm-space-3);
+  }
+}
+
+/* The empty-state illustration is drawn for light surfaces: on dark ones,
+   flip it and blend its backing away so no pale box shows. */
+html[data-theme='dark'] img[src*='empty-data'] {
+  filter: invert(1) hue-rotate(180deg);
+  mix-blend-mode: screen;
+  opacity: 0.7;
+}
+
+/* Phones: toolbar groups that float over the table search (cycle select +
+   Add button) drop into the flow above it instead of overlapping. */
+@media (max-width: 575.98px) {
+  .position-relative > div.position-absolute.end-0:has(> .d-flex, > button, > mat-form-field) {
+    position: static !important;
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    margin: 0 0 var(--hrm-space-3);
+  }
+}
+
+/* Search icon that sits as a sibling of its input inside a wrapping flex row:
+   pin it to the row's start so it stays inside the input when the row wraps. */
+.d-flex:has(> .searchIcon) {
+  position: relative;
+}
+
+.d-flex > .searchIcon {
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}

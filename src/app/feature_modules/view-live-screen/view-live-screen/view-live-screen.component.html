@@ -1,9 +1,9 @@
-<div *ngFor="let user of users">
-    <div class="row">
-        <button id="btnStart{{user.id}}" (click)="StartLivePreview(user.id)" *ngIf="!user.isLivePreviewStarted">Start ({{user.name}})</button>
-        <button id="btnStop{{user.id}}" (click)="StopLivePreview(user.id)" *ngIf="user.isLivePreviewStarted">Stop ({{user.name}})</button>
+<div *ngFor="let user of users" class="hrm-card vls-item">
+    <div class="d-flex flex-wrap gap-2">
+        <button class="btn btn-outline-secondary btn-sm" id="btnStart{{user.id}}" (click)="StartLivePreview(user.id)" *ngIf="!user.isLivePreviewStarted">Start ({{user.name}})</button>
+        <button class="btn btn-outline-secondary btn-sm" id="btnStop{{user.id}}" (click)="StopLivePreview(user.id)" *ngIf="user.isLivePreviewStarted">Stop ({{user.name}})</button>
     </div>
-    <div class="row m-5">
-        <img [src]="imageVideo[user.id]" alt="{{user.name}} screen" style="width: 100%; max-width: 500px; height: auto; aspect-ratio: 5 / 2;"/>
+    <div>
+        <img [src]="imageVideo[user.id]" alt="{{user.name}} screen" class="vls-preview"/>
     </div>
 </div>

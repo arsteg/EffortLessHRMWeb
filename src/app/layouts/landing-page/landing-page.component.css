@@ -1,115 +1,125 @@
-.landing-page{
+.landing-page {
   scroll-behavior: smooth;
+  background: var(--hrm-surface);
+  color: var(--hrm-text);
 }
 
 .landing-page section {
-  padding: 0 var(--size-20);
+  padding: 0 var(--hrm-space-5);
 }
 
-.bg-orange-10 {
-  background-color: var(--orange-10);
-}
-
-/* New narrative sections added to the landing page (getting started, audience, FAQ, final CTA) */
-/* Specificity must beat ".landing-page section { padding: 0 var(--size-20) }" above. */
+/* Narrative sections (getting started, audience, FAQ, final CTA). */
+/* Specificity must beat ".landing-page section" above. */
 .landing-page .lp-section {
-  padding-top: var(--size-56);
-  padding-bottom: var(--size-56);
+  padding-top: 72px;
+  padding-bottom: 72px;
 }
 
 .lp-section .eyebrow {
-  margin-bottom: var(--size-8);
+  margin-bottom: var(--hrm-space-2);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-align: center;
 }
 
 .lp-section .sub-title {
+  max-width: 760px;
+  margin: 0 auto var(--hrm-space-10);
   text-align: center;
-  margin-bottom: var(--size-42);
+  text-wrap: balance;
 }
 
 .lp-steps-section {
-  background: var(--hrm-canvas, var(--bg-grey));
+  border-block: 1px solid var(--hrm-border);
+  background: var(--hrm-surface-subtle);
 }
 
-.lp-step {
+.lp-step,
+.lp-audience-card {
   height: 100%;
-  padding: var(--size-24);
-  background: var(--hrm-surface, var(--white));
-  border: 1px solid var(--hrm-border, var(--card-border));
-  border-radius: var(--hrm-radius, var(--size-20));
+  padding: var(--hrm-space-6);
+  border: 1px solid var(--hrm-border);
+  border-radius: var(--hrm-radius-xl);
+  background: var(--hrm-surface);
+  box-shadow: var(--hrm-shadow-xs);
 }
 
 .lp-step-number {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--size-40);
-  height: var(--size-40);
-  margin-bottom: var(--size-16);
+  width: 36px;
+  height: 36px;
+  margin-bottom: var(--hrm-space-4);
+  border: 1px solid var(--hrm-action-border);
   border-radius: 50%;
-  background: var(--orange-10);
-  color: var(--hrm-action, var(--primary));
+  background: var(--hrm-action-soft);
+  color: var(--hrm-action-text);
+  font-family: var(--hrm-font-display);
+  font-size: var(--hrm-text-md);
   font-weight: 700;
-  font-size: var(--size-18);
 }
 
-.lp-step h3 {
-  font-size: var(--size-20);
+.lp-step h3,
+.lp-audience-card h3 {
+  margin-bottom: var(--hrm-space-2);
+  color: var(--hrm-text);
+  font-family: var(--hrm-font-display);
+  font-size: 18px;
+  line-height: 26px;
   font-weight: 700;
-  margin-bottom: var(--size-8);
-}
-
-.lp-step p {
-  color: var(--hrm-muted, var(--light-grey));
-  font-size: var(--size-16);
-  line-height: 1.5;
-  margin-bottom: 0;
-}
-
-.lp-audience-card {
-  height: 100%;
-  padding: var(--size-24);
-  border: 1px solid var(--hrm-border, var(--card-border));
-  border-radius: var(--hrm-radius, var(--size-20));
 }
 
 .lp-audience-card h3 {
-  font-size: var(--size-20);
-  font-weight: 700;
-  margin-bottom: var(--size-8);
-  color: var(--hrm-action, var(--primary));
+  color: var(--hrm-action-text);
 }
 
+.lp-step p,
 .lp-audience-card p {
-  color: var(--hrm-text, var(--grey));
-  font-size: var(--size-16);
-  line-height: 1.5;
   margin-bottom: 0;
+  color: var(--hrm-text-secondary);
+  font-size: var(--hrm-text-md);
+  line-height: 1.6;
 }
 
 .lp-faq {
-  max-width: 760px;
-  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: var(--size-12);
+  gap: var(--hrm-space-3);
+  max-width: 760px;
+  margin: 0 auto;
 }
 
 .lp-faq-item {
-  padding: var(--size-16) var(--size-20);
-  border: 1px solid var(--hrm-border, var(--card-border));
-  border-radius: var(--hrm-radius, var(--size-16));
-  background: var(--hrm-surface, var(--white));
+  padding: var(--hrm-space-4) var(--hrm-space-5);
+  border: 1px solid var(--hrm-border);
+  border-radius: var(--hrm-radius-lg);
+  background: var(--hrm-surface);
+  transition: border-color var(--hrm-motion) var(--hrm-ease), box-shadow var(--hrm-motion) var(--hrm-ease);
+}
+
+.lp-faq-item:hover,
+.lp-faq-item[open] {
+  border-color: var(--hrm-border-strong);
+  box-shadow: var(--hrm-shadow-xs);
 }
 
 .lp-faq-item summary {
-  cursor: pointer;
-  font-weight: 700;
-  font-size: var(--size-16);
-  color: var(--hrm-text, var(--grey));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hrm-space-4);
+  color: var(--hrm-text);
+  font-size: 16px;
+  font-weight: 600;
   list-style: none;
+  cursor: pointer;
+}
+
+.lp-faq-item summary:focus-visible {
+  border-radius: var(--hrm-radius-sm);
+  outline: 2px solid var(--hrm-focus);
+  outline-offset: 4px;
 }
 
 .lp-faq-item summary::-webkit-details-marker {
@@ -118,9 +128,12 @@
 
 .lp-faq-item summary::after {
   content: "\e313";
-  font-family: "Material Icons Outlined";
-  float: right;
-  color: var(--hrm-muted, var(--light-grey));
+  flex: 0 0 auto;
+  color: var(--hrm-muted);
+  font-family: "Material Symbols Rounded";
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1;
 }
 
 .lp-faq-item[open] summary::after {
@@ -128,35 +141,62 @@
 }
 
 .lp-faq-item p {
-  margin: var(--size-12) 0 0;
-  color: var(--hrm-muted, var(--light-grey));
-  font-size: var(--size-16);
-  line-height: 1.5;
+  margin: var(--hrm-space-3) 0 0;
+  color: var(--hrm-text-secondary);
+  font-size: var(--hrm-text-md);
+  line-height: 1.6;
 }
 
 .lp-final-cta {
-  background: linear-gradient(180deg, var(--orange-10) 0%, rgba(252, 241, 231, 0) 100%);
+  border-top: 1px solid var(--hrm-action-border);
+  background: var(--hrm-action-soft);
+}
+
+.lp-final-cta .sub-title {
+  margin-bottom: var(--hrm-space-4);
 }
 
 .lp-final-cta-sub {
   max-width: 560px;
-  margin: 0 auto var(--size-28);
-  color: var(--hrm-muted, var(--light-grey));
-  font-size: var(--size-18);
-  line-height: 1.5;
+  margin: 0 auto var(--hrm-space-8);
+  color: var(--hrm-text-secondary);
+  font-size: var(--hrm-text-lg);
+  line-height: 1.6;
 }
 
 .lp-final-cta-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: var(--size-20);
-  flex-wrap: wrap;
+  gap: var(--hrm-space-5);
+}
+
+.lp-cta {
+  --mdc-filled-button-container-height: 44px;
+  font-size: var(--hrm-text-md);
 }
 
 .lp-final-cta-login {
-  color: var(--hrm-text, var(--grey));
+  color: var(--hrm-text);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
+  transition: color var(--hrm-motion) var(--hrm-ease);
+}
+
+.lp-final-cta-login:hover {
+  color: var(--hrm-action-text);
+}
+
+@media (max-width: 767.98px) {
+  .landing-page .lp-section {
+    padding-top: var(--hrm-space-12);
+    padding-bottom: var(--hrm-space-12);
+  }
+
+  .lp-section .sub-title {
+    margin-bottom: var(--hrm-space-8);
+    font-size: 28px !important;
+  }
 }

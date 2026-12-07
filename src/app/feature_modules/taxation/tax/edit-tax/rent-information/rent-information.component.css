@@ -1,10 +1,142 @@
-/* .error-message {
-    color: #dc3545;
-    font-size: 12px;
-    margin-top: 4px;
-    display: block;
-  } */
+/* Bulk "apply to all" card */
+.bulk-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--hrm-space-2) var(--hrm-space-3);
+}
 
+.bulk-form > div:not(.bulk-action) {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+.bulk-form mat-form-field {
+  width: 100%;
+}
+
+.bulk-action {
+  display: flex;
+  align-items: center;
+  min-height: var(--hrm-control-height);
+  margin-left: auto;
+}
+
+.bulk-note {
+  display: block;
+  color: var(--hrm-muted);
+  font-size: var(--hrm-text-xs);
+  line-height: 18px;
+}
+
+/* Monthly rent table */
+.hrm-table td {
+  vertical-align: top;
+}
+
+.month {
+  color: var(--hrm-text);
+  font-weight: var(--hrm-weight-medium);
+  white-space: nowrap;
+}
+
+.cell-field {
+  min-width: 136px;
+}
+
+.cell-field--sm {
+  min-width: 112px;
+}
+
+.cell-center {
+  padding-top: 18px !important;
+}
+
+.status-icon--pending {
+  color: var(--hrm-pending);
+}
+
+.status-icon--approved {
+  color: var(--hrm-success);
+}
+
+.status-icon--rejected {
+  color: var(--hrm-danger);
+}
+
+/* Attachments */
+.attachment-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--hrm-space-1);
+}
+
+.attachment-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 220px;
+  padding: 2px 6px 2px 10px;
+  border: 1px solid var(--hrm-border);
+  border-radius: var(--hrm-radius-pill);
+  background: var(--hrm-surface-subtle);
+  font-size: var(--hrm-text-sm);
+  line-height: 20px;
+}
+
+.attachment-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.attachment-link {
+  color: var(--hrm-action-text);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.attachment-link:hover {
+  text-decoration: underline;
+}
+
+.attachment-remove {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+  line-height: 18px;
+  color: var(--hrm-muted);
+  cursor: pointer;
+  transition: color var(--hrm-motion) var(--hrm-ease);
+}
+
+.attachment-remove:hover {
+  color: var(--hrm-danger);
+}
+
+.attach-trigger {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  border: 1px dashed var(--hrm-border-strong);
+  border-radius: var(--hrm-radius-md);
+  color: var(--hrm-muted);
+  cursor: pointer;
+  transition: border-color var(--hrm-motion) var(--hrm-ease), color var(--hrm-motion) var(--hrm-ease),
+    background-color var(--hrm-motion) var(--hrm-ease);
+}
+
+.attach-trigger:hover {
+  border-color: var(--hrm-action);
+  background: var(--hrm-action-soft);
+  color: var(--hrm-action-text);
+}
+
+/* Extra room under a row whose field shows a validation message */
 .hrm-table tr.error-cityType td {
   padding-bottom: 60px !important;
 }
@@ -24,7 +156,3 @@
 .hrm-table tr.error-landlordAddress td {
   padding-bottom: 120px !important;
 }
-
-/* .namemargin{
-    margin-bottom: 30px !important;
-} */

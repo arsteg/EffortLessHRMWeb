@@ -1,23 +1,24 @@
 <div class="main-content">
     <div class="container-fluid">
-        <div class="d-flex align-items-center flex-wrap">
-            @if(!isProfileView){
-                <div class="d-flex align-items-center me-2">
-                    <button mat-icon-button aria-label="Back to employees" (click)="toggleToEmployees()">
-                        <mat-icon>keyboard_arrow_left</mat-icon>
-                    </button>
-                    <span class="text-muted">{{ empName || selectedTab }}</span>
-                </div>
-            }
-            <mat-tab-group [selectedIndex]="selectedIndex" (selectedTabChange)="onTabChange($event)" class="child-tabs">
-                <mat-tab label="Employee Profile"></mat-tab>
-                <mat-tab label="Employment Details"></mat-tab>
-                <mat-tab label="Salary Details"></mat-tab>
-                <mat-tab label="Statutory Details"></mat-tab>
-                <mat-tab label="Loans/Advances"></mat-tab>
-            </mat-tab-group>
-        </div>
-        <div class="pt-0 px-0">
+        @if(!isProfileView){
+            <div class="profile-header">
+                <button mat-icon-button aria-label="Back to employees" (click)="toggleToEmployees()">
+                    <mat-icon>arrow_back</mat-icon>
+                </button>
+                <span class="hrm-avatar hrm-avatar--lg" aria-hidden="true">
+                    <mat-icon>person</mat-icon>
+                </span>
+                <span class="profile-header-name hrm-truncate">{{ empName || selectedTab }}</span>
+            </div>
+        }
+        <mat-tab-group [selectedIndex]="selectedIndex" (selectedTabChange)="onTabChange($event)" class="child-tabs">
+            <mat-tab label="Employee Profile"></mat-tab>
+            <mat-tab label="Employment Details"></mat-tab>
+            <mat-tab label="Salary Details"></mat-tab>
+            <mat-tab label="Statutory Details"></mat-tab>
+            <mat-tab label="Loans/Advances"></mat-tab>
+        </mat-tab-group>
+        <div class="profile-section">
             <router-outlet></router-outlet>
         </div>
     </div>

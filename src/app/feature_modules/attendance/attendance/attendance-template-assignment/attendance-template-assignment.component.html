@@ -3,8 +3,8 @@
         {{ 'attendance.at_add_new' | translate }}
     </button>
 </div>
-<div class="d-block d-md-none mt-2">
-    <button mat-flat-button class="end-0" (click)="open('add'); changeMode = 'Update'; isEdit= false;" color="primary">
+<div class="d-flex d-md-none justify-content-end mt-2 mb-3">
+    <button mat-flat-button (click)="open('add'); changeMode = 'Update'; isEdit= false;" color="primary">
         {{ 'attendance.at_add_new' | translate }}
     </button>
 </div>
@@ -87,11 +87,11 @@
                 </mat-error>
             </mat-form-field>           
         </div>
-        <div mat-dialog-actions class="d-flex align-items-center justify-content-between">  
-            <button mat-button type="reset" mat-dialog-close>
+        <div mat-dialog-actions>
+            <button mat-stroked-button type="reset" mat-dialog-close>
                 {{ 'attendance.ata_cancel' | translate }}
             </button>
-            <button mat-raised-button color="primary" type="submit" [disabled]="userHasTemplateError">
+            <button mat-flat-button color="primary" type="submit" [disabled]="userHasTemplateError">
                 {{ 'attendance.ata_add' | translate }}
             </button>
         </div>
@@ -109,9 +109,15 @@
             <mat-icon>close</mat-icon>
         </button>
     </div>
-    <div class="ms-4">
-        <small>{{ 'attendance.template_assignment.employee_label' | translate }}: <span class="small-text">{{selectedTemplate?.employee?.firstName}} {{selectedTemplate?.employee?.lastName}}</span></small><br>
-        <small>{{ 'attendance.template_assignment.template_label' | translate }}: <span class="small-text">{{selectedTemplate?.attendanceTemplate?.label}}</span></small>
+    <div class="hrm-detail-list ata-summary">
+        <div>
+            <div class="hrm-detail-label">{{ 'attendance.template_assignment.employee_label' | translate }}</div>
+            <div class="hrm-detail-value">{{selectedTemplate?.employee?.firstName}} {{selectedTemplate?.employee?.lastName}}</div>
+        </div>
+        <div>
+            <div class="hrm-detail-label">{{ 'attendance.template_assignment.template_label' | translate }}</div>
+            <div class="hrm-detail-value">{{selectedTemplate?.attendanceTemplate?.label}}</div>
+        </div>
     </div>
     <form [formGroup]="updateTemplateAssignForm" (ngSubmit)="onUpdate()">
         <div mat-dialog-content>
@@ -160,11 +166,11 @@
                 </mat-form-field>                
             </div>
         </div>
-        <div mat-dialog-actions class="d-flex align-items-center justify-content-between">
-            <button mat-button type="reset">
+        <div mat-dialog-actions>
+            <button mat-stroked-button type="reset">
                 {{ 'attendance.template_assignment.cancel_button' | translate }}
             </button>
-            <button mat-raised-button color="primary" type="submit">
+            <button mat-flat-button color="primary" type="submit">
                 {{ 'attendance.template_assignment.update_button' | translate }}
             </button>
         </div>

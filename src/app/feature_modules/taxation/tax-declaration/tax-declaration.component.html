@@ -18,17 +18,18 @@
 
             <div class="tab-pane" [ngClass]="{'active': activeTab === 'tabSections'}"
                 id="tabSections">
-                <div class="mt-2 bg-white tableContainer">
+                <div class="mt-2 tableContainer">
                     <app-tax-section [isEdit]="isEdit"></app-tax-section>
                 </div>
             </div>
 
             <div class="tab-pane" [ngClass]="{'active': activeTab === 'tabComponents'}"
                 id="tabComponents">
-                <div class="mt-2 bg-white tableContainer">
+                <div class="mt-2 tableContainer">
                     <app-tax-component-by-section></app-tax-component-by-section>
                 </div>
             </div>
 
         </div>
     </div>
+</div>

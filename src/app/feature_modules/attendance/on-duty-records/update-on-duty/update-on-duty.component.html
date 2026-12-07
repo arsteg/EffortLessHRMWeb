@@ -1,24 +1,23 @@
-<div class="d-flex justify-content-between">
-    <h2 mat-dialog-title class="pb-0">Are you sure to {{status?.status}} OnDuty Request?</h2>
-    <mat-dialog-actions>
-        <button mat-button mat-dialog-close><mat-icon>close</mat-icon></button>
+<div class="d-flex align-items-center justify-content-between">
+    <h2 mat-dialog-title>Are you sure to {{status?.status}} OnDuty Request?</h2>
+    <mat-dialog-actions class="p-0 me-3">
+        <button mat-icon-button mat-dialog-close aria-label="Close dialog"><mat-icon>close</mat-icon></button>
     </mat-dialog-actions>
 </div>
-<hr class="my-0">
 <mat-dialog-content>
     <form [formGroup]="onDutyShiftForm" (ngSubmit)="onSubmission()">
-        <div class="">
+        <div class="d-flex flex-column gap-2">
             <mat-label>Please add a Comment</mat-label>
             <textarea name="comment" placeholder="Leave a comment" formControlName="comment" cols="5" rows="3"
-                class="form-control form-control-width ng-pristine ng-invalid ng-touched">             </textarea>
+                class="form-control">             </textarea>
         </div>
 
-        <div class="d-flex justify-content-between m-3">
+        <div class="d-flex flex-wrap justify-content-end gap-2 mt-4">
             <div>
-                <button mat-flat-button type="button" class="mx-2"  type="button">No</button>
+                <button mat-stroked-button type="button"  type="button">No</button>
             </div>
             <div>
-                <button mat-flat-button class="addBtn" 
+                <button mat-flat-button color="primary"
                     type="submit">Yes</button>
             </div>
         </div>

@@ -1,5 +1,5 @@
 <div class="py-2 px-0">
-  <div class="row">
+  <div class="row gx-3">
 
     <div class="col-12 col-md-4 col-lg-3">
       <mat-form-field class="w-100">
@@ -27,13 +27,13 @@
     </div>
 
     <div class="col-12 col-md-4 col-lg-3">
-      <div class="d-flex  align-items-start justify-content-md-end">
+      <div class="d-flex align-items-center justify-content-md-end ar-actions">
         <button mat-icon-button matTooltip="Download sample Excel sheet to fill and upload" matTooltipPosition="below"
           class="me-2" (click)="downloadAttendance()">
           <mat-icon>download</mat-icon>
         </button>
 
-        <input type="file" #fileInput style="display: none;" (change)="uploadAttendance($event)" accept=".csv" />
+        <input type="file" #fileInput class="d-none" (change)="uploadAttendance($event)" accept=".csv" />
         <button mat-stroked-button (click)="fileInput.click()" matTooltip="Upload Attendance">
           Upload
         </button>
@@ -41,41 +41,41 @@
     </div>
   </div>
 
-  <div class="d-flex flex-wrap align-items-center overflow-auto pt-0 my-2">
-    <div class="d-flex align-items-center me-3">
-      <span class="border-2 border-start border-success px-1">Present</span>
+  <div class="ar-legend">
+    <div class="ar-legend-item">
+      <span class="ar-swatch ar-present"></span><span>Present</span>
     </div>
-    <div class="d-flex align-items-center me-3">
-      <span class="border-2 border-start border-danger py-2 px-1"></span>Absent
+    <div class="ar-legend-item">
+      <span class="ar-swatch ar-absent"></span>Absent
     </div>
-    <div class="d-flex align-items-center me-3">
-      <span class="border-2 border-start border-warning py-2 px-1"></span>Incomplete Record
+    <div class="ar-legend-item">
+      <span class="ar-swatch ar-incomplete"></span>Incomplete Record
     </div>
-    <div class="d-flex align-items-center me-3">
-      <span class="border-2 border-start border-info py-2 px-1"></span>Halfday
+    <div class="ar-legend-item">
+      <span class="ar-swatch ar-halfday"></span>Halfday
     </div>
-    <div class="d-flex align-items-center me-3">
-      <span class="border-2 border-start border-dark py-2 px-1"></span>Weekly Off
+    <div class="ar-legend-item">
+      <span class="ar-swatch ar-weeklyoff"></span>Weekly Off
     </div>
-    <div class="d-flex align-items-center me-3">
-      <span class="border-2 border-start border-secondary py-2 px-1"></span>Holiday
+    <div class="ar-legend-item">
+      <span class="ar-swatch ar-holiday"></span>Holiday
     </div>
-    <div class="d-flex align-items-center me-3">
-      <span class="border-2 border-start border-primary py-2 px-1"></span>Leave
+    <div class="ar-legend-item">
+      <span class="ar-swatch ar-leave"></span>Leave
     </div>
-    <div class="d-flex align-items-center me-3">
-      <span class="border-2 border-start border-half-leave py-2 px-1"></span>Half Day Leave
+    <div class="ar-legend-item">
+      <span class="ar-swatch ar-halfleave"></span>Half Day Leave
     </div>
-    <div class="d-flex align-items-center">
-      <span class="border p-2 me-2"></span>Not Applicable
+    <div class="ar-legend-item">
+      <span class="ar-swatch ar-na"></span>Not Applicable
     </div>
   </div>
-  <div class="table-wrapper border-start border-end ">
+  <div class="hrm-card hrm-card--flush overflow-hidden">
     <div class="table-responsive">
-    <table class="table table-bordered table-hover">
+    <table class="table table-bordered table-hover ar-table">
       <thead>
         <tr>
-          <th class="ps-2" [appSort]="groupedAttendanceRecords" [attr.data-order]="sortOrder" data-name="userName"
+          <th class="ar-sortable" [appSort]="groupedAttendanceRecords" [attr.data-order]="sortOrder" data-name="userName"
             (click)="sortOrder = (sortOrder === 'asc' ? 'desc' : 'asc')">Employee
             <i [class]="sortOrder === 'asc' ? 'bi bi-arrow-up sort-asc' : 'bi bi-arrow-down sort-desc'"></i>
           </th>
@@ -86,41 +86,42 @@
         <tr *ngFor="let user of groupedAttendanceRecords | search: searchText; let i = index"
           (click)="viewHistory(user)" class="cursor-pointer">
           <td class="align-middle">
-            <span class="rounded-circle bg-primary text-center text-white me-1 d-inline-block py-1"
-              style="width: 30px; height: 30px;">
+            <span class="d-inline-flex align-items-center gap-2">
+            <span class="hrm-avatar">
               {{user?.userName[0] | uppercase}}
             </span>
-            {{user?.userName}}
+            <span class="fw-medium">{{user?.userName}}</span>
+            </span>
           </td>
           <td *ngFor="let date of currentMonthDates; trackBy: trackByDate" class="text-center align-middle">
             <ng-container [ngSwitch]="getAttendanceStatus(user, date)">
               <span *ngSwitchCase="'present'" matTooltip="Present">
-                <span class="border-2 border-bottom border-success px-1">P</span>
+                <span class="ar-mark ar-present">P</span>
               </span>
 
               <span *ngSwitchCase="'halfDayLeave'" matTooltip="Half Day Leave">
-                <span class="border-2 border-bottom border-half-leave px-1">HL</span>
+                <span class="ar-mark ar-halfleave">HL</span>
               </span>
 
               <span *ngSwitchCase="'leave'" matTooltip="On Leave">
-                <span class="border-2 border-bottom border-primary px-1">L</span>
+                <span class="ar-mark ar-leave">L</span>
               </span>
 
               <span *ngSwitchCase="'holiday'" matTooltip="Holiday">
-                <span class="border-2 border-bottom border-secondary px-1">H</span>
+                <span class="ar-mark ar-holiday">H</span>
               </span>
 
               <span *ngSwitchCase="'weeklyOff'" matTooltip="Weekly Off">
-                <span class="border-2 border-bottom border-dark px-1">W</span>
+                <span class="ar-mark ar-weeklyoff">W</span>
               </span>
 
               <span *ngSwitchCase="'halfDay'" matTooltip="Half Day">
-                <span class="border-2 border-bottom border-info px-1">H</span>
+                <span class="ar-mark ar-halfday">H</span>
 
               </span>
 
               <span *ngSwitchCase="'incomplete halfDay'" matTooltip="Incomplete Half Day can not be creditted">
-                <span class="border-2 border-bottom border-warning px-1">IH</span>
+                <span class="ar-mark ar-incomplete">IH</span>
               </span>
 
               <span *ngSwitchCase="'notApplicable'" matTooltip="Not applicable">
@@ -128,11 +129,11 @@
               </span>
 
               <span *ngSwitchCase="'incomplete'" matTooltip="Incomplete Record">
-                <span class="border-2 border-bottom border-warning px-1">I</span>
+                <span class="ar-mark ar-incomplete">I</span>
               </span>
 
               <span *ngSwitchDefault matTooltip="Absent">
-                <span class="border-2 border-bottom border-danger px-1">A</span>
+                <span class="ar-mark ar-absent">A</span>
               </span>
             </ng-container>
           </td>
@@ -199,8 +200,8 @@
     </div>
   </mat-dialog-content>
 
-  <div class="d-flex justify-content-between mt-3" mat-dialog-actions>
-    <button mat-flat-button class="mx-2" (click)="confirmBeforeClose()">Cancel</button>
+  <div mat-dialog-actions>
+    <button mat-stroked-button (click)="confirmBeforeClose()">Cancel</button>
     <button mat-flat-button color="primary" (click)="processRecords()" [disabled]="processing">
       Process
     </button>

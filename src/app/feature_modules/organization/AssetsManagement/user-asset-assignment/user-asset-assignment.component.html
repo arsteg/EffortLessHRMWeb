@@ -1,20 +1,22 @@
 <div class="main-content">
-    <div class="row mt-2">
-        <h1 class="border-bottom pb-2">Asset Assignment</h1>
+    <div class="hrm-page-header">
+        <h1 class="hrm-page-title">Asset Assignment</h1>
+    </div>
+    <div class="row g-4">
         <!-- Employee Dropdown in the first column -->
         <div class="col-md-4">
             <subordinateSelection (selectedUsersChange)="selectedUsersChanged($event)"></subordinateSelection>
         </div>
 
         <!-- Unassigned and Assigned Assets in the second column -->
-        <div class="col-md-8 border-start">
+        <div class="col-md-8">
          
             <!-- Assigned Assets (Bottom Section) -->
-            <div class="bg-white p-2">
-                <h5>Assigned Assets</h5>
+            <div class="hrm-card">
+                <div class="hrm-card-header"><h5 class="hrm-card-title">Assigned Assets</h5></div>
               
                 <div class="table-responsive">
-                <table  class="p-2 rounded mt-2">
+                <table class="table mb-0">
                     <thead>
                         <tr>
                             <th>Asset</th>

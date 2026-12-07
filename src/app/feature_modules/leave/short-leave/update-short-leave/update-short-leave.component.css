@@ -1,0 +1,7 @@
+.update-body {
+  padding: var(--hrm-space-2) var(--hrm-space-6) var(--hrm-space-5);
+}
+
+.update-body .modal-title {
+  margin-bottom: var(--hrm-space-3);
+}

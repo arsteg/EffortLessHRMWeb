@@ -1,15 +1,39 @@
-.table-wrapper {
-  overflow-x: auto;
+.ot-filter {
+  flex: 1 1 200px;
+  max-width: 280px;
+}
+
+.ot-table {
   white-space: nowrap;
 }
 
-table {
-  width: 100%;
-  border-collapse: collapse;
+.ot-table th,
+.ot-table td {
+  font-variant-numeric: tabular-nums;
 }
 
-.first-column{
+.first-column {
   position: sticky;
   left: 0;
   z-index: 1;
+  background: var(--hrm-surface) !important;
+}
+
+thead .first-column {
+  background: var(--hrm-surface-subtle) !important;
+}
+
+.ot-empty-img {
+  /* stays in view while the wide month grid scrolls sideways */
+  position: sticky;
+  left: max(24px, calc(50vw - 260px));
+  width: 120px;
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 575.98px) {
+  .ot-filter {
+    max-width: none;
+  }
 }

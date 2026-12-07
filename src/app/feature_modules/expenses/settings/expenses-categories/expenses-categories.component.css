@@ -1,26 +1,57 @@
-:host ::ng-deep .pagination .ngx-pagination .current {
-  background: #76bc21 !important;
-  border: transparent !important;
-  border-radius: 20px !important;
+.field-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hrm-space-2) var(--hrm-space-3);
+  margin-bottom: var(--hrm-space-3);
+  color: var(--hrm-text);
+  font-size: var(--hrm-text-base);
+  font-weight: var(--hrm-weight-semibold);
 }
 
-.fieldValue {
-  padding-right: 50px !important;
+.field-header label {
+  margin: 0;
 }
 
-.removeFieldValue {
-  position: absolute;
-  right: 25px;
-  margin-bottom: 4px;
-  border: 1px solid #d5d3d3;
+.categoryField {
+  padding: var(--hrm-space-3) var(--hrm-space-3) 0;
+  margin-bottom: var(--hrm-space-3);
+  border: 1px solid var(--hrm-border);
+  border-radius: var(--hrm-radius-md);
+  background: var(--hrm-surface-subtle);
+}
+
+.field-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--hrm-space-2);
+}
+
+.field-row mat-form-field {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+.field-options {
+  padding-bottom: var(--hrm-space-2);
+}
+
+.choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hrm-space-1) var(--hrm-space-4);
+  margin-top: var(--hrm-space-3);
 }
 
 .errorSpace {
   display: block;
   margin-top: -16px;
   margin-bottom: 16px;
-  font-size: 12px;
-  color: #f44336;
+  font-size: var(--hrm-text-xs);
+  color: var(--hrm-danger);
   word-wrap: break-word;
   white-space: normal;
   overflow-wrap: break-word;

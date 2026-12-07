@@ -1,17 +1,17 @@
-<div class="d-flex justify-content-between">
+<div class="d-flex align-items-center justify-content-between">
     <h2 mat-dialog-title>Upload Attendance Record</h2>
-    <mat-dialog-actions>
-        <button mat-button mat-dialog-close><mat-icon>close</mat-icon></button>
+    <mat-dialog-actions class="p-0 me-3">
+        <button mat-icon-button mat-dialog-close aria-label="Close dialog"><mat-icon>close</mat-icon></button>
     </mat-dialog-actions>
 </div>
 <mat-dialog-content>
     <form>
-        <p>Step - 1: Download Attendance Updation Format : <button mat-flat-button type="button" (click)="DownloadAttendanceFormat()" class="addBtn">Download</button></p>
+        <p>Step - 1: Download Attendance Updation Format : <button mat-stroked-button type="button" (click)="DownloadAttendanceFormat()" class="ms-2">Download</button></p>
 
         <p>Step - 2:<br>
             Includes all your Employees with their pre-existing attendance records as per Company's Attendance Cycle Dates</p>
             <p>Please follow the below instructions when uploading attendance:</p>
-        <ol type="1">
+        <ol type="1" class="ps-3 d-flex flex-column gap-1 text-muted">
             <li>Includes Employees details with their attendance data.</li>
             <li>Date, Employee Code, Check-In, Check-Out Time and Employee Shift fields are mandatory; please make sure to enter the correct data.</li>
             <li>Enter the dates in format of 'DD-MM-YYYY'. (E.g. 15-01-2020)</li>
@@ -19,11 +19,10 @@
             <li>Select the employee shift</li>
         </ol>
         <p>Make necessary changes in the downloaded file and upload<span class="text-danger">*</span></p>
-        <button  type="button" class="rounded-pill submenuTab active">Upload</button>
-        <hr>
-        <div class="d-flex justify-content-between">
-            <button type="button" mat-flat-button>Cancel</button>
-            <button type="submit" class="addBtn" mat-flat-button>Submit</button>
+        <button  type="button" mat-stroked-button>Upload</button>
+        <div class="d-flex flex-wrap justify-content-end gap-2 border-top mt-4 pt-3">
+            <button type="button" mat-stroked-button>Cancel</button>
+            <button type="submit" color="primary" mat-flat-button>Submit</button>
         </div>
     </form>
 </mat-dialog-content>

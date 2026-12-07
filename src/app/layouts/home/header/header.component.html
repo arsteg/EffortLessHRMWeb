@@ -1,93 +1,108 @@
-<nav class="navbar navbar-expand-lg">
-    <div class="container-fluid d-flex">
-        <div class="d-flex p-2">
-            <img src="assets/logo/expanded-logo.svg" alt="Effortless HRM" width="110">
-            <button mat-icon-button (click)="toggleMenu()" aria-label="Toggle navigation" class="ms-0 ms-md-5">
-                <mat-icon svgIcon="menu"></mat-icon>
+<nav class="navbar app-header" aria-label="Application header">
+    <div class="app-header-inner">
+        <div class="app-header-start">
+            <button mat-icon-button (click)="toggleMenu()" aria-label="Toggle navigation" class="menu-toggle">
+                <mat-icon>menu</mat-icon>
             </button>
+            <img class="app-header-logo" src="assets/logo/collapsed-logo.svg" alt="Effortless HRM" width="30" height="30">
+            @if(breadcrumbs.length) {
+            <ol class="app-breadcrumb" aria-label="Current location">
+                @for(crumb of breadcrumbs; track $index) {
+                <li class="app-breadcrumb-item" [class.is-current]="$last" [attr.aria-current]="$last ? 'page' : null">
+                    {{crumb}}</li>
+                }
+            </ol>
+            }
         </div>
 
-        <div class="d-flex justify-content-end">
-            <div class="text-right">
-                <div class=" d-flex align-items-center">
-                    <div *ngIf="isTrialMode" class="trial-banner d-flex justify-content-between align-items-center px-2 py-2">
-                        <div class="me-2">
-                            <span class="fw-bold text-danger">{{ 'header.trialmessage' | translate: { daysLeft: daysLeft } }}</span>
-                        </div>
-                        <button mat-flat-button color="primary" (click)="goToPurchase()">
-                            <mat-icon class="me-1">shopping_cart</mat-icon>
-                            {{ 'header.purchaseNow' | translate }}
-                        </button>
-                    </div>
-                    <hrm-language-selector cssClass="pe-2"></hrm-language-selector>
-                    <app-notification></app-notification>
-                    <section>
-                        <button type="button" aria-label="Account menu" class="d-flex align-items-center ms-3 profile-menu" #profileMenuTrigger="matMenuTrigger"
-                            [matMenuTriggerFor]="profileMenu">
-                            @if(loggedInUser?.photo) {
-                            <img src="{{loggedInUser?.photo}}" alt="" class="header-profile-img">
-                            }
-                            @else {<span class="profile-placeholder">
-                                <mat-icon>person</mat-icon>
-                            </span>
-                            }
-
-                            <span class="ps-2 mb-0 d-lg-block d-none">
-                                @if(loggedInUser) {
-                                {{loggedInUser?.firstName + ' ' + loggedInUser?.lastName}}
-                                }
-                            </span>
-                            <mat-icon>keyboard_arrow_down</mat-icon>
-                        </button>
-
-                        <mat-menu #profileMenu="matMenu" class="dropdown-menu-default drpLog shadow">
-                            <div (click)="$event.stopPropagation()">
-                            @if(loggedInUser) {
-                            <div class="text-center p-2">
-                                <div class="position-relative d-inline-block mb-5">
-                                    <img [src]="loggedInUser?.photo || '../assets/profile-image.png'"
-                                        class="profile-img" width="100" height="100" alt="Profile Picture">
-
-                                    <button mat-icon-button class="edit-icon" aria-label="Change profile photo" (click)="triggerFileInput()">
-                                        <mat-icon>edit</mat-icon>
-                                    </button>
-
-                                    <input type="file" #fileInput accept="image/*" (change)="onFileSelected($event)"
-                                        style="display: none;">
-                                </div>
-
-                                <p class="employee-id">{{loggedInUser?.firstName}} {{loggedInUser?.lastName}}</p>
-                                <p class="position">{{loggedInUser?.jobTitle}}</p>
-                                <p class="email contentHeading">{{loggedInUser?.email}}</p>
-                            </div>
-                            <mat-divider></mat-divider>
-                            }
-                            @if(profileSwitch){
-                            @if(role === 'admin'){
-                            <button mat-menu-item (click)="switchView('user')">
-                                <mat-icon>toggle_on</mat-icon>
-                                <span>Switch to User</span>
-                            </button>
-                            } @else {
-                            <button mat-menu-item (click)="switchView('admin')">
-                                <mat-icon>toggle_off</mat-icon>
-                                <span>Switch to Admin</span>
-                            </button>
-                            }
-                            }
-                            <button mat-menu-item [routerLink]="'profile'">
-                                <mat-icon>person</mat-icon>
-                                <span>Profile</span>
-                            </button>
-                            <button mat-menu-item (click)="onLogout()">
-                                <mat-icon>logout</mat-icon>
-                                <span>Sign out</span>
-                            </button>
-                            </div>
-                        </mat-menu>
-                    </section>
-                </div>
+        <div class="app-header-end">
+            <div *ngIf="isTrialMode" class="trial-banner">
+                <span class="trial-text">{{ 'header.trialmessage' | translate: { daysLeft: daysLeft } }}</span>
+                <button mat-flat-button color="primary" (click)="goToPurchase()">
+                    <mat-icon class="me-1">shopping_cart</mat-icon>
+                    {{ 'header.purchaseNow' | translate }}
+                </button>
             </div>
+            <hrm-language-selector cssClass="header-language"></hrm-language-selector>
+            <button mat-icon-button type="button" class="theme-toggle" (click)="theme.toggle()"
+                [attr.aria-label]="theme.isDark ? 'Switch to light theme' : 'Switch to dark theme'"
+                [matTooltip]="theme.isDark ? 'Light theme' : 'Dark theme'">
+                <mat-icon>{{ theme.isDark ? 'light_mode' : 'dark_mode' }}</mat-icon>
+            </button>
+            <app-notification></app-notification>
+            <section>
+                <button type="button" aria-label="Account menu" class="profile-menu" #profileMenuTrigger="matMenuTrigger"
+                    [matMenuTriggerFor]="profileMenu">
+                    @if(loggedInUser?.photo) {
+                    <img src="{{loggedInUser?.photo}}" alt="" class="header-profile-img">
+                    }
+                    @else {<span class="profile-placeholder">
+                        @if(loggedInUser?.firstName) {
+                        {{loggedInUser?.firstName?.charAt(0)}}{{loggedInUser?.lastName?.charAt(0)}}
+                        } @else {
+                        <mat-icon>person</mat-icon>
+                        }
+                    </span>
+                    }
+
+                    <span class="profile-name d-lg-block d-none">
+                        @if(loggedInUser) {
+                        {{loggedInUser?.firstName + ' ' + loggedInUser?.lastName}}
+                        }
+                    </span>
+                    <mat-icon class="profile-caret">keyboard_arrow_down</mat-icon>
+                </button>
+
+                <mat-menu #profileMenu="matMenu" class="dropdown-menu-default drpLog account-menu" xPosition="before">
+                    <div (click)="$event.stopPropagation()">
+                    @if(loggedInUser) {
+                    <div class="account-card">
+                        <div class="account-photo">
+                            <img [src]="loggedInUser?.photo || '../assets/profile-image.png'"
+                                class="profile-img" width="64" height="64" alt="Profile Picture">
+
+                            <button mat-icon-button class="edit-icon" aria-label="Change profile photo" (click)="triggerFileInput()">
+                                <mat-icon>edit</mat-icon>
+                            </button>
+
+                            <input type="file" #fileInput accept="image/*" (change)="onFileSelected($event)"
+                                style="display: none;">
+                        </div>
+
+                        <div class="account-meta">
+                            <p class="employee-id">{{loggedInUser?.firstName}} {{loggedInUser?.lastName}}</p>
+                            <p class="position">{{loggedInUser?.jobTitle}}</p>
+                            <p class="email">{{loggedInUser?.email}}</p>
+                        </div>
+                    </div>
+                    <mat-divider></mat-divider>
+                    }
+                    <div class="account-actions">
+                    @if(profileSwitch){
+                    @if(role === 'admin'){
+                    <button mat-menu-item (click)="switchView('user')">
+                        <mat-icon>toggle_on</mat-icon>
+                        <span>Switch to User</span>
+                    </button>
+                    } @else {
+                    <button mat-menu-item (click)="switchView('admin')">
+                        <mat-icon>toggle_off</mat-icon>
+                        <span>Switch to Admin</span>
+                    </button>
+                    }
+                    }
+                    <button mat-menu-item [routerLink]="'profile'">
+                        <mat-icon>person</mat-icon>
+                        <span>Profile</span>
+                    </button>
+                    <button mat-menu-item (click)="onLogout()">
+                        <mat-icon>logout</mat-icon>
+                        <span>Sign out</span>
+                    </button>
+                    </div>
+                    </div>
+                </mat-menu>
+            </section>
         </div>
     </div>
 </nav>

@@ -1,30 +1,234 @@
-:host { display: block; min-height: 100dvh; color: var(--hrm-text); }
-.login-intro-container {
+/* Shared by sign in, registration, forgot password and reset password. */
+:host {
+  position: relative;
+  display: block;
   min-height: 100dvh;
-  background: #fff6ed url("../../assets/png/login-intro-bg.png") no-repeat center bottom / cover;
+  background: var(--hrm-surface);
+  color: var(--hrm-text);
 }
-.logo-container { padding: 32px 40px; }
-.login-logo { width: 150px; max-width: 100%; height: auto; }
-.login-intro-container .login-intro { padding: 24px clamp(24px, 4vw, 70px); }
-.login-intro-text { font-size: clamp(22px, 2.3vw, 32px); line-height: 1.4; font-weight: 600; color: var(--hrm-action); }
-.login-intro .img-fluid { max-height: 460px; object-fit: contain; }
-.login-main-container { display: flex; flex-direction: column; justify-content: center; padding: 64px 24px; }
-.login-container { width: 100%; max-width: 480px; margin: auto; }
-.login-container > h1 { margin-bottom: 24px; }
-.login-box { padding: 28px; border: 1px solid var(--hrm-border); border-radius: 12px; background: white; box-shadow: var(--hrm-shadow); }
-.login-container a { color: var(--hrm-action); text-underline-offset: 3px; }
-.login-container .card-footer { color: var(--hrm-muted); font-size: 14px; }
-.login-container button[type="submit"] { min-height: 44px; }
-.login-container .text-danger { margin-top: 16px; line-height: 1.5; }
+
+/* The selector's host is an inline box; left in the flow it opens an empty
+   line box above the two panes. Take it out of the flow and pin it. */
+hrm-language-selector {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+}
+
+/* Brand panel — intentionally always light (it carries the dark-lettered logo
+   and the artwork), so it reads from the theme-independent brand primitives. */
+.login-intro-container {
+  position: relative;
+  flex-direction: column;
+  min-height: 100dvh;
+  overflow: hidden;
+  border-right: 1px solid var(--hrm-ember-100);
+  background:
+    radial-gradient(900px 520px at 12% -8%, var(--hrm-ember-100) 0%, transparent 60%),
+    radial-gradient(700px 480px at 108% 108%, var(--hrm-ember-100) 0%, transparent 62%),
+    var(--hrm-ember-50);
+  color: var(--hrm-ink-900);
+}
+
+.logo-container {
+  padding: 32px 40px 8px;
+}
+
+.login-logo {
+  display: block;
+  width: 148px;
+  max-width: 100%;
+  height: auto;
+}
+
+.login-intro-container .login-intro {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 24px clamp(24px, 4vw, 72px) 56px;
+}
+
+.login-intro-text {
+  max-width: 22ch;
+  margin: 0;
+  color: var(--hrm-ink-900);
+  font-family: var(--hrm-font-display);
+  font-size: clamp(24px, 2.4vw, 34px);
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.login-intro .img-fluid {
+  max-height: min(440px, 46vh);
+  object-fit: contain;
+}
+
+/* Form side */
+.login-main-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100dvh;
+  padding: 72px 24px 48px;
+  background: var(--hrm-surface);
+}
+
+.login-container {
+  width: 100%;
+  max-width: 400px;
+  margin: auto;
+  animation: hrm-rise-in 320ms var(--hrm-ease) both;
+}
+
+.login-container.signup {
+  max-width: 520px;
+}
+
+.login-title {
+  margin: 0 0 28px;
+  color: var(--hrm-text);
+  font-family: var(--hrm-font-display);
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.login-box mat-form-field {
+  margin-bottom: 4px;
+}
+
+.login-container a {
+  color: var(--hrm-link);
+  font-weight: 500;
+  text-underline-offset: 3px;
+  transition: color var(--hrm-motion) var(--hrm-ease);
+}
+
+.login-container a:hover {
+  color: var(--hrm-action-hover);
+}
+
+.login-form-meta {
+  margin: -4px 0 20px;
+  font-size: var(--hrm-text-sm);
+  text-align: right;
+}
+
+.login-container button[type='submit'] {
+  --mdc-filled-button-container-height: 44px;
+  min-height: 44px;
+  margin-top: 4px;
+  font-size: var(--hrm-text-md);
+}
+
+/* Server-side / form-level error */
+.login-alert {
+  margin: 16px 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--hrm-danger-border);
+  border-radius: var(--hrm-radius-md);
+  background: var(--hrm-danger-bg);
+  color: var(--hrm-danger);
+  font-size: var(--hrm-text-sm);
+  line-height: 1.5;
+  text-align: left;
+}
+
+.login-footer {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--hrm-border);
+  color: var(--hrm-muted);
+  font-size: var(--hrm-text-base);
+  text-align: center;
+}
+
+.login-container .form-text {
+  margin-top: 0;
+  color: var(--hrm-muted);
+  font-size: var(--hrm-text-xs);
+  line-height: 1.5;
+}
+
+/* Registration: one-time-code actions sit beside their field */
+.login-otp-btn {
+  --mdc-filled-button-container-height: 44px;
+  --mdc-outlined-button-container-height: 44px;
+  min-width: 120px;
+  min-height: 44px;
+}
+
+@media (max-width: 575.98px) {
+  .login-otp-btn {
+    width: 100%;
+    margin-bottom: 20px;
+  }
+}
+
 @media (max-width: 767.98px) {
-  .login-main-container { padding: 64px 16px 32px; min-height: 100dvh; justify-content: flex-start; background: #fffaf5; }
-  .logo-container { padding: 8px 16px 16px; }
-  .login-logo { width: 128px; }
-  .login-intro-text { font-size: 18px; max-width: 420px; margin: 0 auto; }
-  .login-container { margin: 0 auto; }
-  .login-box { padding: 24px 20px; }
+  .login-main-container {
+    justify-content: flex-start;
+    padding: 20px 20px 32px;
+  }
+
+  .logo-container {
+    padding: 0 0 28px;
+  }
+
+  .login-logo {
+    width: 124px;
+  }
+
+  .login-intro {
+    text-align: left !important;
+  }
+
+  .login-intro-text {
+    max-width: none;
+    padding: 0 0 28px;
+    color: var(--hrm-muted);
+    font-family: var(--hrm-font-sans);
+    font-size: var(--hrm-text-md);
+    line-height: 1.5;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .login-container {
+    margin: 0 auto;
+  }
+
+  .login-title {
+    margin-bottom: 24px;
+    font-size: 24px;
+    line-height: 32px;
+  }
 }
+
+/* The logo has dark lettering; give it a light plate on dark surfaces. */
+:host-context(html[data-theme='dark']) .login-main-container .login-logo {
+  padding: 8px 12px;
+  border-radius: var(--hrm-radius-lg);
+  background: var(--hrm-ink-0);
+  box-sizing: content-box;
+}
+
 @media (max-width: 359.98px) {
-  .login-main-container { padding-inline: 12px; }
-  .login-box { padding: 20px 12px; }
+  .login-main-container {
+    padding-inline: 14px;
+  }
+}
+
+/* Brand panel is desktop-only; below md the form comes first (d-none applies). */
+@media (min-width: 768px) {
+  .login-intro-container {
+    display: flex !important;
+  }
 }

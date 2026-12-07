@@ -1,4 +1,4 @@
-<div class="modal-body">
+<div class="modal-body update-body">
     <div class="">
         <h4 class="modal-title text-start" *ngIf="leaveService.leave.getValue().status == 'Rejected'">
             {{ 'leave.rejectRequestConfirmation' | translate }}
@@ -10,39 +10,31 @@
             {{ 'leave.cancelRequestConfirmation' | translate }}
         </h4>
     </div>
-    <hr class="mt-0">
-    <div class="row">
-        <form [formGroup]="updateLeaveReport" (ngSubmit)="updateApprovedReport()">
-            <div class="mb-3">
-                <mat-label>{{ 'leave.reasonLabel' | translate }}</mat-label>
-                <textarea name="comment" 
-                          [placeholder]="'leave.reasonPlaceholder' | translate" 
-                          formControlName="level1Reason" 
-                          cols="5" 
-                          rows="3"
-                          class="form-control form-control-width ng-pristine ng-invalid ng-touched"
-                          [attr.aria-label]="'leave.reasonInput' | translate"></textarea>
-            </div>
+    <form [formGroup]="updateLeaveReport" (ngSubmit)="updateApprovedReport()">
+        <div class="mb-3">
+            <mat-label class="form-label d-block">{{ 'leave.reasonLabel' | translate }}</mat-label>
+            <textarea name="comment" 
+                      [placeholder]="'leave.reasonPlaceholder' | translate" 
+                      formControlName="level1Reason" 
+                      cols="5" 
+                      rows="3"
+                      class="form-control"
+                      [attr.aria-label]="'leave.reasonInput' | translate"></textarea>
+        </div>
 
-            <div class="d-flex justify-content-between m-3">
-                <div>
-                    <button mat-flat-button 
-                            type="button" 
-                            class="mx-2" 
-                            data-bs-dismiss="modal"
-                            >
-                        {{ 'leave.noButton' | translate }}
-                    </button>
-                </div>
-                <div>
-                    <button mat-flat-button 
-                            class="addBtn" 
-                            type="submit" 
-                            data-bs-dismiss="modal">
-                        {{ 'leave.yesButton' | translate }}
-                    </button>
-                </div>
-            </div>
-        </form>
-    </div>
+        <div class="d-flex flex-wrap justify-content-end gap-2">
+            <button mat-stroked-button 
+                    type="button" 
+                    data-bs-dismiss="modal"
+                    >
+                {{ 'leave.noButton' | translate }}
+            </button>
+            <button mat-flat-button 
+                    color="primary" 
+                    type="submit" 
+                    data-bs-dismiss="modal">
+                {{ 'leave.yesButton' | translate }}
+            </button>
+        </div>
+    </form>
 </div>

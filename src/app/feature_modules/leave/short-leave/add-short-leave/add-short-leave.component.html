@@ -1,14 +1,14 @@
-<div class="d-flex justify-content-between">
-    <h1 class="modal-title text-muted">{{ 'leave.addShortLeaveTitle' | translate }}</h1>
-    <button type="button" data-bs-dismiss="modal" class="btn-close text-end" (click)="closeModal()"
+<div class="d-flex align-items-center justify-content-between add-header">
+    <h1 class="modal-title mb-0">{{ 'leave.addShortLeaveTitle' | translate }}</h1>
+    <button type="button" data-bs-dismiss="modal" class="btn-close" (click)="closeModal()"
             [attr.aria-label]="'leave.closeModal' | translate"></button>
 </div>
 <div mat-dialog-content>
     <form [formGroup]="shortLeave" (ngSubmit)="onSubmission()">
         <!-- All members -->
         <div *ngIf="url === 'short-leave'" class="mb-2">
-            <label for="employee">{{ 'leave.selectEmployeeLabel' | translate }} <span class="text-danger">*</span></label>
-            <mat-form-field appearance="outline" class="w-100 mx-1">
+            <label for="employee" class="form-label">{{ 'leave.selectEmployeeLabel' | translate }} <span class="text-danger">*</span></label>
+            <mat-form-field appearance="outline" class="w-100">
                 <mat-label>{{ 'leave.selectEmployeePlaceholder' | translate }}</mat-label>
                 <mat-select name="users" formControlName="employee" required
                             [attr.aria-label]="'leave.selectEmployeeInput' | translate">
@@ -27,9 +27,9 @@
             <subordinate-selection (selectedUsersChange)="selectedUsersChanged($event)"></subordinate-selection>
         </div>
 
-        <div class="mt-2">
-            <label for="date">{{ 'leave.selectDateLabel' | translate }} <span class="text-danger">*</span></label>
-            <div class="col-12 form-group mb-3">
+        <div class="mb-3">
+            <label for="date" class="form-label">{{ 'leave.selectDateLabel' | translate }} <span class="text-danger">*</span></label>
+            <div class="form-group">
                 <input type="text" class="form-control" #dp="bsDatepicker" bsDatepicker [bsValue]="bsValue"
                        [bsConfig]="{ dateInputFormat: 'YYYY-MM-DD' }" formControlName="date"
                        (bsValueChange)="onDateSelected($event)"
@@ -43,10 +43,11 @@
             </div>
         </div>
 
-        <div class="mt-2">
-            <label for="startTime">{{ 'leave.selectStartTimeLabel' | translate }} <span class="text-danger">*</span></label>
-            <div class="form-group mb-3">
-                <input type="datetime-local" formControlName="startTime" class="w-100" id="meeting-time"
+        <div class="row g-3 mb-3">
+        <div class="col-12 col-md-6">
+            <label for="startTime" class="form-label">{{ 'leave.selectStartTimeLabel' | translate }} <span class="text-danger">*</span></label>
+            <div class="form-group">
+                <input type="datetime-local" formControlName="startTime" class="form-control w-100" id="meeting-time"
                        name="meeting-time" [attr.aria-label]="'leave.startTimeInput' | translate" />
                 <div *ngIf="shortLeave.get('startTime')?.invalid && shortLeave.get('startTime')?.touched"
                      class="text-danger error">
@@ -58,10 +59,10 @@
             </div>
         </div>
 
-        <div class="mt-2">
-            <label for="endTime">{{ 'leave.selectEndTimeLabel' | translate }} <span class="text-danger">*</span></label>
-            <div class="form-group mb-3">
-                <input type="datetime-local" formControlName="endTime" class="w-100" id="meeting-time"
+        <div class="col-12 col-md-6">
+            <label for="endTime" class="form-label">{{ 'leave.selectEndTimeLabel' | translate }} <span class="text-danger">*</span></label>
+            <div class="form-group">
+                <input type="datetime-local" formControlName="endTime" class="form-control w-100" id="meeting-time"
                        name="meeting-time" [attr.aria-label]="'leave.endTimeInput' | translate" />
                 <div *ngIf="shortLeave.get('endTime')?.invalid && shortLeave.get('endTime')?.touched"
                      class="text-danger error">
@@ -72,11 +73,12 @@
                 </div>
             </div>
         </div>
+        </div>
 
-        <div class="mt-2">
-            <label for="durationInMinutes">{{ 'leave.totalTimeLabel' | translate }}</label>
-            <div class="form-group mb-3">
-                <input type="text" formControlName="durationInMinutes" class="w-100"
+        <div class="mb-3">
+            <label for="durationInMinutes" class="form-label">{{ 'leave.totalTimeLabel' | translate }}</label>
+            <div class="form-group">
+                <input type="text" formControlName="durationInMinutes" class="form-control w-100"
                        [attr.aria-label]="'leave.totalTimeInput' | translate" />
             </div>
             <div *ngIf="shortLeave.errors?.['limitExceeded']" class="text-danger error pt-0">
@@ -92,9 +94,9 @@
                       [attr.aria-label]="'leave.commentInput' | translate"></textarea>
         </div>
 
-        <div class="d-flex justify-content-between">
-            <button mat-flat-button type="button" (click)="closeModal()">{{ 'leave.cancelButton' | translate }}</button>
-            <button mat-button class="addBtn" type="submit" [disabled]="submitButtonDisabled">
+        <div class="d-flex flex-wrap justify-content-end gap-2">
+            <button mat-stroked-button type="button" (click)="closeModal()">{{ 'leave.cancelButton' | translate }}</button>
+            <button mat-flat-button color="primary" type="submit" [disabled]="submitButtonDisabled">
                 {{ 'leave.submitButton' | translate }}
             </button>
         </div>

@@ -1,27 +1,26 @@
-<div class="tableContainer bg-white">
-    <div class="d-flex align-items-center px-2">
-        <button class="addBtn mx-2" mat-flat-button (click)="open(modal); isEdit= false; clearForm()">Configure
+<div class="card">
+    <div class="hrm-toolbar">
+        <button mat-flat-button color="primary" (click)="open(modal); isEdit= false; clearForm()">Configure
             States</button>
         
 
-        <div class="align-items-center d-flex ms-auto">
-            <label for="state-pt">Eligible&nbsp;States</label>
-            <select class="w-100 ms-1" id="state-pt">
+        <div class="align-items-center d-flex gap-2 ms-auto">
+            <label for="state-pt" class="mb-0">Eligible&nbsp;States</label>
+            <select class="form-select" id="state-pt">
                 <option *ngFor="let data of eleState" [value]="data?.state?._id">
                     {{data?.state?.state}}</option>
             </select>
         </div>
     </div>
-    <hr>
-    <div class="tableContainer px-3">
-        <label for="">Check or uncheck to Update the Eligible States</label>
-        <div class="table-responsive">
-        <table>
-            <div class="d-flex">
-                <button class="addBtn ms-auto" mat-flat-button (click)="onSubmission()">Update
+    <div class="border-top pt-3">
+        <label for="" class="fw-medium">Check or uncheck to Update the Eligible States</label>
+        <div>
+        <div>
+            <div class="d-flex mb-2">
+                <button class="ms-auto" mat-flat-button color="primary" (click)="onSubmission()">Update
                 </button>
             </div>
-            <ul class="users" type="none" class=" w-50">
+            <ul class="list-unstyled mb-0" type="none">
                 <li *ngFor="let state of states; let i = index">
                     <label>
                         <mat-checkbox (change)="onStateChange($event, state?._id, i)"
@@ -31,7 +30,7 @@
                     </label>
                 </li>
             </ul>
-        </table>
+        </div>
         </div>
     </div>
 

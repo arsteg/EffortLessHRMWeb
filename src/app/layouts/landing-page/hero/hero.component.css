@@ -1,56 +1,96 @@
 /* Hero Section */
 .intro-container {
+  overflow-x: clip;
+}
+
+.intro-text-container {
+  view-timeline-name: --hero-timeline;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 64px var(--hrm-space-5) 48px;
+}
+
+.eyebrow {
+  margin-bottom: var(--hrm-space-3);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.sub-title {
+  margin-bottom: var(--hrm-space-4);
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 600px;
+  margin: 0 auto;
+  color: var(--hrm-text-secondary);
+  font-size: var(--hrm-text-lg);
+  line-height: 1.6;
+}
+
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--hrm-space-5);
+  margin-top: var(--hrm-space-8);
+}
+
+.lp-cta {
+  --mdc-filled-button-container-height: 44px;
+  font-size: var(--hrm-text-md);
+}
+
+.hero-secondary-link {
+  color: var(--hrm-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--hrm-motion) var(--hrm-ease);
+}
+
+.hero-secondary-link:hover {
+  color: var(--hrm-action-text);
+}
+
+.hero-reassurance {
+  margin-top: var(--hrm-space-4);
+  margin-bottom: 0;
+  color: var(--hrm-muted);
+  font-size: var(--hrm-text-sm);
+}
+
+.intro-image {
+  position: relative;
+  isolation: isolate;
+}
+
+.intro-image .hero-image {
+  position: relative;
+  z-index: 1;
+}
+
+.intro-image .hero-bg {
+  position: absolute;
+  top: -20%;
+  right: 20%;
+  z-index: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 575.98px) {
   .intro-text-container {
-    view-timeline-name: --hero-timeline;
-    max-width: 685px;
-    margin: 0 auto;
-    padding: 46px 20px;
+    padding: 40px var(--hrm-space-4) 32px;
   }
 
-  .eyebrow {
-    margin-bottom: var(--size-8);
-    font-weight: 700;
-    letter-spacing: 0.08em;
+  .sub-title {
+    font-size: 30px !important;
   }
 
-  .hero-ctas {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--size-20);
-    flex-wrap: wrap;
-    margin-top: var(--size-28);
-  }
-
-  .hero-secondary-link {
-    color: var(--hrm-text);
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  .hero-reassurance {
-    margin-top: var(--size-16);
-    margin-bottom: 0;
-    color: var(--hrm-muted);
-    font-size: var(--size-14);
-  }
-
-  .intro-image {
-    isolation: isolate;
-    position: relative;
-
-    .hero-image {
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero-bg {
-      position: absolute;
-      top: -20%;
-      right: 20%;
-      z-index: 0;
-    }
+  .lead {
+    font-size: var(--hrm-text-md);
   }
 }
 

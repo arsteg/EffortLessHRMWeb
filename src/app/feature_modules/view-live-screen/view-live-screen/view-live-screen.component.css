@@ -1,0 +1,15 @@
+.vls-item {
+  margin-bottom: var(--hrm-space-4);
+}
+
+.vls-preview {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  margin-top: var(--hrm-space-3);
+  border: 1px solid var(--hrm-border);
+  border-radius: var(--hrm-radius-md);
+  background: var(--hrm-surface-sunken);
+  aspect-ratio: 5 / 2;
+}

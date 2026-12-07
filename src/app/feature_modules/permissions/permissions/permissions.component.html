@@ -19,7 +19,7 @@
       <div class="py-3 tableContainer">
         <div>
           <div class="position-relative">
-            <button mat-flat-button class="position-absolute end-0" color="primary" data-bs-toggle="offcanvas" (click)="openAddEditDialog('userRole')">
+            <button mat-flat-button class="position-absolute end-0 perm-add-btn" color="primary" data-bs-toggle="offcanvas" (click)="openAddEditDialog('userRole')">
               {{'permissions.add_user_role' | translate}}
             </button>
           </div>
@@ -32,7 +32,7 @@
   
    <mat-tab label="{{'permissions.assign_permissions' | translate}}">
       <div class="py-3 tableContainer">
-        <div class="d-flex justify-content-start mb-2 px-3">
+        <div class="hrm-toolbar">
           <mat-form-field appearance="outline">
             <mat-label>{{'permissions.search' | translate}}</mat-label>
             <input matInput (keyup)="applyCheckboxFilter($event)">
@@ -40,11 +40,11 @@
           </mat-form-field>
         </div>
         <div *ngFor="let group of filteredGroupedRolePermissions" class="mb-3">
-          <mat-card class="p-3">
-            <mat-card-title>{{ group.role }}</mat-card-title>
-            <mat-card-content>
-              <div class="row">
-                <div class="col-md-3 col-sm-6 mb-2" *ngFor="let permission of group.permissions">
+          <mat-card class="hrm-card perm-group">
+            <mat-card-title class="hrm-card-title mb-3">{{ group.role }}</mat-card-title>
+            <mat-card-content class="p-0">
+              <div class="row g-2">
+                <div class="col-lg-3 col-md-4 col-sm-6" *ngFor="let permission of group.permissions">
                   <mat-checkbox color="primary"
                     [checked]="isPermissionAssigned(group.roleId, permission._id)"
                     (change)="onPermissionToggle($event, group.roleId, permission._id)"

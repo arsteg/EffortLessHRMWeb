@@ -11,9 +11,9 @@
 
             <div class="row m-0">
               <div class="form-group col-md-12 my-2">
-                <div class="d-flex align-items-center">
-                  <mat-label class="w-50">{{ 'leave.templateCategories.limitApplyQuestion' | translate }}</mat-label>
-                  <div class="ms-auto d-flex align-items-center">
+                <div class="d-flex flex-wrap flex-md-nowrap align-items-center gap-2">
+                  <mat-label class="category-question">{{ 'leave.templateCategories.limitApplyQuestion' | translate }}</mat-label>
+                  <div class="ms-auto d-flex align-items-center category-control">
                     <mat-slide-toggle formControlName="limitNumberOfTimesApply"></mat-slide-toggle>
                     <mat-form-field class="ms-4 w-100">
                       <mat-label>{{ 'leave.templateCategories.numberOfDaysPlaceholder' | translate }}</mat-label>
@@ -36,9 +36,9 @@
 
             <div class="row m-0">
               <div class="form-group col-md-12 my-2">
-                <div class="d-flex align-items-center">
-                  <mat-label class="w-50">{{ 'leave.templateCategories.newlyJoinedQuestion' | translate }}</mat-label>
-                  <mat-form-field class="ms-auto w-100" appearance="outline">
+                <div class="d-flex flex-wrap flex-md-nowrap align-items-center gap-2">
+                  <mat-label class="category-question">{{ 'leave.templateCategories.newlyJoinedQuestion' | translate }}</mat-label>
+                  <mat-form-field class="ms-auto category-control" appearance="outline">
                     <mat-label>{{ 'leave.templateCategories.newlyJoinedQuestion' | translate }}</mat-label>
                     <mat-select formControlName="dealWithNewlyJoinedEmployee" required>
                       <mat-option value="eligibleImmediately">{{ 'leave.templateCategories.eligibleImmediately' |
@@ -57,8 +57,8 @@
             @if (categoryCtrl.get('dealWithNewlyJoinedEmployee').value === 'eligibleAfterConfirmation') {
             <div class="row m-0">
               <div class="form-group col-md-12 my-2">
-                <div class="d-flex align-items-center">
-                  <mat-label class="w-50">{{ 'leave.templateCategories.creditEntireAmountQuestion' | translate
+                <div class="d-flex flex-wrap flex-md-nowrap align-items-center gap-2">
+                  <mat-label class="category-question">{{ 'leave.templateCategories.creditEntireAmountQuestion' | translate
                     }}</mat-label>
                   <div class="ms-auto">
                     <mat-slide-toggle formControlName="isEmployeeGetCreditedTheEntireAmount"></mat-slide-toggle>
@@ -69,7 +69,7 @@
             }
             <div class="row m-0">
               <div class="form-group col-md-12 my-2">
-                <div class="d-flex align-items-center">
+                <div class="d-flex flex-wrap flex-md-nowrap align-items-center gap-2">
                   <mat-form-field class="ms-auto w-100">
                     <mat-label>
                       {{ 'leave.templateCategories.accrualRateQuestion' | translate }}
@@ -94,8 +94,8 @@
 
               <div class="row m-0" *ngif="false">
                 <div class="form-group col-md-12 my-2">
-                  <div class="d-flex align-items-center">
-                    <mat-label class="w-50">{{ 'leave.templateCategories.applicableToQuestion' | translate
+                  <div class="d-flex flex-wrap flex-md-nowrap align-items-center gap-2">
+                    <mat-label class="category-question">{{ 'leave.templateCategories.applicableToQuestion' | translate
                       }}</mat-label>
                     <div class="ms-auto">
                       <mat-radio-group formControlName="categoryApplicable" class="d-flex">
@@ -114,9 +114,9 @@
               @if (categoryCtrl.get('categoryApplicable').value === 'specific-employees') {
               <div class="row m-0">
                 <div class="form-group col-md-12 my-2">
-                  <div class="d-flex align-items-center">
-                    <mat-label class="w-50">{{ 'leave.templateCategories.selectEmployee' | translate }}</mat-label>
-                    <mat-form-field class="ms-auto w-100" appearance="outline">
+                  <div class="d-flex flex-wrap flex-md-nowrap align-items-center gap-2">
+                    <mat-label class="category-question">{{ 'leave.templateCategories.selectEmployee' | translate }}</mat-label>
+                    <mat-form-field class="ms-auto category-control" appearance="outline">
                       <mat-label>{{ 'leave.templateCategories.selectEmployee' | translate }}</mat-label>
                       <mat-select multiple formControlName="users">
                         <mat-option *ngFor="let member of members" [value]="member.id">
@@ -135,7 +135,7 @@
                   <button mat-button matStepperPrevious color="primary">{{ 'leave.templateCategories.back' | translate
                     }}</button>
                   }
-                  <button mat-stroked-button matStepperNext color="accent">{{ 'leave.templateCategories.next' |
+                  <button mat-stroked-button matStepperNext color="primary">{{ 'leave.templateCategories.next' |
                     translate }}</button>
                 </div>
               </div>
@@ -147,16 +147,16 @@
     <mat-step>
       <ng-template matStepLabel>{{ 'leave.templateCategories.review' | translate }}</ng-template>
       @for (categoryCtrl of firstForm?.get('leaveCategories')?.['controls']; track categoryCtrl; let i = $index) {
-      <mat-card class="mb-2">
+      <mat-card class="mb-3 shadow-none review-card">
         <mat-card-title>{{ getCategoryLabel(categoryCtrl.value.leaveCategory) }}</mat-card-title>
         <mat-card-content>
           @if (categoryCtrl.get('limitNumberOfTimesApply').value) {
-          <div class="d-flex justify-content-between py-1">
+          <div class="d-flex justify-content-between gap-3 py-1 review-row">
             <span>{{ 'leave.templateCategories.limitApplyQuestion' | translate }}</span>
             <b>{{ categoryCtrl.value.maximumNumbersEmployeeCanApply }}</b>
           </div>
           }
-          <div class="d-flex justify-content-between py-1">
+          <div class="d-flex justify-content-between gap-3 py-1 review-row">
             <span>{{ 'leave.templateCategories.newlyJoinedQuestion' | translate }}</span>
             <b>
               @if (categoryCtrl.value.dealWithNewlyJoinedEmployee === '1') {
@@ -169,24 +169,24 @@
             </b>
           </div>
           @if (categoryCtrl.value.dealWithNewlyJoinedEmployee === '2') {
-          <div class="d-flex justify-content-between py-1">
+          <div class="d-flex justify-content-between gap-3 py-1 review-row">
             <span>{{ 'leave.templateCategories.daysToBecomeEligible' | translate }}</span>
             <b>{{ categoryCtrl.value.daysToCompleteToBecomeEligibleForLeave }}</b>
           </div>
           }
           @if (categoryCtrl.value.dealWithNewlyJoinedEmployee === '2' ||
           categoryCtrl.value.dealWithNewlyJoinedEmployee === '3') {
-          <div class="d-flex justify-content-between py-1">
+          <div class="d-flex justify-content-between gap-3 py-1 review-row">
             <span>{{ 'leave.templateCategories.creditEntireAmountQuestion' | translate }}</span>
             <b>{{ categoryCtrl.value.isEmployeeGetCreditedTheEntireAmount ? ('leave.templateCategories.yes' | translate)
               : ('leave.templateCategories.no' | translate) }}</b>
           </div>
           }
-          <div class="d-flex justify-content-between py-1">
+          <div class="d-flex justify-content-between gap-3 py-1 review-row">
             <span>{{ 'leave.templateCategories.accrualRateQuestion' | translate }}</span>
             <b>{{ categoryCtrl.value.accrualRatePerPeriod }}</b>
           </div>
-          <div class="d-flex justify-content-between py-1">
+          <div class="d-flex justify-content-between gap-3 py-1 review-row">
             <span>{{ 'leave.templateCategories.applicableToQuestion' | translate }}</span>
             <b>{{'leave.templateCategories.allEmployees' | translate}}</b>
             <!-- <b>{{ categoryCtrl.value.categoryApplicable === 'all-employees' ?
@@ -195,7 +195,7 @@
           </div>
           @if (categoryCtrl.value.categoryApplicable === 'specific-employees' &&
           categoryCtrl.value.users.length) {
-          <div class="d-flex justify-content-between py-1">
+          <div class="d-flex justify-content-between gap-3 py-1 review-row">
             <span>{{ 'leave.templateCategories.selectEmployee' | translate }}</span>
             <b>{{ categoryCtrl.value.users.length }} {{ 'leave.templateCategories.selected' | translate }}</b>
           </div>
@@ -214,8 +214,8 @@
   </mat-vertical-stepper>
 </div>
 
-<div mat-dialog-actions class="d-flex align-items-center justify-content-between">
-  <button mat-flat-button type="button" (click)="closeModal()">{{ 'leave.createTemplate.cancel' | translate }}</button>
+<div mat-dialog-actions>
+  <button mat-stroked-button type="button" (click)="closeModal()">{{ 'leave.createTemplate.cancel' | translate }}</button>
   <button mat-flat-button color="primary" (click)="onSubmit()">{{ 'leave.templateCategories.submit' | translate
     }}</button>
 </div>

@@ -1,10 +1,9 @@
 <ng-container>
-  <div class="d-flex justify-content-end align-items-center mt-3 px-2">
+  <div class="pg-bar">
     <!-- Page Size Dropdown -->
     <span>Page Size</span>
     <select 
-      class="form-select form-select-sm mx-2" 
-      style="width: 80px;" 
+      class="form-select form-select-sm pg-size" 
       [(ngModel)]="recordsPerPage" 
       (ngModelChange)="updateRecordsPerPage($event)">
       <option *ngFor="let option of recordsPerPageOptions" [value]="option">
@@ -13,13 +12,13 @@
     </select>
 
     <!-- Current Page and Total Pages Display -->
-    <span class="ml-2">Page {{ currentPage }} of {{ getTotalPages() }}, Records: {{ totalRecords }}</span>
+    <span>Page {{ currentPage }} of {{ getTotalPages() }}, Records: {{ totalRecords }}</span>
 
     <!-- Pagination Buttons -->
     <!-- First Page -->
     <span 
       (click)="firstPagePagination()" 
-      class="bi bi-chevron-bar-left btn-lg btn-outline-primary mx-1" 
+      class="bi bi-chevron-bar-left pg-btn" 
       title="First Page" 
       [class.disabled]="isPreviousButtonDisabled()">
     </span>
@@ -27,7 +26,7 @@
     <!-- Previous Page -->
     <span 
       (click)="previousPagination()" 
-      class="bi bi-chevron-left btn-lg btn-outline-primary mx-1" 
+      class="bi bi-chevron-left pg-btn" 
       title="Previous Page" 
       [class.disabled]="isPreviousButtonDisabled()">
     </span>
@@ -35,7 +34,7 @@
     <!-- Next Page -->
     <span 
       (click)="nextPagination()" 
-      class="bi bi-chevron-right btn-lg btn-outline-primary mx-1" 
+      class="bi bi-chevron-right pg-btn" 
       title="Next Page" 
       [class.disabled]="isNextButtonDisabled()">
     </span>
@@ -43,7 +42,7 @@
     <!-- Last Page -->
     <span 
       (click)="lastPagePagination()" 
-      class="bi bi-chevron-bar-right btn-lg btn-outline-primary mx-1" 
+      class="bi bi-chevron-bar-right pg-btn" 
       title="Last Page" 
       [class.disabled]="isNextButtonDisabled()">
     </span>

@@ -3,17 +3,17 @@
 
 
 <ng-template #addEditCompanyDialog>
-  <div class="d-flex align-items-center justify-content-between">
+  <div class="d-flex align-items-start justify-content-between gap-2">
     <h1 mat-dialog-title>
       {{ (isEdit ? 'organization.setup.update_company' : 'organization.setup.add_company') | translate }}
     </h1>
-    <button mat-icon-button (click)="dialogRef.close()" class="me-4" aria-label="Close dialog">
+    <button mat-icon-button (click)="dialogRef.close()" class="mt-3 me-3 flex-shrink-0" aria-label="Close dialog">
       <mat-icon>close</mat-icon>
     </button>
   </div>
   <form [formGroup]="companyForm" (ngSubmit)="onSubmission()">
     <div mat-dialog-content>
-      <div class="row m-0">
+      <div class="row gx-3 gy-1">
         <div class="form-group col-md-12">
           <mat-form-field class="w-100">
             <mat-label>{{ 'organization.setup.company_name' | translate }}</mat-label>
@@ -123,27 +123,27 @@
         </div>
       </div>
     </div>
-    <div mat-dialog-actions class="d-flex align-items-center justify-content-between">
-      <button mat-flat-button (click)="dialogRef.close()">{{'organization.setup.close' | translate}}</button>
+    <div mat-dialog-actions>
+      <button mat-stroked-button (click)="dialogRef.close()">{{'organization.setup.close' | translate}}</button>
       <button mat-flat-button color="primary" type="submit">{{'organization.setup.update' | translate}}</button>
     </div>
   </form>
 </ng-template>
 
 <ng-template #uploadLogoDialog>
-  <div class="d-flex align-items-center justify-content-between">
+  <div class="d-flex align-items-start justify-content-between gap-2">
     <h1 mat-dialog-title>{{ 'organization.setup.upload_company_logo' | translate }}</h1>
-    <button mat-icon-button (click)="dialogRef.close()" class="me-4" aria-label="Close dialog">
+    <button mat-icon-button (click)="dialogRef.close()" class="mt-3 me-3 flex-shrink-0" aria-label="Close dialog">
       <mat-icon>close</mat-icon>
     </button>
   </div>
   <div mat-dialog-content>
-    <div class="row m-0">
+    <div class="row gx-3 gy-1">
       <div class="form-group col-md-12 mt-2">
         <mat-label>Attachment</mat-label>
         <div class="attachment flex-wrap mt-1">
           <label class="attach">
-            <input style="display: none;" accept="image/*" type="file" (change)="onFileSelected($event)">
+            <input class="d-none" accept="image/*" type="file" (change)="onFileSelected($event)">
             <div class="details-attach-file p-2 d-flex align-items-center justify-content-center me-2 pointer">
               <mat-icon class="text-secondary">attach_file</mat-icon>
               <span class="ms-1">Add Company Logo</span>
@@ -151,8 +151,8 @@
           </label>
         </div>
         <ul type="none" class="d-flex flex-wrap ps-0">
-          <li class="contentHeading p-2 d-flex align-items-center">
-            <img [src]="imagePreview" alt="Logo Preview" style="max-width: 200px; max-height: 200px;"
+          <li class="logo-preview-item">
+            <img [src]="imagePreview" alt="Logo Preview" class="logo-preview"
               *ngIf="imagePreview" />
             {{ selectedFile?.name }}
           </li>
@@ -164,8 +164,8 @@
     </div>
 
   </div>
-  <div mat-dialog-actions class="d-flex align-items-center justify-content-between">
-    <button mat-flat-button (click)="dialogRef.close()">{{'organization.setup.close' |
+  <div mat-dialog-actions>
+    <button mat-stroked-button (click)="dialogRef.close()">{{'organization.setup.close' |
       translate}}</button>
     <button mat-flat-button color="primary" (click)="uploadLogo()"
       [disabled]="!selectedFile">{{'organization.setup.update' | translate}}</button>

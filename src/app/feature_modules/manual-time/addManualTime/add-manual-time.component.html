@@ -1,21 +1,21 @@
 <div class="main-content pt-0">
-  <div>
-    <div class="modal-title h4">Add Manual Time</div>
+  <div class="hrm-page-header">
+    <div class="hrm-page-title">Add Manual Time</div>
   </div>
-  <div class="row container">
+  <div class="hrm-card">
     <mat-tab-group class="tab-group">
       <mat-tab label="Text View">
-        <div class="mt-3" style="margin: 10px;width: 98%;">
+        <div class="pt-4 amt-form">
           <form [formGroup]="addRequestForm" (ngSubmit)="onSubmit()">
-            <div class="row  mb-1">
-              <div class="col-md-6">
+            <div class="row mb-1">
+              <div class="col-12">
                 <label for="project" class="text-start fields">Manager/Lead</label>
               </div>
             </div>
             <div class="row mb-1">
-              <div class="col-md-6">
+              <div class="col-12">
                 <select
-                  class="custom-select mb-3 p-2"
+                  class="form-select mb-3"
                   formControlName="manager"
                   [(ngModel)]="selectedManager">
                   <option disabled selected value="undefined">
@@ -33,7 +33,7 @@
                     addRequestForm.controls['manager'].invalid &&
                     addRequestForm.controls['manager'].touched
                   "
-                  class="alert alert-danger error"
+                  class="text-danger small error mb-3"
                 >
                   <div
                     *ngIf="
@@ -44,14 +44,14 @@
               </div>
             </div>
             <div class="row mb-1">
-            <div class="col-md-6">
+            <div class="col-12">
               <label for="project" class="text-start fields">Project</label>
             </div>
           </div>
                 <div class="row mb-1">
-                  <div class="col-md-6">
+                  <div class="col-12">
                     <select
-                      class="custom-select mb-3 p-2"
+                      class="form-select mb-3"
                       formControlName="project"
                       [(ngModel)]="selectedProject" (change)="onProjectChange($event.target)">
                       <option disabled selected value="undefined">
@@ -69,7 +69,7 @@
                         addRequestForm.controls['project'].invalid &&
                         addRequestForm.controls['project'].touched
                       "
-                      class="alert alert-danger error"
+                      class="text-danger small error mb-3"
                     >
                       <div
                         *ngIf="
@@ -82,15 +82,15 @@
                   </div>
                 </div>
               <div class="row mb-1">
-                <div class="row mt-6">
+                <div class="col-12">
                   <label for="project" class="text-start fields">Task</label>
                 </div>
               </div>
 
               <div class="row mb-1">
-                <div class="col-md-6">
+                <div class="col-12">
                   <select
-                    class="custom-select mb-3 p-2"
+                    class="form-select mb-3"
                     formControlName="task"
                     [(ngModel)]="selectedTask">
                     <option disabled selected value="undefined">
@@ -108,7 +108,7 @@
                       addRequestForm.controls['project'].invalid &&
                       addRequestForm.controls['project'].touched
                     "
-                    class="alert alert-danger error"
+                    class="text-danger small error mb-3"
                   >
                     <div
                       *ngIf="
@@ -121,13 +121,13 @@
                 </div>
               </div>
               <div class="row mb-1">
-                <div class="col-md-6">
+                <div class="col-12">
                   <label for="startDate" class="text-start fields">Start Date</label>
                 </div>
               </div>
 
             <div class="row mb-1">
-              <div class="col-md-6">
+              <div class="col-12">
                 <input
                   matInput
                   type="datetime-local"
@@ -136,7 +136,7 @@
                   placeholder="start date"
                   formControlName="startDate"
                   [ngModel]="startDate | date : 'yyyy-MM-ddTHH:mm'"
-                  class="form-control input pt-0"
+                  class="form-control input mb-3"
                   ngModel
                   required
                 />
@@ -146,7 +146,7 @@
                     addRequestForm.controls['startDate'].invalid &&
                     addRequestForm.controls['startDate'].touched
                   "
-                  class="alert alert-danger error"
+                  class="text-danger small error mb-3"
                 >
                   <div
                     *ngIf="
@@ -168,12 +168,12 @@
               </div>
             </div>
             <div class="row mb-1">
-              <div class="col-md-6" style="margin-top: 10px;">
+              <div class="col-12">
                 <label for="endDate" class="text-start fields">End Date</label>
               </div>
             </div>
             <div class="row mb-1">
-              <div class="col-md-6">
+              <div class="col-12">
                 <input
                   matInput
                   type="datetime-local"
@@ -181,7 +181,7 @@
                   id="endDate"
                   placeholder="end date"
                   formControlName="endDate"
-                  class="form-control input pt-0"
+                  class="form-control input mb-3"
                   [ngModel]="endDate | date : 'yyyy-MM-ddTHH:mm'"
                 />
 
@@ -190,7 +190,7 @@
                     addRequestForm.controls['endDate'].invalid &&
                     addRequestForm.controls['endDate'].touched
                   "
-                  class="alert alert-danger error"
+                  class="text-danger small error mb-3"
                 >
                   <div
                     *ngIf="addRequestForm.controls['endDate'].errors['required']"
@@ -210,8 +210,8 @@
               </div>
             </div>
             <div class="row  mb-1">
-              <div class="col-md-6" style="text-align: right; margin-top:10px ;">
-                <button mat-flat-button color="primary" type="submit" class="px-3 mt-2">
+              <div class="col-12 d-flex justify-content-end">
+                <button mat-flat-button color="primary" type="submit" class="mt-2">
                   Add
                 </button>
               </div>

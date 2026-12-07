@@ -1,59 +1,86 @@
-.workspace {
-  .eyebrow {
-    margin-bottom: var(--size-8);
-    font-weight: 700;
-    letter-spacing: 0.08em;
-  }
+.eyebrow {
+  margin-bottom: var(--hrm-space-2);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
 
-  .overflow-auto {
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
+.sub-title {
+  margin-bottom: 0;
+  text-wrap: balance;
+}
 
-    .col-12 {
-      scroll-snap-align: start;
-      padding-right: var(--size-16);
-    }
+.workspace img {
+  max-width: 100%;
+  height: auto;
+}
 
-    &.no-scroll {
-      &::scroll-button(left),
-      &::scroll-button(right) {
-        display: none;
-      }
-    }
+.workspace h3 {
+  color: inherit;
+  font-family: var(--hrm-font-display);
+  font-size: var(--hrm-text-lg);
+  line-height: 24px;
+  font-weight: 700;
+}
 
-    &::-webkit-scrollbar-track,
-    &::-webkit-scrollbar-thumb {
-      background: transparent;
-    }
+.workspace .col-12 p {
+  margin-bottom: 0;
+  font-size: var(--hrm-text-base);
+  line-height: 1.6;
+  opacity: 0.78;
+}
 
-    &::scroll-button(left) {
-      content: "\e5c4";
-      margin-right: var(--size-8);
-    }
+.overflow-auto {
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+}
 
-    &::scroll-button(right) {
-      content: "\e5c8";
-    }
+.overflow-auto .col-12 {
+  padding-right: var(--hrm-space-5);
+  scroll-snap-align: start;
+}
 
-    &::scroll-button(left),
-    &::scroll-button(right) {
-      font-family: "Material Icons Outlined";
-      font-size: var(--size-24);
-      cursor: pointer;
-      background: rgb(var(--bs-light-rgb));
-      color: rgb(var(--bs-dark-rgb));
-      border: 0;
-      border-radius: 50%;
-      padding: var(--size-6);
-      position: relative;
-      left: 40%;
-      top: 180px;
-    }
+.overflow-auto.no-scroll::scroll-button(left),
+.overflow-auto.no-scroll::scroll-button(right) {
+  display: none;
+}
 
-    &::scroll-button(left):disabled,
-    &::scroll-button(right):disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
+.overflow-auto::-webkit-scrollbar-track,
+.overflow-auto::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+.overflow-auto::scroll-button(left) {
+  content: "\e5c4";
+  margin-right: var(--hrm-space-2);
+}
+
+.overflow-auto::scroll-button(right) {
+  content: "\e5c8";
+}
+
+.overflow-auto::scroll-button(left),
+.overflow-auto::scroll-button(right) {
+  position: relative;
+  top: 180px;
+  left: 40%;
+  padding: var(--hrm-space-2);
+  border: 0;
+  border-radius: 50%;
+  background: var(--hrm-surface);
+  color: var(--hrm-text);
+  font-family: "Material Symbols Rounded";
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.overflow-auto::scroll-button(left):disabled,
+.overflow-auto::scroll-button(right):disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 575.98px) {
+  .sub-title {
+    font-size: 28px !important;
   }
 }

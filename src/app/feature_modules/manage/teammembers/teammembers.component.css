@@ -1,42 +1,39 @@
-/* HeroesComponent's private CSS styles */
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.team-title {
+  margin-bottom: var(--hrm-space-3) !important;
+  padding-bottom: var(--hrm-space-3);
+  border-bottom: 1px solid var(--hrm-border);
+}
+
 .managers {
   display: flex;
   flex-direction: column;
-  /* margin: 15px 0; */
   align-items: flex-start;
-  line-height: 2;
-  /* border: 1px solid #c9c3c3; */
-  /* border-radius: 7px; */
-  /* margin-right: 20px;
-  padding-left: 20px;
-  line-height: 2; */
-  /* overflow: hidden; */
-  /* overflow-y: scroll; */
-  /* height: 60vh; */
+  gap: var(--hrm-space-1);
 }
 
-/* .manager {
-  margin: 5px;
-} */
+.managers,
+.members {
+  max-height: 60vh;
+  overflow-y: auto;
+}
 
-/* .members {
-  border: 1px solid #c9c3c3;
-  border-radius: 7px;
-  margin-right: 20px;
-  padding-left: 20px;
-  overflow: hidden;
-  overflow-y: scroll;
-  height: 60vh;
-} */
+.users {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 
 .members li {
-  line-height: 2.83;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
 }
 
-/*.mat-fab {
-  border-radius: 5px;
-} */
-
-/* .mat-checkbox-checked:not(.mat-checkbox-disabled).mat-primary .mat-ripple-element {
-  background: #76bc21 !important;
-} */
+.members label {
+  margin: 0;
+}

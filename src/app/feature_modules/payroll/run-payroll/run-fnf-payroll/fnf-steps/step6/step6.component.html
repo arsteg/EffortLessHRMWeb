@@ -63,8 +63,8 @@
       </div>
     </form>
   </div>
-  <div mat-dialog-actions class="d-flex justify-content-between">
-    <button mat-flat-button type="button" (click)="onCancel()">{{'payroll.cancel' | translate}}</button>
+  <div mat-dialog-actions class="d-flex justify-content-end gap-2">
+    <button mat-stroked-button type="button" (click)="onCancel()">{{'payroll.cancel' | translate}}</button>
     <button mat-flat-button color="primary" type="button" (click)="onSubmit()">{{'payroll.submit' | translate}}</button>
   </div>
 </ng-template>

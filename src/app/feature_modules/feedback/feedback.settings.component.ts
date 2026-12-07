@@ -8,7 +8,7 @@ import { BarcodeListComponent } from "./barcode-generator/barcode-list.component
   standalone: true,
   template: `<div class="main-content contentData">
   <div class="container-fluid px-0">
-      <div class=" d-flex bg-white subMenu w-100">
+      <div class="d-flex flex-wrap subMenu w-100">
           <button class="btn rounded-pill submenuTab" (click)="selectTab(1)"
               [class.active]="selectedTab === 1">Fields</button>
           <button class="btn rounded-pill submenuTab" (click)="selectTab(2)" [class.active]="selectedTab === 2">

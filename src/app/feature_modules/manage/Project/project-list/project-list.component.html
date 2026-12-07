@@ -1,11 +1,11 @@
 <div class="position-relative d-none d-md-block">
-    <div class="d-flex justify-content-end position-absolute end-0">
+    <div class="d-flex justify-content-end align-items-start gap-2 position-absolute end-0 z-1">
         <ng-container *ngTemplateOutlet="header"></ng-container>
     </div>
 </div>
 
 <div class="d-block d-md-none pt-2">
-    <div class="d-flex justify-content-start">
+    <div class="d-flex flex-wrap justify-content-start align-items-start gap-2">
         <ng-container *ngTemplateOutlet="header"></ng-container>
     </div>
 </div>
@@ -23,7 +23,7 @@
                 </mat-select>
             </mat-form-field>
         </div>
-        <div class="ms-2 text-end">
+        <div class="text-end">
             <button mat-flat-button color="primary" (click)="clearForm(); openModal(addModal)">
                 Add New
             </button>
@@ -42,26 +42,26 @@
 
 <!-- Manage user modal -->
 <ng-template #manageUsersModal>
-    <div class="d-flex justify-content-between p-1">
+    <div class="d-flex align-items-start justify-content-between gap-2">
          <h4 mat-dialog-title>
             {{ 'manage.project.manage_member_title' | translate }}
          </h4>
-        <button type="button" mat-dialog-close mat-icon-button aria-label="Close dialog">
+        <button type="button" mat-dialog-close mat-icon-button class="mt-3 me-3 flex-shrink-0" aria-label="Close dialog">
             <mat-icon>close</mat-icon>
         </button>
     </div>
     @if(selectedProject){
         <form (ngSubmit)="saveProjectUsers()">
         <div mat-dialog-content>
-            <div *ngFor="let assignee of allAssignee" class="mt-2">
+            <div *ngFor="let assignee of allAssignee" class="mt-1">
                 <mat-checkbox color="primary" [checked]="isUserSelected(assignee.id)"
                     (change)="onCheckboxChange(assignee, $event.checked)">
                     {{ assignee.firstName | titlecase }} {{ assignee.lastName | titlecase }}
                 </mat-checkbox>
             </div>
         </div>
-        <div mat-dialog-actions class="d-flex justify-content-between mt-3">
-            <button mat-flat-button class="mx-2" mat-dialog-close type="button">
+        <div mat-dialog-actions>
+            <button mat-stroked-button mat-dialog-close type="button">
                 {{ 'manage.project.cancel' | translate }}
             </button>
             <button mat-flat-button color="primary" type="submit">
@@ -77,20 +77,16 @@
 <div class="modal" id="addUserModal">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
+            <div class="modal-header">
+                        <h4 class="modal-title">Add New Member</h4>
+                    <button type="button" data-bs-dismiss="modal" class="btn-close" aria-label="Close"></button>
+            </div>
             <div class="modal-body">
-                <div class=" d-flex justify-content-between">
-                    <div class="">
-                        <h4 class="modal-title text-start">Add New Member</h4>
-                    </div>
-                    <div class=""><button type="button" data-bs-dismiss="modal" class="btn-close text-end"></button>
-                    </div>
-                </div>
-                <hr class="mt-0">
-                <div class="row" *ngIf="selectedProject">
-                    <form class="row" [formGroup]="addUserForm" (ngSubmit)="addUserToProject(addUserForm.value)">
-                        <div class="row d-flex justify-content-center">
-                            <div class="col-md-8">
-                                <div class="mt-3">
+                <div *ngIf="selectedProject">
+                    <form [formGroup]="addUserForm" (ngSubmit)="addUserToProject(addUserForm.value)">
+                        <div class="row">
+                            <div class="col-12">
+                                <div>
                                     <mat-form-field appearance="outline" class="w-100">
                                         <mat-label>Select User</mat-label>
                                         <mat-select multiple formControlName="userName" [(ngModel)]="selectedUser">
@@ -104,13 +100,13 @@
                             </div>
                         </div>
 
-                        <div class="d-flex justify-content-between m-3">
+                        <div class="d-flex flex-wrap justify-content-end gap-2 mt-3">
                             <div>
-                                <button mat-flat-button class="mx-2" data-bs-dismiss="modal"
+                                <button mat-stroked-button data-bs-dismiss="modal"
                                     type="button">Cancel</button>
                             </div>
                             <div>
-                                <button mat-flat-button class="addBtn" data-bs-dismiss="modal"
+                                <button mat-flat-button color="primary" data-bs-dismiss="modal"
                                     type="submit">Add</button>
                             </div>
                         </div>
@@ -125,20 +121,16 @@
 <div class="modal" id="getUsers">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
+            <div class="modal-header">
+                        <h4 class="modal-title">Users Assigned to the <b
+                                class="project-name">{{selectedProject?.projectName | titlecase}}</b></h4>
+                    <button type="button" data-bs-dismiss="modal" class="btn-close" aria-label="Close"></button>
+            </div>
             <div class="modal-body">
-                <div class=" d-flex justify-content-between">
-                    <div class="">
-                        <h4 class="modal-title text-start">Users Assigned to the <b
-                                style="color: #76bc21">{{selectedProject?.projectName | titlecase}}</b></h4>
-                    </div>
-                    <div class=""><button type="button" data-bs-dismiss="modal" class="btn-close text-end"></button>
-                    </div>
-                </div>
-                <hr class="mt-0">
-                <div class="row" *ngIf="selectedProject">
-                    <form class="row">
-                        <div class="row d-flex justify-content-center">
-                            <div class="col-md-8">
+                <div *ngIf="selectedProject">
+                    <form>
+                        <div class="row">
+                            <div class="col-12 project-user-list">
                                 <li *ngFor="let assignee of projectUserList;" type="none">
                                     <label *ngIf="assignee.user!=null">
                                         <mat-checkbox color="primary" name="firstName"
@@ -159,19 +151,19 @@
 
 <!-- Add -->
 <ng-template #addModal>
-    <div class="d-flex align-items-center justify-content-between">
+    <div class="d-flex align-items-start justify-content-between gap-2">
         <h1 mat-dialog-title>
         {{ 'manage.project.modal.add_title' | translate }}
         </h1>
-        <button mat-icon-button mat-dialog-close="" class="me-4" aria-label="Close dialog">
+        <button mat-icon-button mat-dialog-close="" class="mt-3 me-3 flex-shrink-0" aria-label="Close dialog">
             <mat-icon>close</mat-icon>
         </button>
     </div>
-    <form class="pt-2" [formGroup]="form" (ngSubmit)="addProject()">
+    <form [formGroup]="form" (ngSubmit)="addProject()">
         <mat-dialog-content>
-            <div class="row d-flex justify-content-center">
+            <div class="row">
                 <div class="col-md-12">
-                    <div class="row">
+                    <div class="row gx-3">
                         <div class="col-md-6">
                             <mat-form-field class="w-100">
                                 <mat-label>{{ 'manage.project.form.project_name' | translate }}</mat-label>
@@ -198,7 +190,7 @@
                             <mat-form-field class="w-100">
                                 <mat-label>
                                 {{ 'manage.project.form.estimated_time' | translate }}
-                                <span class="text-muted" style="font-size: 12px"> ({{ 'manage.project.form.in_hours' | translate }})</span>
+                                <span class="text-muted project-hint"> ({{ 'manage.project.form.in_hours' | translate }})</span>
                                 </mat-label>
                                 <input matInput type="number" formControlName="estimatedTime" min="0">
                                 <mat-error
@@ -215,7 +207,7 @@
                     </div>
 
 
-                    <div class="row mt-2">
+                    <div class="row gx-3">
                         <div class="col-md-6">
                             <mat-form-field class="w-100">
                                 <mat-label>{{ 'manage.project.form.start_date' | translate }}</mat-label>
@@ -248,7 +240,7 @@
                             </mat-form-field>
                         </div>
                     </div>
-                    <div class="form-group mt-2 col-md-12">
+                    <div class="form-group col-md-12">
                         <mat-form-field class="w-100">
                         <mat-label>{{ 'manage.project.form.notes' | translate }}</mat-label>
                         <input matInput type="text" formControlName="notes">
@@ -267,8 +259,8 @@
                 </div>
             </div>
         </mat-dialog-content>
-        <div mat-dialog-actions class="d-flex align-items-center justify-content-between">
-            <button mat-flat-button mat-dialog-close [disabled]="isSubmitting">
+        <div mat-dialog-actions>
+            <button mat-stroked-button mat-dialog-close [disabled]="isSubmitting">
             {{ 'manage.project.cancel' | translate }}
             </button>
             <button mat-flat-button color="primary" type="submit" [disabled]="isSubmitting">
@@ -280,18 +272,18 @@
 
 <!-- Update -->
 <ng-template #updateModal>
-    <div class="d-flex align-items-center justify-content-between">
+    <div class="d-flex align-items-start justify-content-between gap-2">
         <h1 mat-dialog-title>
-            {{ 'manage.project.modal.update_title' | translate }} <b style="color: var(--orange-60);">{{selectedProject.projectName | titlecase}}</b>
+            {{ 'manage.project.modal.update_title' | translate }} <b class="project-name">{{selectedProject.projectName | titlecase}}</b>
         </h1>
-        <button mat-icon-button mat-dialog-close="" class="me-4" aria-label="Close dialog">
+        <button mat-icon-button mat-dialog-close="" class="mt-3 me-3 flex-shrink-0" aria-label="Close dialog">
             <mat-icon>close</mat-icon>
         </button>
     </div>
     @if(selectedProject){
         <form [formGroup]="updateForm" (ngSubmit)="updateProject(updateForm.value)">
         <div mat-dialog-content>
-            <div class="row m-0">
+            <div class="row">
                 <div class="col-md-12">
                     <div class="form-group col-12">
                         <mat-form-field class="w-100">
@@ -315,7 +307,7 @@
                         </mat-form-field>
                     </div>
 
-                    <div class="row">
+                    <div class="row gx-3">
                         <div class="form-group col-md-6">
                         <mat-form-field class="w-100">
                             <mat-label>{{ 'manage.project.form.start_date' | translate }}</mat-label>
@@ -352,7 +344,7 @@
                         <mat-form-field class="w-100">
                         <mat-label>
                             {{ 'manage.project.form.estimated_time' | translate }}
-                            <span class="text-muted" style="font-size: 12px"> ({{ 'manage.project.form.in_hours' | translate }})</span>
+                            <span class="text-muted project-hint"> ({{ 'manage.project.form.in_hours' | translate }})</span>
                         </mat-label>
                         <input matInput type="number" formControlName="estimatedTime" min="0">
                         <mat-error
@@ -389,8 +381,8 @@
                 </div>
             </div>
         </div>
-        <div mat-dialog-actions class="d-flex align-items-center justify-content-between">
-            <button mat-flat-button mat-dialog-close [disabled]="isSubmitting">
+        <div mat-dialog-actions>
+            <button mat-stroked-button mat-dialog-close [disabled]="isSubmitting">
                 {{ 'manage.project.cancel' | translate }}
             </button>
             <button mat-flat-button color="primary" type="submit" [disabled]="isSubmitting">
@@ -405,7 +397,7 @@
 <!-- Delete -->
 <ng-template #deleteModal>
     <div>
-        <h2 mat-dialog-title class="d-flex align-items-center mb-0 p-2 border border-bottom text-danger">
+        <h2 mat-dialog-title class="d-flex align-items-center gap-2 text-danger">
             <mat-icon>warning</mat-icon>
             {{'confirm_deletion' | translate}}
         </h2>
@@ -413,8 +405,8 @@
     <div mat-dialog-content>
         <p translate>deletion_warning_msg</p>
     </div>
-    <mat-dialog-actions class="d-flex justify-content-between">
-        <button mat-flat-button mat-dialog-close>
+    <mat-dialog-actions>
+        <button mat-stroked-button mat-dialog-close>
             {{'cancel' | translate}}
         </button>
         <button mat-flat-button cdkFocusInitial color="warn" (click)="deleteProject()" mat-dialog-close>

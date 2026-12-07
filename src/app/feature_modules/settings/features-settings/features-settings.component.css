@@ -1,0 +1,9 @@
+.settings-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: var(--hrm-space-4);
+    width: 100%;
+    color: var(--hrm-text);
+    font-size: var(--hrm-text-base);
+    font-weight: var(--hrm-weight-medium);
+}

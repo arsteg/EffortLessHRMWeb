@@ -4,6 +4,7 @@ import { Spinkit} from 'ng-http-loader';
 import { TranslateService } from '@ngx-translate/core';
 import {IconService} from './_services/icon.service';
 import { TranslationService } from './_services/translation.service';
+import { ThemeService } from './_services/theme.service';
 
 @Component({
   selector: 'app-root',
@@ -12,7 +13,7 @@ import { TranslationService } from './_services/translation.service';
 })
 
 export class AppComponent {
-  constructor(private router:Router,private translate: TranslateService, private iconService: IconService, private translationService: TranslationService){
+  constructor(private router:Router,private translate: TranslateService, private iconService: IconService, private translationService: TranslationService, private themeService: ThemeService){
     // Set supported languages
     translate.addLangs(this.translationService.languages);
      // Set default language

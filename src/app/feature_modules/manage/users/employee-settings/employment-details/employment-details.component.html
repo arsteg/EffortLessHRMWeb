@@ -8,10 +8,10 @@
       </mat-expansion-panel-header>
 
       <form [formGroup]="appointmentForm" (ngSubmit)="onAppointmentSubmission()">
-        <div class="d-flex justify-content-end mb-2" *ngIf="!isProfileView">
+        <div class="d-flex justify-content-end mb-3" *ngIf="!isProfileView">
           <button mat-flat-button color="primary" type="submit">Save</button>
         </div>
-        <div class="row">
+        <div class="row gx-3">
           <mat-form-field appearance="outline" class="col-md-6">
             <mat-label>What is the Employee ID/Code</mat-label>
             <input matInput value="{{appointment?.empCode}}" disabled>
@@ -56,7 +56,7 @@
               Confirmation Date is required.
             </mat-error>
           </mat-form-field>
-          <mat-error *ngIf="appointmentForm.hasError('ConfirmationBeforeJoining') && appointmentForm.touched">
+          <mat-error class="col-12" *ngIf="appointmentForm.hasError('ConfirmationBeforeJoining') && appointmentForm.touched">
             Confirmation Date must be after Joining Date.
           </mat-error>
         </div>
@@ -71,10 +71,10 @@
       </mat-expansion-panel-header>
 
       <form [formGroup]="jobInformationForm" (ngSubmit)="onSubmissionJobInformation()">
-        <div class="d-flex justify-content-end mb-2" *ngIf="!isProfileView">
+        <div class="d-flex justify-content-end mb-3" *ngIf="!isProfileView">
           <button mat-flat-button color="primary">Save</button>
         </div>
-        <div class="row">
+        <div class="row gx-3">
           <mat-form-field appearance="outline" class="col-md-6">
             <mat-label>Effective From</mat-label>
             <input matInput [matDatepicker]="joiningDatePicker2" formControlName="effectiveFrom"

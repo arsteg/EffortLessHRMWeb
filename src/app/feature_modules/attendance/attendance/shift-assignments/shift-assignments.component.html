@@ -1,16 +1,10 @@
-<!-- <div class="position-relative d-md-block">
-  <button mat-flat-button class="position-absolute end-0" color="primary" (click)="clearForm(); changeMode = 'Add'; isEdit = false; open(addModal);">
-    {{ 'attendance.at_add_new' | translate }}
-  </button>  
-</div> -->
-
 <div class="position-relative d-none d-md-block">
   <button mat-flat-button class="position-absolute end-0" color="primary" (click)="clearForm(); changeMode = 'Add'; isEdit = false; open(addModal);">
     {{ 'attendance.at_add_new' | translate }}
   </button>
 </div>
-<div class="d-block d-md-none mt-1">
-  <button mat-flat-button class="end-0" color="primary" (click)="clearForm(); changeMode = 'Add'; isEdit = false; open(addModal);">
+<div class="d-flex d-md-none justify-content-end mt-2 mb-3">
+  <button mat-flat-button color="primary" (click)="clearForm(); changeMode = 'Add'; isEdit = false; open(addModal);">
     {{ 'attendance.at_add_new' | translate }}
   </button>
 </div>
@@ -42,8 +36,8 @@
 
   <form [formGroup]="shiftForm" (ngSubmit)="onSubmission()">
     <div mat-dialog-content>
-      <div class="row m-0">
-        <div class="form-group col-md-6">
+      <div class="row g-3">
+        <div class="col-12 col-md-6">
           <mat-form-field class="w-100">
             <mat-label>{{ 'attendance.sta_employee' | translate }}</mat-label>
             <mat-select formControlName="user" (selectionChange)="onEmployeeChange($event)" [disabled]="isEdit">
@@ -56,12 +50,12 @@
               {{ 'attendance.sta_error_employee_required' | translate }}
             </mat-error>
           </mat-form-field>
-          <div *ngIf="userHasTemplateError" class="text-danger">
+          <div *ngIf="userHasTemplateError" class="text-danger small">
             {{ 'attendance.sta_error_employee_has_template' | translate }}
           </div>
         </div>
 
-        <div class="form-group col-md-6">
+        <div class="col-12 col-md-6">
           <mat-form-field class="w-100">
             <mat-label>{{ 'attendance.sta_template' | translate }}</mat-label>
             <mat-select formControlName="template">
@@ -76,7 +70,7 @@
           </mat-form-field>
         </div>
 
-        <div class="form-group col-md-6" *ngIf="false">
+        <div class="col-12 col-md-6" *ngIf="false">
           <mat-form-field class="w-100">
             <mat-label>{{ 'attendance.sta_start_date' | translate }}</mat-label>
             <input matInput [matDatepicker]="picker" formControlName="startDate">
@@ -92,8 +86,8 @@
       </div>
     </div>
 
-    <div mat-dialog-actions class="d-flex align-items-center justify-content-between">
-      <button mat-flat-button mat-dialog-close="">
+    <div mat-dialog-actions>
+      <button mat-stroked-button mat-dialog-close="">
         {{ 'attendance.sta_cancel' | translate }}
       </button>
       <button mat-flat-button color="primary" type="submit" [disabled]="isSubmitting">

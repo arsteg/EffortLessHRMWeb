@@ -8,37 +8,37 @@
 </div>
 
 <div mat-dialog-content>
-    <div class="table-responsive">
-        <table class="table table-bordered">
-            <tr>
-                <td class="fw-bold">{{'expenses.employee' | translate}}</td>
-                <td>{{getUser(report?.employee)}}</td>
-            </tr>
-            <tr>
-                <td class="fw-bold">{{'expenses.report_title' | translate}}</td>
-                <td>{{report?.title}}</td>
-            </tr>
-            <tr>
-                <td class="fw-bold">{{'status' | translate}}</td>
-                <td>{{report?.status}}</td>
-            </tr>
-            <tr>
-                <td class="fw-bold">{{'expenses.total_amount' | translate}}</td>
-                <td>{{calculateTotalAmount()}}</td>
-            </tr>
-            <tr *ngIf="calculateAdvanceAmount() > 0">
-                <td class="fw-bold">{{'expenses.advance_recieved' | translate}}</td>
-                <td>{{calculateAdvanceAmount()}}</td>
-            </tr>
-            <tr *ngIf="calculateAdvanceAmount() > 0">
-                <td class="fw-bold">{{'expenses.net_payable' | translate}}</td>
-                <td>{{calculateNetPayable()}}</td>
-            </tr>
-            <tr *ngIf="calculateAdvanceAmount() == 0">
-                <td class="fw-bold">{{'expenses.amount' | translate}}</td>
-                <td>{{report?.amount}}</td>
-            </tr>
-        </table>
+    <div>
+        <div class="hrm-detail-list">
+            <div>
+                <div class="hrm-detail-label">{{'expenses.employee' | translate}}</div>
+                <div class="hrm-detail-value">{{getUser(report?.employee)}}</div>
+            </div>
+            <div>
+                <div class="hrm-detail-label">{{'expenses.report_title' | translate}}</div>
+                <div class="hrm-detail-value">{{report?.title}}</div>
+            </div>
+            <div>
+                <div class="hrm-detail-label">{{'status' | translate}}</div>
+                <div class="hrm-detail-value"><span class="hrm-badge" [ngClass]="{'hrm-badge--success': report?.status === 'Approved', 'hrm-badge--danger': report?.status === 'Rejected', 'hrm-badge--neutral': report?.status === 'Cancelled', 'hrm-badge--pending': report?.status !== 'Approved' && report?.status !== 'Rejected' && report?.status !== 'Cancelled'}">{{report?.status}}</span></div>
+            </div>
+            <div>
+                <div class="hrm-detail-label">{{'expenses.total_amount' | translate}}</div>
+                <div class="hrm-detail-value">{{calculateTotalAmount()}}</div>
+            </div>
+            <div *ngIf="calculateAdvanceAmount() > 0">
+                <div class="hrm-detail-label">{{'expenses.advance_recieved' | translate}}</div>
+                <div class="hrm-detail-value">{{calculateAdvanceAmount()}}</div>
+            </div>
+            <div *ngIf="calculateAdvanceAmount() > 0">
+                <div class="hrm-detail-label">{{'expenses.net_payable' | translate}}</div>
+                <div class="hrm-detail-value">{{calculateNetPayable()}}</div>
+            </div>
+            <div *ngIf="calculateAdvanceAmount() == 0">
+                <div class="hrm-detail-label">{{'expenses.amount' | translate}}</div>
+                <div class="hrm-detail-value">{{report?.amount}}</div>
+            </div>
+        </div>
     </div>
 
     @if(expenseReportExpenses?.length > 0){
@@ -63,22 +63,22 @@
                     <td>
                         @if(report.isReimbursable){
                         <span>
-                            <mat-icon color="accent">check</mat-icon>
+                            <mat-icon class="text-success">check</mat-icon>
                         </span>
                         } @else {
                         <span>
-                            <mat-icon color="warn">close</mat-icon>
+                            <mat-icon class="text-danger">close</mat-icon>
                         </span>
                         }
                     </td>
                     <td>
                         @if(report.isBillable){
                         <span>
-                            <mat-icon color="accent">check</mat-icon>
+                            <mat-icon class="text-success">check</mat-icon>
                         </span>
                         } @else {
                         <span>
-                            <mat-icon color="warn">close</mat-icon>
+                            <mat-icon class="text-danger">close</mat-icon>
                         </span>
                         }
                     </td>

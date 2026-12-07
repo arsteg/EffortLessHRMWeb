@@ -1,3 +1,24 @@
+/* Primary page action: sits at the top right of the table toolbar on wider
+   screens and stacks above it on phones. */
+.page-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--hrm-space-2);
+  margin-bottom: var(--hrm-space-3);
+}
+
+@media (min-width: 768px) {
+  .page-action {
+    position: absolute;
+    top: 4px;
+    right: 0;
+    z-index: 1;
+    margin-bottom: 0;
+  }
+}
+
 .mdc-checkbox {
-    padding-right: 0px !important;
+  padding-right: 0 !important;
 }

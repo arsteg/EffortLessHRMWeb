@@ -4,14 +4,14 @@
       (commentUpdated)="updateComment(i, $event.text)" [currentProfile]="comment?.author"
       [attachments]="comment.attachments">
     </app-task-comment>
-    <div class="d-flex row mb-3 ms-3 ps-2">
+    <div class="tk-attachments">
       <ng-container *ngFor="let attachment of commentAttachment">
-        <div style="height: 150px; width: 150px" class="col-md-2 me-3 mb-5 "
+        <div
           *ngIf="attachment?.comment !== null && comment.id == attachment?.comment?.id">
 
-          <div class="card cardAttachment"
+          <div class="cardAttachment"
             *ngIf="attachment?.attachmentType == 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'">
-            <button type="button" class="bi bi-trash btn text-danger text-right deleteAttachment"
+            <button type="button" class="bi bi-trash text-danger deleteAttachment"
               (click)="deleteCommentAttachment(attachment.id)"></button>
             <a href="{{attachment.url}}" class="card-img-top">
               <i class="bi bi-file-earmark-spreadsheet file"></i>
@@ -22,8 +22,8 @@
             </a>
           </div>
 
-          <div class="card cardAttachment" *ngIf="attachment?.attachmentType == 'image/png'">
-            <button type="button" class="bi bi-trash btn text-danger text-end deleteAttachment"
+          <div class="cardAttachment" *ngIf="attachment?.attachmentType == 'image/png'">
+            <button type="button" class="bi bi-trash text-danger deleteAttachment"
               (click)="deleteCommentAttachment(attachment.id)"></button>
             <img src="{{attachment.url}}" class="card-img-top" alt="..." data-bs-toggle="modal"
               data-bs-target="#bigImageModal" (click)="openModal(attachment)" />
@@ -32,8 +32,8 @@
             </div>
           </div>
 
-          <div class="card cardAttachment" *ngIf="attachment?.attachmentType == 'image/jpg'">
-            <button type="button" class="bi bi-trash btn text-danger text-end deleteAttachment"
+          <div class="cardAttachment" *ngIf="attachment?.attachmentType == 'image/jpg'">
+            <button type="button" class="bi bi-trash text-danger deleteAttachment"
               (click)="deleteCommentAttachment(attachment.id)"></button>
             <img src="{{attachment.url}}" class="card-img-top" alt="..." data-bs-toggle="modal"
               data-bs-target="#bigImageModal" (click)="openModal(attachment)" />
@@ -42,8 +42,8 @@
             </div>
           </div>
 
-          <div class="card cardAttachment" *ngIf="attachment?.attachmentType == 'image/jpeg'">
-            <button type="button" class="bi bi-trash btn text-danger text-end deleteAttachment"
+          <div class="cardAttachment" *ngIf="attachment?.attachmentType == 'image/jpeg'">
+            <button type="button" class="bi bi-trash text-danger deleteAttachment"
               (click)="deleteCommentAttachment(attachment.id)"></button>
             <img src="{{attachment.url}}" class="card-img-top" alt="..." data-bs-toggle="modal"
               data-bs-target="#bigImageModal" (click)="openModal(attachment)" />
@@ -52,8 +52,8 @@
             </div>
           </div>
 
-          <div class="card cardAttachment" *ngIf="attachment?.attachmentType == 'image/avif'">
-            <button type="button" class="bi bi-trash btn text-danger text-end deleteAttachment"
+          <div class="cardAttachment" *ngIf="attachment?.attachmentType == 'image/avif'">
+            <button type="button" class="bi bi-trash text-danger deleteAttachment"
               (click)="deleteCommentAttachment(attachment.id)"></button>
             <img src="{{attachment.url}}" class="card-img-top" alt="..." data-bs-toggle="modal"
               data-bs-target="#bigImageModal" (click)="openModal(attachment)" />
@@ -62,8 +62,8 @@
             </div>
           </div>
 
-          <div class="card cardAttachment" *ngIf="attachment?.attachmentType == 'image/webp'">
-            <button type="button" class="bi bi-trash btn text-danger text-end deleteAttachment"
+          <div class="cardAttachment" *ngIf="attachment?.attachmentType == 'image/webp'">
+            <button type="button" class="bi bi-trash text-danger deleteAttachment"
               (click)="deleteCommentAttachment(attachment.id)"></button>
             <img src="{{attachment.url}}" class="card-img-top" alt="..." data-bs-toggle="modal"
               data-bs-target="#bigImageModal" (click)="openModal(attachment)" />
@@ -73,8 +73,8 @@
           </div>
 
 
-          <div class="card cardAttachment" *ngIf="attachment?.attachmentType == 'image/svg+xml'">
-            <button type="button" class="bi bi-trash btn text-danger text-end deleteAttachment"
+          <div class="cardAttachment" *ngIf="attachment?.attachmentType == 'image/svg+xml'">
+            <button type="button" class="bi bi-trash text-danger deleteAttachment"
               (click)="deleteCommentAttachment(attachment.id)"></button>
             <a href="{{attachment.url}}" class="card-img-top">
               <i class="bi bi-filetype-svg file"></i>
@@ -84,8 +84,8 @@
             </a>
           </div>
 
-          <div class="card cardAttachment" *ngIf="attachment?.attachmentType == 'application/pdf'">
-            <button type="button" class="bi bi-trash btn text-danger text-end deleteAttachment"
+          <div class="cardAttachment" *ngIf="attachment?.attachmentType == 'application/pdf'">
+            <button type="button" class="bi bi-trash text-danger deleteAttachment"
               (click)="deleteCommentAttachment(attachment.id)"></button>
             <a href="{{attachment.url}}" target="_blank" class="card-img-top">
               <i class="bi bi-filetype-pdf file"></i>
@@ -95,8 +95,8 @@
             </a>
           </div>
 
-          <div class="card cardAttachment" *ngIf="attachment?.attachmentType == 'application/json'">
-            <button type="button" class="bi bi-trash btn text-danger text-end deleteAttachment"
+          <div class="cardAttachment" *ngIf="attachment?.attachmentType == 'application/json'">
+            <button type="button" class="bi bi-trash text-danger deleteAttachment"
               (click)="deleteCommentAttachment(attachment.id)"></button>
             <a href="{{attachment.url}}" target="_blank" class="card-img-top">
               <i class="bi bi-filetype-json file"></i>
@@ -106,8 +106,8 @@
             </a>
           </div>
 
-          <div class="card cardAttachment" *ngIf="attachment?.attachmentType == 'text/plain'">
-            <button type="button" class="bi bi-trash btn text-danger text-end deleteAttachment"
+          <div class="cardAttachment" *ngIf="attachment?.attachmentType == 'text/plain'">
+            <button type="button" class="bi bi-trash text-danger deleteAttachment"
               (click)="deleteCommentAttachment(attachment.id)"></button>
             <a href="{{attachment.url}}" target="_blank" class="card-img-top">
               <i class="bi bi-filetype-txt file"></i>
@@ -117,9 +117,9 @@
             </a>
           </div>
 
-          <div class="card cardAttachment"
+          <div class="cardAttachment"
             *ngIf="attachment?.attachmentType == 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'">
-            <button type="button" class="bi bi-trash btn text-danger text-end deleteAttachment"
+            <button type="button" class="bi bi-trash text-danger deleteAttachment"
               (click)="deleteCommentAttachment(attachment.id)"></button>
             <a href="{{attachment.url}}" target="_blank" class="card-img-top">
               <i class="bi bi-filetype-json file"></i>
@@ -129,8 +129,8 @@
             </a>
           </div>
 
-          <div class="card cardAttachment" *ngIf="attachment?.attachmentType == 'text/csv'">
-            <button type="button" class="bi bi-trash btn text-danger text-end deleteAttachment"
+          <div class="cardAttachment" *ngIf="attachment?.attachmentType == 'text/csv'">
+            <button type="button" class="bi bi-trash text-danger deleteAttachment"
               (click)="deleteCommentAttachment(attachment.id)"></button>
             <a href="{{attachment.url}}" target="_blank" class="card-img-top">
               <i class="bi bi-filetype-csv file"></i>
@@ -140,8 +140,8 @@
             </a>
           </div>
 
-          <div class="card cardAttachment" *ngIf="attachment?.attachmentType == 'application/vnd.ms-excel'">
-            <button type="button" class="bi bi-trash btn text-danger text-end deleteAttachment"
+          <div class="cardAttachment" *ngIf="attachment?.attachmentType == 'application/vnd.ms-excel'">
+            <button type="button" class="bi bi-trash text-danger deleteAttachment"
               (click)="deleteCommentAttachment(attachment.id)"></button>
             <a href="{{attachment.url}}" target="_blank" class="card-img-top">
               <i class="bi bi-filetype-xls file"></i>
@@ -150,9 +150,9 @@
               </div>
             </a>
           </div>
-          <div class="card cardAttachment"
+          <div class="cardAttachment"
             *ngIf="attachment?.attachmentType == 'application/vnd.oasis.opendocument.spreadsheet'">
-            <button type="button" class="bi bi-trash btn text-danger text-end deleteAttachment"
+            <button type="button" class="bi bi-trash text-danger deleteAttachment"
               (click)="deleteCommentAttachment(attachment.id)"></button>
             <a href="{{attachment.url}}" target="_blank" class="card-img-top">
               <i class="bi bi-file-earmark-spreadsheet-fill file"></i>
@@ -166,18 +166,18 @@
     </div>
 
   </ng-container>
-  <div class="row comment-form">
-    <div class="d-flex ps-4 mt-3">
+  <div class="comment-form">
+    <div class="d-flex gap-2">
       <span class="letter text-light comment-user-letter addComment-User"
         [title]="(currentProfile?.firstName | titlecase)"
         [style.background-color]="commonService.getRandomColor(currentProfile?.firstName?.charAt(0) | uppercase)">
         {{currentProfile?.firstName?.charAt(0) | uppercase}}
       </span>
-      <div class="m-3 mb-5 w-100 rounded">
+      <div class="tk-comment-input">
 
         <div *ngIf="!showEditor">
           <input type="text" (click)="onInputClick()" placeholder="Add comment..."
-            class="form-control  px-2 form-feild">
+            class="form-control">
 
 
         </div>
@@ -189,23 +189,23 @@
 
 
 
-    <div class="attachment d-flex"><label class="ms-5 btn btn-block rounded-pill shadow"><input style="display: none;"
+    <div class="tk-attach-row"><label class="tk-upload"><input style="display: none;"
           accept=".jpeg,.json,.mp4,.glb,.svg,.blend,.jpg,.png,.gif,.pdf,.webp,.avif,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.odt,.fodt,.ods,.fods,.odp,.fodp,.odg,.fodg,.odf,.csv,.html,.css,.txt,.zip"
           type="file" multiple (change)="onFileSelect($event)">
-        <div class="details-attach-file d-flex align-items-center justify-content-center me-2 pointer">
-          <span class="fa fa-paperclip contentHeading"> Attach a file </span>
+        <div class="details-attach-file">
+          <span class="fa fa-paperclip"> Attach a file </span>
         </div>
       </label>
-      <ul type="none" class="d-flex">
-        <li class="contentHeading me-2" *ngFor="let files of selectedFiles; let i = index" (click)="removeFile(i)">
+      <ul type="none" class="tk-file-list">
+        <li *ngFor="let files of selectedFiles; let i = index" (click)="removeFile(i)">
           {{files.name}} <i class="bi bi-x-circle-fill text-danger deleteCommentAttachment"></i>
         </li>
       </ul>
     </div>
 
-    <div class="col-sm-12 d-flex">
-      <button mat-flat-button type="addBtn" (click)="addComment()">Add Comment</button>
-      <div *ngIf="showEditor" class="ms-auto"> <button mat-flat-button class="mx-2" type="button"
+    <div class="tk-comment-actions">
+      <button mat-flat-button color="primary" type="addBtn" (click)="addComment()">Add Comment</button>
+      <div *ngIf="showEditor"> <button mat-stroked-button type="button"
           (click)="cancelEditMode()">Cancel</button></div>
 
     </div>
@@ -217,7 +217,7 @@
   <div class="modal-dialog modal-fixed-size modal-xl">
     <div class="modal-content">
       <button type="button" class="btn-close m-3" data-bs-dismiss="modal" aria-label="Close"></button><br>
-      <div class="d-flex"> <span class="bi bi-image text-warning px-3" style="font-size: 40px;"></span>
+      <div class="tk-modal-caption"> <span class="bi bi-image"></span>
         <small>{{selectedAttachment?.attachmentName }}<br>image - {{
           convertBytesToKB(selectedAttachment?.attachmentSize) }}</small>
 
@@ -228,7 +228,7 @@
             <div class="row">
               <div class="col-sm-12">
                 <div class="carousel-item active text-center">
-                  <img class="modal-image big-img w-75" [src]="selectedAttachment?.url" />
+                  <img class="modal-image big-img" [src]="selectedAttachment?.url" />
                 </div>
               </div>
             </div>

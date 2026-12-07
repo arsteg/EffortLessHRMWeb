@@ -1,8 +1,9 @@
-:host ::ng-deep .pagination .ngx-pagination .current {
-    background: #76bc21 !important;
-    border: transparent !important;
-    border-radius: 20px !important;
+.ata-summary {
+  padding: 0 var(--hrm-space-6) var(--hrm-space-3);
+}
+
+@media (max-width: 575.98px) {
+  .ata-summary {
+    padding-inline: var(--hrm-space-4);
   }
-  .small-text{
-    color: #76bc21;
-  }
+}

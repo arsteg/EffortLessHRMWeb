@@ -3,7 +3,7 @@
     <mat-tab label="{{ 'reports.productivity.all_member' | translate }}">
         <ng-template matTabContent>
             <div class="py-2">
-                <div class="row">
+                <div class="row gx-3 gy-0">
                     <div class="col-auto">
                         <mat-form-field appearance="outline" class="w-100">
                             <mat-label>{{ 'reports.productivity.select_user' | translate }}</mat-label>
@@ -35,7 +35,7 @@
     <mat-tab label="{{ 'reports.productivity.per_member' | translate }}">
         <ng-template matTabContent>
             <div class="py-2">
-                <div class="row">
+                <div class="row gx-3 gy-0">
                     <div class="col-auto">
                         <subordinateSelection (selectedUsersChange)="selectedUsersChanged($event)"></subordinateSelection>
                     </div>
@@ -50,69 +50,68 @@
                     </mat-form-field>
                 </div>
             </div>
-            <div class="container-fluid p-4 bg-light">
-                <div class="row">
-                    <div class="col-md-6 col-lg-6 mb-4">
-                    <div class="card h-100 shadow-sm border-0">
-                        <div class="card-body p-4">
-                        <div class="d-flex align-items-center text-dark">
+            <div class="container-fluid px-0">
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6 col-lg-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                        <div class="d-flex align-items-center">
                             <div class="flex-shrink-0">
-                            <span class="d-flex align-items-center justify-content-center me-3 rounded-circle bg-primary text-white fw-bold"
-                                    style="width: 48px; height: 48px; line-height: 48px; font-size: 20px;"
+                            <span class="hrm-avatar hrm-avatar--lg text-white me-3"
                                     [style.background-color]="commonservice.getRandomColor(productivity[0]?.lastName)">
                                 {{productivity[0]?.firstName?.slice(0,1) | uppercase}}{{productivity[0]?.lastName?.slice(0,1) | uppercase}}
                             </span>
                             </div>
                             <div class="flex-grow-1">
-                            <h5 class="card-title mb-0 fw-bold">{{productivity[0]?.firstName | titlecase}} {{productivity[0]?.lastName | titlecase}}</h5>
+                            <h5 class="card-title mb-0">{{productivity[0]?.firstName | titlecase}} {{productivity[0]?.lastName | titlecase}}</h5>
                             </div>
                         </div>
                         </div>
                     </div>
                     </div>
-                    <div class="col-md-6 col-lg-6 mb-4">
-                    <div class="card h-100 shadow-sm border-0 bg-light">
-                        <div class="card-body p-4">
-                        <div class="d-flex text-dark">
+                    <div class="col-md-6 col-lg-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                        <div class="d-flex flex-wrap gap-3">
                             <div class="flex-shrink-0">
                             <div class="fw-bold">{{ 'reports.productivity.tracked' | translate }}: {{millisecondsToTime(productivity[0]?.total)}}</div>
                             <div>{{ 'reports.productivity.idle' | translate }}: {{millisecondsToTime(productivity[0]?.inactive)}}</div>
                             </div>
-                            <div class="flex-grow-1 ms-4">
-                            <h5 class="card-text mb-2">{{ 'reports.productivity.avg_mouse_per_minute' | translate }}: {{productivity?.length ? averageCount(millisecondsToMinutes(productivity[0]?.total), productivity[0]?.mouseClicks) : 'N/A'}}</h5>
-                            <h5 class="card-text mb-2">{{ 'reports.productivity.avg_keyboard_per_minute' | translate }}: {{productivity?.length ? averageCount(millisecondsToMinutes(productivity[0]?.total), productivity[0]?.keyboardStrokes) : 'N/A'}}</h5>
+                            <div class="flex-grow-1">
+                            <h5 class="card-text fs-6 fw-normal mb-2">{{ 'reports.productivity.avg_mouse_per_minute' | translate }}: {{productivity?.length ? averageCount(millisecondsToMinutes(productivity[0]?.total), productivity[0]?.mouseClicks) : 'N/A'}}</h5>
+                            <h5 class="card-text fs-6 fw-normal mb-2">{{ 'reports.productivity.avg_keyboard_per_minute' | translate }}: {{productivity?.length ? averageCount(millisecondsToMinutes(productivity[0]?.total), productivity[0]?.keyboardStrokes) : 'N/A'}}</h5>
                             </div>
-                            <div class="flex-grow-1 ms-4">
-                            <h5 class="card-text mb-2">{{ 'reports.productivity.avg_scroll_per_minute' | translate }}: {{productivity?.length ? averageCount(millisecondsToMinutes(productivity[0]?.total), productivity[0]?.scrollingNumber) : 'N/A'}}</h5>
+                            <div class="flex-grow-1">
+                            <h5 class="card-text fs-6 fw-normal mb-2">{{ 'reports.productivity.avg_scroll_per_minute' | translate }}: {{productivity?.length ? averageCount(millisecondsToMinutes(productivity[0]?.total), productivity[0]?.scrollingNumber) : 'N/A'}}</h5>
                             </div>
                         </div>
                         </div>
                     </div>
                     </div>
                 </div>
-                <div class="card mb-4 shadow-sm border-0">
-                    <div class="card-header bg-primary text-white">
+                <div class="card mb-3">
+                    <div class="card-header">
                     <h5 class="card-title mb-0">{{ 'reports.productivity.app_web_usage' | translate }}</h5>
                     </div>
-                    <div class="card-body p-4">
+                    <div class="card-body">
                     <div class="progress mb-3" style="height: 12px;">
                         <div class="progress-bar bg-primary" role="progressbar" [style.width.%]="getProductiveProgressValue(this.productivity)"
                             aria-valuemin="0" aria-valuemax="100"></div>
                     </div>
-                    <div class="d-flex justify-content-between">
+                    <div class="d-flex flex-wrap justify-content-between gap-2">
                         <div class="fw-bold">{{ 'reports.productivity.productive_avg' | translate }} {{getProductiveProgressValue(this.productivity)}}%</div>
                         <div class="fw-bold">{{ 'reports.productivity.non_productive_avg' | translate }} {{getNonProductiveProgressValue(this.productivity)}}%</div>
                     </div>
                     </div>
                 </div>
-                <div class="card shadow-sm border-0">
-                    <div class="card-header bg-success text-white">
+                <div class="card">
+                    <div class="card-header">
                     <div class="d-flex justify-content-between align-items-center">
                         <h5 class="card-title mb-0">{{ 'reports.productivity.active_minutes' | translate }}</h5>
-                        <h6 class="card-subtitle mb-0">{{ 'reports.productivity.score' | translate }}: {{getActiveProgress(productivity)}}/100</h6>
+                        <h6 class="card-subtitle fw-normal mb-0">{{ 'reports.productivity.score' | translate }}: {{getActiveProgress(productivity)}}/100</h6>
                     </div>
                     </div>
-                    <div class="card-body p-4">
+                    <div class="card-body">
                     <div class="d-flex gap-2 mb-3">
                         <div class="progress w-50" style="height: 12px;">
                         <div class="progress-bar bg-success" role="progressbar" [style.width.%]="getActiveProgress(productivity)"
@@ -127,7 +126,7 @@
                         </div>
                         </div>
                     </div>
-                    <div class="d-flex justify-content-between mt-4">
+                    <div class="d-flex flex-wrap justify-content-between gap-3 mt-4">
                         <div class="fw-bold">{{millisecondsToTime(productivity[0]?.total)}}<br>{{ 'reports.productivity.tracked' | translate }}</div>
                         <div class="fw-bold">{{millisecondsToTime(productivity[0]?.TimeSpent)}}<br>{{ 'reports.productivity.active' | translate }}</div>
                         <div class="fw-bold">{{millisecondsToTime(productivity[0]?.inactive)}}<br>{{ 'reports.productivity.inactive' | translate }}</div>

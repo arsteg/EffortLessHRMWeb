@@ -1,6 +1,12 @@
-  ::ng-deep .mat-mdc-form-field-subscript-wrapper {
+:host ::ng-deep .mat-mdc-form-field-subscript-wrapper {
   display: none !important;
   height: 0 !important;
   margin: 0 !important;
   padding: 0 !important;
+}
+
+.pref-hint {
+  display: block;
+  color: var(--hrm-muted);
+  font-size: var(--hrm-text-sm);
 }

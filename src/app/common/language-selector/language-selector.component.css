@@ -1,0 +1,31 @@
+:host {
+  display: inline-flex;
+}
+
+button[mat-stroked-button] {
+  --mdc-outlined-button-container-height: 36px;
+  min-width: 0;
+  padding: 0 8px 0 10px;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  color: var(--hrm-text-secondary);
+  font-size: var(--hrm-text-sm);
+}
+
+button[mat-stroked-button]:hover {
+  border-color: var(--hrm-border);
+}
+
+button[mat-stroked-button] mat-icon {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+  line-height: 18px;
+  margin-right: 4px;
+}
+
+button[mat-stroked-button] span mat-icon {
+  margin: 0 0 0 2px;
+  color: var(--hrm-muted);
+}

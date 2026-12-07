@@ -1,107 +1,134 @@
-mat-checkbox, .keypress{
-  background-color: rgba(255,255,255,0.3);
+/* ---- Filters -------------------------------------------------------------------- */
+.ss-summary {
+  padding-top: var(--hrm-space-1);
+  color: var(--hrm-text-secondary);
+  font-size: var(--hrm-text-sm);
+  line-height: 20px;
 }
 
+.ss-actions {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: var(--hrm-space-2);
+}
+
+/* ---- Rows ------------------------------------------------------------------------ */
+.ss-row-head {
+  display: flex;
+  align-items: center;
+  gap: var(--hrm-space-1);
+  margin: var(--hrm-space-2) 0;
+}
+
+.ss-time {
+  margin: 0;
+  color: var(--hrm-text);
+  font-size: var(--hrm-text-md);
+  font-weight: var(--hrm-weight-semibold);
+}
 
 figure {
-  border: 1px solid var(--card-border);
-  border-radius: var(--size-8);
-  padding: var(--size-6);
   position: relative;
+  margin: 0;
+  padding: var(--hrm-space-1);
+  border: 1px solid var(--hrm-border);
+  border-radius: var(--hrm-radius-md);
+  background: var(--hrm-surface-sunken);
   text-align: center;
   cursor: pointer;
-
-  &:hover{
-    box-shadow: 4px 4px 10px var(--card-border);
-  }
-
-  .check{
-    position: absolute;
-    top: var(--size-16);
-    right: 0;
-  }
-  
-  img { 
-    object-fit: cover;
-    max-width: 100%;
-    height: 120px;
-  }
+  transition: border-color var(--hrm-motion) var(--hrm-ease), box-shadow var(--hrm-motion) var(--hrm-ease);
 }
 
-.modal-dialog {
-  border-radius: 5;
-  background-color: lightgray;
+figure:hover {
+  border-color: var(--hrm-border-strong);
+  box-shadow: var(--hrm-shadow-md);
 }
 
-.modal-content {
-  background-color: transparent;
+figure img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 120px;
+  border-radius: var(--hrm-radius-sm);
+  object-fit: cover;
+}
+
+.check {
+  position: absolute;
+  top: var(--hrm-space-2);
+  right: var(--hrm-space-2);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--hrm-space-1);
+  margin: 0;
+  padding: 0;
+}
+
+.check mat-checkbox,
+.keypress {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--hrm-radius-sm);
+  background-color: var(--hrm-surface);
+  box-shadow: var(--hrm-shadow-xs);
+}
+
+.keypress {
+  padding: var(--hrm-space-1);
+}
+
+.ss-inactive {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 130px;
+  padding: var(--hrm-space-2);
+  border: 1px dashed var(--hrm-border-strong);
+  border-radius: var(--hrm-radius-md);
+  color: var(--hrm-muted);
+  font-size: var(--hrm-text-sm);
+  text-align: center;
+}
+
+.ss-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hrm-space-1);
+  margin: var(--hrm-space-2) 0 0;
+  padding: 0 var(--hrm-space-1);
+  color: var(--hrm-text-secondary);
+  font-size: var(--hrm-text-xs);
+}
+
+.ss-level {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ss-swatch {
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+/* ---- Preview dialog --------------------------------------------------------------- */
+.ss-dialog-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--hrm-space-1) var(--hrm-space-2);
+  border-bottom: 1px solid var(--hrm-border);
 }
 
 .modal-image {
   width: 100%;
   height: 100%;
   object-fit: contain;
-}
-
-.select_member {
-  width: 100%;
-  max-width: 240px;
-  box-sizing: border-box;
-  padding: 0.675rem 2.5rem 0.675rem 0.5rem !important;
-}
-
-
-.selectdate {
-  width: 100%;
-  height: 100%;
-}
-
-.date-style input[type=button] {
-  border-radius: 5px;
-  border: 1px solid #ced4da;
-}
-
-
-.level {
-  margin-top: -15px;
-}
-
-.level .content {
-  padding: 10px;
-  opacity: 0.82;
-}
-
-
-.check {
-  font-size: 20px;
-  margin-top: -20px;
-  position: relative;
-  justify-content: end;
-  display: flex;
-  top: 20px;
-}
-
-.row-check {
-  font-size: 20px;
-}
-
-.header-icons {
-  font-size: large;
-}
-
-.maximized-modal {
-  max-width: inherit !important;
-  margin: 0px;
-}
-
-.sizeImage {
-  position: absolute;
-  margin: 10px;
-  opacity: 0.8;
-  background: #08c9ff;
-}
-
-.screenshotImg:hover {
-  background-color: #f35c17;
-  color: white;
 }

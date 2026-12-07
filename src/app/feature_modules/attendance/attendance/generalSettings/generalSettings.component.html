@@ -1,60 +1,39 @@
 <div class="main-content pt-0">
-  <form [formGroup]="generalSettingForm" (ngSubmit)="savegeneralSettings()">
-    <div class="row">
-      <div class="col-10">
-      </div>
-      <div class="col-2">
-        <button class="btn addBtn" type="submit">Save General Settings</button>
+  <form [formGroup]="generalSettingForm" (ngSubmit)="savegeneralSettings()" class="hrm-card">
+    <div class="d-flex justify-content-end mb-2">
+      <button class="btn addBtn" type="submit">Save General Settings</button>
+    </div>
+    <div class="gs-row">
+      <label>Can Employees select Regularization Reason?</label>
+      <div class="form-check form-switch m-0">
+        <input class="form-check-input" formControlName="canSelectRegularizationReason" type="checkbox" role="switch"
+          id="canSelectRegularizationReason" checked>
       </div>
     </div>
-    <div class="row mt-3 bg-white rounded-pill p-2">
-      <div class="col-10">
-        <label>Can Employees select Regularization Reason?</label>
-      </div>
-      <div class="col-2">
-        <div class="form-check form-switch">
-          <input class="form-check-input" formControlName="canSelectRegularizationReason" type="checkbox" role="switch"
-            id="canSelectRegularizationReason" checked>
-        </div>
+    <div class="gs-row">
+      <label>Can Employees select On Duty Reason?</label>
+      <div class="form-check form-switch m-0">
+        <input class="form-check-input" type="checkbox" role="switch" formControlName="canSelectOnDutyReason"
+          id="canSelectOnDutyReason" checked>
       </div>
     </div>
-    <div class="row mt-3 bg-white rounded-pill p-2">
-      <div class="col-10">
-        <label>Can Employees select On Duty Reason?</label>
-      </div>
-      <div class="col-2">
-        <div class="form-check form-switch">
-          <input class="form-check-input" type="checkbox" role="switch" formControlName="canSelectOnDutyReason"
-            id="canSelectOnDutyReason" checked>
-        </div>
+    <div class="gs-row">
+      <label>Should shift assignments be driven by Rosters?</label>
+      <div class="form-check form-switch m-0">
+        <input class="form-check-input" type="checkbox" role="switch" formControlName="shiftAssignmentsBasedOnRoster"
+          id="shiftAssignmentsBasedOnRoster" checked>
       </div>
     </div>
-    <div class="row mt-3 bg-white rounded-pill p-2">
-      <div class="col-10">
-        <label>Should shift assignments be driven by Rosters?</label>
-      </div>
-      <div class="col-2">
-        <div class="form-check form-switch">
-          <input class="form-check-input" type="checkbox" role="switch" formControlName="shiftAssignmentsBasedOnRoster"
-            id="shiftAssignmentsBasedOnRoster" checked>
-        </div>
-      </div>
-    </div>
-    <div class="row mt-3 bg-white rounded-pill p-2">
-      <div class="col-10">
-        <label>Is regularization request and leave application blocked for user?</label>
-      </div>
-      <div class="col-2">
-        <div class="form-check form-switch">
-          <input class="form-check-input" type="checkbox" role="switch"
-            formControlName="IsRegularizationandLeaveBlockedForUser" id="IsRegularizationandLeaveBlockedForUser"
-            checked>
-        </div>
+    <div class="gs-row">
+      <label>Is regularization request and leave application blocked for user?</label>
+      <div class="form-check form-switch m-0">
+        <input class="form-check-input" type="checkbox" role="switch"
+          formControlName="IsRegularizationandLeaveBlockedForUser" id="IsRegularizationandLeaveBlockedForUser"
+          checked>
       </div>
     </div>
   </form>
-  <hr>
-  <div class="row">
+  <div class="row mt-4">
     <div class="col-12">
       <ul class="nav nav-tabs">
         <li class="nav-item">
@@ -66,12 +45,12 @@
             (click)="selectTab('tabOnDutyReason')">On Duty Reason</a>
         </li>
       </ul>
-      <div class="tab-content pt-0">
+      <div class="tab-content pt-3">
         <div class="tab-pane" [ngClass]="{'active': activeTab === 'tabRegularizationReason'}"
           id="tabRegularizationReason">
 
-          <div class="mt-2 bg-white tableContainer">
-            <div class="d-flex align-items-center justify-content-between">
+          <div class="tableContainer">
+            <div class="gs-table-toolbar">
               <button class="btn addBtn" (click)="isEdit= false; clearForm();  open(addModal);">Add&nbsp;Reason</button>
               <app-pagination [recordsPerPageOptions]="[5, 10, 25, 50, 100]" [totalRecords]="totalRecords"
                 [recordsPerPage]="recordsPerPage" [currentPage]="currentPage" (pageChange)="onPageChange($event)"
@@ -79,33 +58,33 @@
               </app-pagination>
             </div>
             <div class="table-responsive">
-            <table>
+            <table class="table table-hover align-middle">
               <thead>
-                <th [appSort]="regularization" data-name="label"
+                <th class="gs-sortable" [appSort]="regularization" data-name="label"
                 (click)="sortOrder = (sortOrder === 'asc' ? 'desc' : 'asc')">Reason
                 <i
                 [class]="sortOrder === 'asc' ? 'bi bi-arrow-up sort-asc' : 'bi bi-arrow-down sort-desc'"></i>
               </th>
-                <th [appSort]="regularization" data-name="label"
+                <th class="gs-sortable" [appSort]="regularization" data-name="label"
                 (click)="sortOrder = (sortOrder === 'asc' ? 'desc' : 'asc')">Visible To
                 <i
                 [class]="sortOrder === 'asc' ? 'bi bi-arrow-up sort-asc' : 'bi bi-arrow-down sort-desc'"></i>
               </th>
-                <th>Action</th>
+                <th class="text-end">Action</th>
               </thead>
               <tbody>
                 <tr *ngFor="let reason of regularization ">
                   <td>{{reason?.label}}</td>
                   <td>{{reason?.applicableEmployee | titlecase}}</td>
-                  <td>
-                    <button class="actions" mat-mini-fab matTooltip="Edit" matTooltipPosition="before"
-                      aria-label="Example icon button with a menu icon"
+                  <td class="text-end text-nowrap">
+                    <button mat-icon-button matTooltip="Edit" matTooltipPosition="before"
+                      aria-label="Edit"
                       (click)="selectedReason = reason; isEdit= true; editReason(); open(addModal); ">
-                      <i class="bi bi-pencil-fill"></i>
+                      <mat-icon>edit</mat-icon>
                     </button>
-                    <button class="actions ms-2" mat-mini-fab matTooltip="Delete" matTooltipPosition="after"
-                      aria-label="Example icon button with a menu icon" (click)="deleteDialog(reason?._id)">
-                      <i class="bi bi-trash"></i>
+                    <button mat-icon-button color="warn" matTooltip="Delete" matTooltipPosition="after"
+                      aria-label="Delete" (click)="deleteDialog(reason?._id)">
+                      <mat-icon>delete</mat-icon>
                     </button>
                   </td>
                 </tr>
@@ -117,8 +96,8 @@
         </div>
         <div class="tab-pane" [ngClass]="{'active': activeTab === 'tabOnDutyReason'}" id="tabOnDutyReason">
 
-          <div class="mt-2 bg-white tableContainer">
-            <div class="d-flex align-items-center justify-content-between">
+          <div class="tableContainer">
+            <div class="gs-table-toolbar">
               <button class="btn addBtn"
                 (click)="clearForm(); isEdit= false; open(addDutyModal);">Add&nbsp;On&nbsp;Duty&nbsp;Reason</button>
               <app-pagination [recordsPerPageOptions]="[5, 10, 25, 50, 100]" [totalRecords]="totalRecords"
@@ -127,34 +106,34 @@
               </app-pagination>
             </div>
             <div class="table-responsive">
-            <table>
+            <table class="table table-hover align-middle">
               <thead> 
-                <th [appSort]="dutyReason" data-name="label"
+                <th class="gs-sortable" [appSort]="dutyReason" data-name="label"
                 (click)="sortOrder = (sortOrder === 'asc' ? 'desc' : 'asc')">Reason
                 <i
                     [class]="sortOrder === 'asc' ? 'bi bi-arrow-up sort-asc' : 'bi bi-arrow-down sort-desc'"></i>
                 </th>
                
-                <th [appSort]="dutyReason" data-name="label"
+                <th class="gs-sortable" [appSort]="dutyReason" data-name="label"
                 (click)="sortOrder = (sortOrder === 'asc' ? 'desc' : 'asc')">Visible To
                 <i
                 [class]="sortOrder === 'asc' ? 'bi bi-arrow-up sort-asc' : 'bi bi-arrow-down sort-desc'"></i>
               </th>
-                <th>Action</th>
+                <th class="text-end">Action</th>
               </thead>
               <tbody>
                 <tr *ngFor="let dutyReason of dutyReason ">
                   <td>{{dutyReason?.label}}</td>
                   <td>{{dutyReason?.applicableEmployee | titlecase}}</td>
-                  <td>
-                    <button class="actions" mat-mini-fab matTooltip="Edit" matTooltipPosition="before"
-                      aria-label="Example icon button with a menu icon"
+                  <td class="text-end text-nowrap">
+                    <button mat-icon-button matTooltip="Edit" matTooltipPosition="before"
+                      aria-label="Edit"
                       (click)="selectedDutyReason = dutyReason; isEdit= true; editDutyReason(); open(addDutyModal); ">
-                      <i class="bi bi-pencil-fill"></i>
+                      <mat-icon>edit</mat-icon>
                     </button>
-                    <button class="actions ms-2" mat-mini-fab matTooltip="Delete" matTooltipPosition="after"
-                      aria-label="Example icon button with a menu icon" (click)="deleteDutyDialog(dutyReason?._id)">
-                      <i class="bi bi-trash"></i>
+                    <button mat-icon-button color="warn" matTooltip="Delete" matTooltipPosition="after"
+                      aria-label="Delete" (click)="deleteDutyDialog(dutyReason?._id)">
+                      <mat-icon>delete</mat-icon>
                     </button>
                   </td>
                 </tr>
@@ -169,44 +148,41 @@
 </div>
 
 <ng-template #addModal let-modal>
-  <div class="modal-header border-bottom mb-2 pt-0 d-flex justify-content-between">
-    <div>
-      <h1 class="modal-title text-muted mb-0">{{isEdit? 'Update': 'Add'}} Regularization Reason
-      </h1>
-    </div>
-    <div class=""><button type="button" data-bs-dismiss="modal" class="btn-close text-end"
+  <div class="modal-header">
+    <h1 class="modal-title">{{isEdit? 'Update': 'Add'}} Regularization Reason
+    </h1>
+    <button type="button" data-bs-dismiss="modal" class="btn-close" aria-label="Close"
         (click)="modal.close('Escape clicked')"></button>
-    </div>
   </div>
-  <form [formGroup]="regularizationForm" (ngSubmit)="isEdit ? updateRegularization() : addRegularization()">
+  <form class="modal-body" [formGroup]="regularizationForm" (ngSubmit)="isEdit ? updateRegularization() : addRegularization()">
     <div class="form-group">
-      <label for="">Label for Regularization Reason <span class="text-danger">*</span></label>
+      <label class="form-label" for="">Label for Regularization Reason <span class="text-danger">*</span></label>
       <input type="text" class="form-control" placeholder="Enter Label" formControlName="label">
       <div *ngIf="regularizationForm.get('label').invalid && regularizationForm.get('label').touched"
         class="text-danger error">Label is required.
       </div>
     </div>
 
-    <div class="form-check form-switch ps-0 mt-2 d-flex">
+    <div class="form-check form-switch ps-0 mt-3 d-flex align-items-center justify-content-between gap-3">
       <label for="isFrequecyRestriction">Frequency Restriction <span class="text-danger">*</span></label>
-      <input class="form-check-input ms-4" type="checkbox" formControlName="isFrequecyRestriction"
+      <input class="form-check-input ms-0 mt-0 flex-shrink-0" type="checkbox" formControlName="isFrequecyRestriction"
         id="isFrequecyRestriction">
     </div>
 
-    <div *ngIf="regularizationForm.get('isFrequecyRestriction').value">
+    <div class="gs-subpanel" *ngIf="regularizationForm.get('isFrequecyRestriction').value">
       <strong><small>An Employee can apply Maximum</small></strong>
-      <div class="d-flex align-items-center justify-content-between">
-        <div class="form-group w-100">
-          <label for="">Limit <span class="text-danger">*</span></label>
-          <input type="number" class="w-75 form-control" placeholder="Limit" formControlName="limit">
+      <div class="row g-3 align-items-start mt-0">
+        <div class="form-group col-12 col-sm-6">
+          <label class="form-label" for="">Limit <span class="text-danger">*</span></label>
+          <input type="number" class="form-control" placeholder="Limit" formControlName="limit">
           <div *ngIf="regularizationForm.get('limit').invalid && regularizationForm.get('limit').touched"
             class="text-danger error">
             Limit is required and must be greater than 0.
           </div>
         </div>
 
-        <div class="form-group w-100 mt-4">
-          <select class="form-control w-75" formControlName="frequency">
+        <div class="form-group col-12 col-sm-6 gs-frequency">
+          <select class="form-control form-select" formControlName="frequency">
             <option value="week">Week</option>
             <option value="calendar-month">Calendar Month</option>
             <option value="annual-cycle">Annual Cycle</option>
@@ -219,15 +195,15 @@
       </div>
     </div>
 
-    <div class="form-group mt-2">
-      <label for="">Which Employees Does this Reason Apply to? <span class="text-danger">*</span></label>
-      <div class="d-flex">
+    <div class="form-group mt-3">
+      <label class="form-label" for="">Which Employees Does this Reason Apply to? <span class="text-danger">*</span></label>
+      <div class="d-flex flex-wrap column-gap-4 row-gap-1">
         <div class="form-check">
           <input class="form-check-input" id="all1" type="radio" value="all-employees"
             formControlName="applicableEmployee">
           <label class="form-check-label" for="all1">All Employees</label>
         </div>
-        <div class="form-check ms-4">
+        <div class="form-check">
           <input class="form-check-input" id="specific2" type="radio" value="specific-employees"
             formControlName="applicableEmployee">
           <label class="form-check-label" for="specific2">Specific Employees</label>
@@ -240,8 +216,8 @@
       </div>
     </div>
 
-    <div class="form-group mt-2" *ngIf="regularizationForm.get('applicableEmployee').value === 'specific-employees'">
-      <mat-form-field appearance="outline" class="w-100 mx-1">
+    <div class="form-group mt-3" *ngIf="regularizationForm.get('applicableEmployee').value === 'specific-employees'">
+      <mat-form-field appearance="outline" class="w-100">
         <mat-label>Select Employee</mat-label>
         <mat-select multiple formControlName="users">
           <mat-option *ngFor="let member of members" [value]="member.id">
@@ -255,37 +231,34 @@
       </div>
     </div>
 
-    <div class="d-flex border-top mt-4 pb-2 pt-4 justify-content-between">
-      <button mat-flat-button type="button" (click)="editReason()">Cancel</button>
-      <button mat-flat-button class="addBtn" type="submit">{{isEdit ? 'Update' : 'Add'}}</button>
+    <div class="d-flex flex-wrap justify-content-end gap-2 border-top mt-4 pt-3">
+      <button mat-stroked-button type="button" (click)="editReason()">Cancel</button>
+      <button mat-flat-button color="primary" type="submit">{{isEdit ? 'Update' : 'Add'}}</button>
     </div>
   </form>
 </ng-template>
 
 <ng-template #addDutyModal let-dutyModal>
-  <div class="modal-header border-bottom mb-2 pt-0 d-flex justify-content-between">
-    <div>
-      <h1 class="modal-title text-muted mb-0">{{isEdit? 'Update': 'Add'}} On Duty Reason
-      </h1>
-    </div>
-    <div class=""><button type="button" data-bs-dismiss="modal" class="btn-close text-end"
+  <div class="modal-header">
+    <h1 class="modal-title">{{isEdit? 'Update': 'Add'}} On Duty Reason
+    </h1>
+    <button type="button" data-bs-dismiss="modal" class="btn-close" aria-label="Close"
         (click)="dutyModal.close('Escape clicked')"></button>
-    </div>
   </div>
 
-  <form action="" [formGroup]="dutyReasonForm" (ngSubmit)="isEdit ? updateDutyReason() :  addDutyReason()">
+  <form class="modal-body" action="" [formGroup]="dutyReasonForm" (ngSubmit)="isEdit ? updateDutyReason() :  addDutyReason()">
 
     <div class="form-group">
-      <label for="">Label for On Duty Reason</label>
+      <label class="form-label" for="">Label for On Duty Reason</label>
       <input type="text" class="form-control" placeholder="Enter Label" formControlName="label">
       <div *ngIf="dutyReasonForm.get('label').invalid && dutyReasonForm.get('label').touched" class="text-danger error">
         Label is required.
       </div>
     </div>
 
-    <div class="form-group mt-2">
-      <label for="">Which Employees Does this Reason Apply to?</label>
-      <div class="d-flex">
+    <div class="form-group mt-3">
+      <label class="form-label" for="">Which Employees Does this Reason Apply to?</label>
+      <div class="d-flex flex-wrap column-gap-4 row-gap-1">
         <div class="form-check">
           <input class="form-check-input" type="radio" id="all-employees" value="all-employees" required
             formControlName="applicableEmployee">
@@ -293,7 +266,7 @@
             All Employees
           </label>
         </div>
-        <div class="form-check ms-4">
+        <div class="form-check">
           <input class="form-check-input" type="radio" id="specific-employees" required value="specific-employees"
             formControlName="applicableEmployee">
           <label class="form-check-label" for="specific-employees">
@@ -306,8 +279,8 @@
         This Field is required.
       </div>
     </div>
-    <div class="form-group mt-2" *ngIf="dutyReasonForm.get('applicableEmployee').value === 'specific-employees'">
-      <mat-form-field appearance="outline" class="w-100 mx-1">
+    <div class="form-group mt-3" *ngIf="dutyReasonForm.get('applicableEmployee').value === 'specific-employees'">
+      <mat-form-field appearance="outline" class="w-100">
         <mat-label>Select Employee</mat-label>
         <mat-select name="users" multiple formControlName="users">
           <mat-option *ngFor="let member of members" [value]="member.id">
@@ -319,9 +292,9 @@
         Please select at least one employee.
       </div>
     </div>
-    <div class="d-flex border-top mt-4 pb-2 pt-4 justify-content-between">
-      <button mat-flat-button type="button" (click)="editDutyReason()">Cancel</button>
-      <button mat-flat-button class="addBtn" type="submit">{{isEdit?
+    <div class="d-flex flex-wrap justify-content-end gap-2 border-top mt-4 pt-3">
+      <button mat-stroked-button type="button" (click)="editDutyReason()">Cancel</button>
+      <button mat-flat-button color="primary" type="submit">{{isEdit?
         'Update': 'Add'}}</button>
     </div>
   </form>
